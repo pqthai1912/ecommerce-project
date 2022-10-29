@@ -1,47 +1,58 @@
-@extends('layouts.app')
+@extends('layouts.auth.app')
 
 @section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Reset Password') }}</div>
-
-                <div class="card-body">
-                    @if (session('status'))
-                        <div class="alert alert-success" role="alert">
-                            {{ session('status') }}
-                        </div>
-                    @endif
-
-                    <form method="POST" action="{{ route('password.email') }}">
-                        @csrf
-
-                        <div class="row mb-3">
-                            <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('Email Address') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
-
-                                @error('email')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
-
-                        <div class="row mb-0">
-                            <div class="col-md-6 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('Send Password Reset Link') }}
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
+<div class="container py-5 h-100">
+    <div class="row d-flex justify-content-center align-items-center">
+      <div class="col col-xl-10">
+        <div class="card" style="border-radius: 1rem;">
+          <div class="row">
+            <div class="col-md-6 col-lg-5 d-none d-md-block">
+              <img src="{{asset('img/AG.jpg')}}"
+                alt="Avatar login" class="img-fluid" style="border-radius: 1rem 0 0 1rem;" />
             </div>
+            <div class="col-md-6 col-lg-7">
+              <div class="card-body p-4 p-lg-5">
+
+                @if (session('status'))
+                    <div class="alert alert-success" role="alert">
+                        {{ session('status') }}
+                    </div>
+                @endif
+
+                <form novalidate method="POST" action="{{ route('password.email') }}">
+                @csrf
+                  <div class="d-flex mb-3 pb-1">
+                    <div class="col-md-1">
+                      <a href="../login" class="link-dark"><i class="fa fa-solid fa-2x me-3 fa-angle-left"></i></a>
+                    </div>
+                    <div class="col-md-11">
+                      <i class="fa fa-cubes fa-2x me-1" style="color: #ff1994;"></i>
+                      <span class="h3 fw-normal mb-0">DT STORE</span>
+                    </div>
+                  </div>
+
+                  <h4 class="fw-bold text-center mb-3 pb-3" style="letter-spacing: 1px;">{{ __('Forgot Password') }}</h4>
+
+                  <div class="form-floating mb-3">
+                    <input type="email" id="email" placeholder="Enter Your Email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
+                    <label for="email">{{ __('Email Address') }}</label>
+                    @error('email')
+                        <span class="invalid-feedback" role="alert">
+                            <strong>{{ $message }}</strong>
+                        </span>
+                    @enderror
+                  </div>
+                  <div class="d-grid pt-1 mb-2">
+                    <button class="btn btn-success btn-lg btn-block" type="submit">{{ __('Send Password Reset Link') }}</button>
+                  </div>
+                  <p class="mt-4 mb-2 pb-lg-2" style="color: #693981;">Don't have an account? <a href="./register.html"
+                      style="color: #693981;">Register here</a></p>
+                </form>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     </div>
-</div>
+  </div>
 @endsection
