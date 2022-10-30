@@ -7,8 +7,8 @@
 }
 body{
   justify-content: center;
-  background: #00de85;
-  /* background: url(bg.jpg); */
+  /* background-color: #00de85; */
+  background: url(../img/background-Login.jpg) no-repeat fixed center;
   background-size: cover;
   background-position: center;
 }
