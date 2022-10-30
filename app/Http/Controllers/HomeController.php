@@ -31,9 +31,9 @@ class HomeController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function employeeHome()
+    public function sellerHome()
     {
-        return view('employee.employeeHome');
+        return view('seller.employeeHome');
     }
 
     /**

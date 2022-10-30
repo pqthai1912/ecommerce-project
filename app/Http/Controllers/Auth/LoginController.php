@@ -52,17 +52,17 @@ class LoginController extends Controller
         if(auth()->attempt(array('email'=>$input['email'],'password'=> $input['password'])))
         {
             // lấy type ra so sánh, nhưng type này đã chuyển từ int thành string
-            if(auth()->user()->type == 'admin'){
+            if(auth()->user()->role == 'admin'){
                 return redirect()->route('admin.home');
-            }elseif (auth()->user()->type == 'employee'){
-                return redirect()->route('employee.home');
+            }elseif (auth()->user()->role == 'seller'){
+                return redirect()->route('seller.home');
             }else{
                 return redirect()->route('home');
             }
         }else{
             // bổ sung thêm 1 số check lỗi???
             return redirect()->route('login')
-                ->with('error','Email-Address And Password Are Wrong.');
+                ->with('error','Email hoặc mật khẩu không đúng.');
         }
     }
 

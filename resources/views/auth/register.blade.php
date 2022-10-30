@@ -25,27 +25,27 @@
                     </div>
 
                     <h4 class="fw-bold text-center mb-3 pb-3" style="letter-spacing: 1px;">Register your account</h4>
-                    @if ($errors->any())
-                                <div class="alert">
-                                    <span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
-                                    {!! implode('', $errors->all(':message')) !!}
-                                </div>
-                    @endif
-                    
+                      @if ($errors->any())
+                          <div class="alert">
+                              <span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                              {{$errors->first()}}
+                          </div>
+                      @endif
+
                     <div class="form-floating mb-3">
                       <input type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" id="name" placeholder="Name" required autocomplete="name" autofocus>
                       <label for="name">{{ __('Name') }}</label>
                     </div>
                     <div class="form-floating mb-3">
-                      <input type="email" class="form-control" id="email" placeholder="Email Address" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email">
+                      <input type="email" id="email" placeholder="Email Address" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
                       <label for="email">{{ __('Email Address') }}</label>
                     </div>
                     <div class="form-floating mb-3">
-                      <input type="password" class="form-control" id="password" placeholder="Password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="password">
+                      <input type="password"  id="password" placeholder="Password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="new-password" autofocus>
                       <label for="password">{{ __('Password') }}</label>
                     </div>
                     <div class="form-floating mb-3">
-                      <input id="password-confirm" type="password" class="form-control" placeholder="Confirm Password" class="@error('password-confirm') is-invalid @enderror" name="password_confirmation" required autocomplete="new-password">
+                      <input id="password-confirm" type="password" placeholder="Confirm Password" class="form-control @error('password-confirm') is-invalid @enderror" name="password_confirmation" required autocomplete="new-password" autofocus>
                       <label for="password-confirm">{{ __('Confirm Password') }}</label>
                     </div>
                     <div class="d-grid pt-1 mb-2">

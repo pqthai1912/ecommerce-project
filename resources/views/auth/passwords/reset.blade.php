@@ -33,7 +33,7 @@
                   @endif
                   <input type="hidden" name="token" value="{{ $token }}">
                   <div class="form-floating mb-3">
-                    <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" placeholder="Enter Your Email" value="{{ $email ?? old('email') }}" required autocomplete="email" autofocus>
+                    <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" placeholder="Enter Your Email" value="{{ $email ?? old('email') }}" name="email" required autocomplete="email" autofocus>
                     <label for="email">{{ __('Email') }}</label>
                   </div>
                   <div class="form-floating mb-3">

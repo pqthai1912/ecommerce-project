@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->tinyInteger('type')->default(0); // 0=>User, 1=>employee, 2=>admin
+            $table->tinyInteger('role')->default(0); // 0=>User, 1=>seller, 2=>admin
             $table->string('id_social')->unique()->nullable();
             $table->tinyInteger('type_login')->default(0); // 0=>email, 1=>gmail, 2=>facebook
             $table->rememberToken();

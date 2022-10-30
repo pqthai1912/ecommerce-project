@@ -24,13 +24,13 @@
 
                                 <h4 class="fw-bold text-center mb-3" style="letter-spacing: 1px;">Sign into your account</h4>
 
+                                @include('flash-message')
                                 @if ($errors->any())
-                                <div class="alert">
-                                    <span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
-                                    {!! implode('', $errors->all(':message')) !!}
-                                </div>
+                                    <div class="alert">
+                                        <span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                                        {{$errors->first()}}
+                                    </div>
                                 @endif
-
 
                                 <div class="input-field">
                                     <input id="email" type="text" class="form-control inputEmail" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
@@ -73,11 +73,11 @@
 
                                 <div class="or-seperator" style><b>Or</b></div>
                                 <div class="row-md-6 justify-content-center text-center">
-                                    <a class="signInWithFb" href="{{ route('auth.facebook') }}" style="text-decoration: none;"><button class="btn btn-primary btn-lg btn-block" style="background-color: #3b5998; text-decoration: none !important;" type="submit"><i class="fa fa-facebook-f me-2"></i><span class="signInFb">Sign in with facebook</span></button></a>
+                                    <a class="fb btn-login" href="{{ route('auth.facebook') }}" style="text-decoration: none;"><i class="fa fa-facebook-f me-2"></i><span>Sign in with facebook</span></a>
                                 </div>
-                                <div class="row-md-6 justify-content-center text-center">
-                                    <a class="signInWithFb" href="{{ route('auth.google') }}" style="text-decoration: none;"><button class="btn btn-lg btn-block btn-danger" style="background-color: #dd4b39;" type="submit"><i class="fa fa-google me-2"></i> Sign in with google</button></a>
-                                </div>
+                                    <div class="row-md-6 justify-content-center text-center">
+                                        <a class="google btn-login" href="{{ route('auth.google') }}" style="text-decoration: none;"><i class="fa fa-google me-2"></i> Sign in with google</a>
+                                    </div>
                             </form>
 
                         </div>
@@ -90,10 +90,10 @@
 <script>
     window.fbAsyncInit = function() {
         FB.init({
-            appId      : '590482725776123',
+            appId      : '602785314866176',
             cookie     : true,
             xfbml      : true,
-            version    : '{v14.0}'
+            version    : '{v2.7}'
         });
 
         FB.AppEvents.logPageView();

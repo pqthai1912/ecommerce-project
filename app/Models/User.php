@@ -23,7 +23,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'name',
         'email',
         'password',
-        'type',
+        'role',
         'id_social',
         'type_login'
     ];
@@ -48,19 +48,19 @@ class User extends Authenticatable implements MustVerifyEmail
     ];
 
     /**
-     * Interact with the user's type.
+     * Interact with the user's role.
      *
      * @return Attribute
      */
-    protected function type(): Attribute
+    protected function role(): Attribute
     {
         return new Attribute(
-            get: fn($value)=> ['user','employee','admin'][$value],
+            get: fn($value)=> ['user','seller','admin'][$value],
         );
     }
 
     /**
-     * Interact with the user's type.
+     * Interact with the user's type_login.
      *
      * @return Attribute
      */

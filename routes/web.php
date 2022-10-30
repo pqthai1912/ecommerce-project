@@ -25,13 +25,12 @@ Route::get('/', function () {
 Auth::routes(['verify' => true]);
 
 // route user
-Route::middleware(['auth','user-access:user'])->group(function(){
-    Route::get('/home', [HomeController::class, 'index'])->name('home');
-});
+Route ::get('/home', [HomeController::class, 'index'])->name('home');
 
-// route employee
-Route::middleware(['auth','user-access:employee'])->group(function(){
-    Route::get('/employee/home', [HomeController::class, 'employeeHome'])->name('employee.home');
+
+// route seller
+Route::middleware(['auth','user-access:seller'])->group(function(){
+    Route::get('/seller/home', [HomeController::class, 'sellerHome'])->name('seller.home');
 });
 
 // route admin

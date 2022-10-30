@@ -7,7 +7,7 @@
                     <div class="card-header">{{ __('Dashboard') }}</div>
 
                     <div class="card-body">
-                        You are a Employee User.
+                        You are a Seller User.
                     </div>
                 </div>
             </div>
