@@ -41,34 +41,22 @@
                                 <div class="input-field">
                                     <input id="password" type="password" class="form-control pswrd inputEmail" name="password" required autocomplete="current-password">
 
-                                    <label>Password</label>
+                                    <label>Mật khẩu</label>
                                     <span class="show"><p style="background-color: #ffffff; color:#198754; margin:auto" > SHOW </p></span>
 
                                 </div>
 
-                                <div class="row mb-3">
-                                    <div class="col-md-6">
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
-
-                                            <label class="form-check-label" for="remember">
-                                                {{ __('Remember Me') }}
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-
                                 <div class="d-grid pt-1 mb-2">
 
-                                    <button class="btn btn-success btn-lg btn-block" type="submit">{{ __('Login') }}</button>
+                                    <button class="btn btn-success btn-lg btn-block" type="submit">Đăng nhập</button>
                                 </div>
                                 @if (Route::has('password.request'))
-                                    <a class="mt-4 small text-muted" href="{{ route('password.request') }}">{{ __('Forgot Your Password?') }}</a>
+                                    <a class="mt-4 small text-muted" href="{{ route('password.request') }}">Quên mật khẩu?</a>
                                 @endif
 
                                 @if (Route::has('register'))
                                     <p class="mb-2 pb-lg-2" style="color: #693981;">Bạn chưa có tài khoản? <a href="{{ route('register') }}"
-                                                                                                              style="color: #693981;">{{ __('Register here') }}</a></p>
+                                                                                                              style="color: #693981;">{{ __('Đăng ký ngay') }}</a></p>
                                 @endif
 
                                 <div class="or-seperator" style><b>Or</b></div>
