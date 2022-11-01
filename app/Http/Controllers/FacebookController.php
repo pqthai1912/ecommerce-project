@@ -8,6 +8,7 @@ use Exception;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 
+
 class FacebookController extends Controller
 {
     public function redirectToFacebook()
@@ -18,7 +19,7 @@ class FacebookController extends Controller
     /**
      * Create a new controller instance.
      *
-     * @return void
+     * @return \Illuminate\Http\RedirectResponse
      */
     public function handleFacebookCallback()
     {
@@ -36,9 +37,14 @@ class FacebookController extends Controller
                 return redirect()->intended('home');
 
             }else{
-                $newUser = User::updateOrCreate(['email' => $user->email],[
+                $checkemailuser = User::where('email', $user->email)->first(); // kiểm tra email này đã được ủy quyền của bên khác hay đăng ký trước đó chưa
+                if ($checkemailuser){
+                    return redirect()->route('login')
+                        ->with('error','Email này đã tồn tại.');
+                }
+                // tìm xem có email vs id_social đã tạo hay chưa, nếu có r thì chỉ update thông tin, còn chưa thì tạo mới (cho trường hợp bên FB đã cập nhật thông tin cá nhân)
+                $newUser = User::updateOrCreate(['email' => $user->email, 'id_social'=> $user->id],[
                     'name' => $user->name,
-                    'id_social'=> $user->id,
                     'password' => encrypt(str_random(8)),
                     'type_login' => '2', //facebook
                 ]);

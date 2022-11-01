@@ -23,7 +23,7 @@ class GoogleController extends Controller
     /**
      * Create a new controller instance.
      *
-     * @return void
+     * @return \Illuminate\Http\RedirectResponse
      */
     public function handleGoogleCallback()
     {
@@ -40,9 +40,13 @@ class GoogleController extends Controller
                 return redirect()->intended('home');
 
             }else{
-                $newUser = User::updateOrCreate(['email' => $user->email],[
+                $checkemailuser = User::where('email', $user->email)->first(); // kiểm tra email này đã được ủy quyền của bên khác hay đăng ký trước đó chưa
+                if ($checkemailuser){
+                    return redirect()->route('login')
+                        ->with('error','Email này đã tồn tại.');
+                }
+                $newUser = User::updateOrCreate(['email' => $user->email, 'id_social'=> $user->id],[
                     'name' => $user->name,
-                    'id_social'=> $user->id,
                     'password' => encrypt(str_random(8)),
                     'type_login' => '1', //google
                 ]);
