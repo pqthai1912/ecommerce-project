@@ -6,7 +6,7 @@
 
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="icon" type="image/png" href= "{{url('/image/logoStore.png')}}">
+    <link rel="icon" type="image/png" href= "{{url('/img/logoStore.png')}}">
 
     <title>{{ config('app.name', 'DT store - Admin') }}</title>
 
@@ -31,7 +31,7 @@
 
 
     <!-- Styles -->
-    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+    {{-- <link href="{{ asset('css/app.css') }}" rel="stylesheet"> --}}
     <link href="{{ asset('css/admin.css') }}" rel="stylesheet" />
 
 </head>

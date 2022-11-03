@@ -68,17 +68,17 @@
                     </div>
                   </div>
 
-                  <h4 class="fw-bold text-center mb-3 pb-3" style="letter-spacing: 1px;">Forgot Password</h4>
+                  <h4 class="fw-bold text-center mb-3 pb-3" style="letter-spacing: 1px;">Quên mật khẩu</h4>
 
                   <div class="form-floating mb-3">
-                    <input type="email" class="form-control" id="formEmail" placeholder="Enter Your Email">
-                    <label for="formEmail">Enter Your Email</label>
+                    <input type="email" class="form-control" id="formEmail" placeholder="Email">
+                    <label for="formEmail">Email</label>
                   </div>
                   <div class="d-grid pt-1 mb-2">
-                    <button class="btn btn-success btn-lg btn-block" type="button">Submit</button>
+                    <button class="btn btn-success btn-lg btn-block" type="button">Xác nhận</button>
                   </div>
-                  <p class="mt-4 mb-2 pb-lg-2" style="color: #693981;">Don't have an account? <a href="./register.html"
-                      style="color: #693981;">Register here</a></p>
+                  <p class="mt-4 mb-2 pb-lg-2" style="color: #693981;">Bạn chưa có tài khoản? <a href="./register.html"
+                      style="color: #693981;">Đăng ký ngay</a></p>
                 </form>
               </div>
             </div>

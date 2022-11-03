@@ -35,7 +35,7 @@
 
                   <div class="form-floating mb-3">
                     <input type="email" id="email" placeholder="Enter Your Email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
-                    <label for="email">{{ __('Email Address') }}</label>
+                    <label for="email">{{ __('Email') }}</label>
                     @error('email')
                         <span class="invalid-feedback" role="alert">
                             <strong>{{ $message }}</strong>
@@ -43,10 +43,10 @@
                     @enderror
                   </div>
                   <div class="d-grid pt-1 mb-2">
-                    <button class="btn btn-success btn-lg btn-block" type="submit">{{ __('Send Password Reset Link') }}</button>
+                    <button class="btn btn-success btn-lg btn-block" type="submit">{{ __('Xác nhận') }}</button>
                   </div>
-                  <p class="mt-4 mb-2 pb-lg-2" style="color: #693981;">Don't have an account? <a href="./register.html"
-                      style="color: #693981;">Register here</a></p>
+                  <p class="mt-4 mb-2 pb-lg-2" style="color: #693981;">Bạn chưa có tài khoản? <a href="./register.html"
+                      style="color: #693981;">Đăng ký ngay</a></p>
                 </form>
               </div>
             </div>

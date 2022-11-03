@@ -7,7 +7,7 @@
           <div class="card" style="border-radius: 1rem;">
             <div class="row">
               <div class="col-md-6 col-lg-5 d-none d-md-block">
-                <img src="../img/Ava-Login.jpg"
+                <img src="./img/Ava-Login.jpg"
                   alt="Avatar login" class="img-fluid" style="border-radius: 1rem 0 0 1rem;" />
               </div>
               <div class="col-md-6 col-lg-7">
@@ -33,20 +33,20 @@
                       @endif
 
                     <div class="form-floating mb-3">
-                      <input type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" id="name" placeholder="Name" required autocomplete="name" autofocus>
-                      <label for="name">{{ __('Name') }}</label>
+                      <input type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" id="name" placeholder="Tên" required autocomplete="name" autofocus>
+                      <label for="name">Tên</label>
                     </div>
                     <div class="form-floating mb-3">
-                      <input type="email" id="email" placeholder="Email Address" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
-                      <label for="email">{{ __('Email Address') }}</label>
+                      <input type="email" id="email" placeholder="Emails" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
+                      <label for="email">Email</label>
                     </div>
                     <div class="form-floating mb-3">
-                      <input type="password"  id="password" placeholder="Password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="new-password" autofocus>
-                      <label for="password">{{ __('Password') }}</label>
+                      <input type="password"  id="password" placeholder="Mật khẩu" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="new-password" autofocus>
+                      <label for="password">Mật khẩu</label>
                     </div>
                     <div class="form-floating mb-3">
-                      <input id="password-confirm" type="password" placeholder="Confirm Password" class="form-control @error('password-confirm') is-invalid @enderror" name="password_confirmation" required autocomplete="new-password" autofocus>
-                      <label for="password-confirm">{{ __('Confirm Password') }}</label>
+                      <input id="password-confirm" type="password" placeholder="Xác nhận mật khẩu" class="form-control @error('password-confirm') is-invalid @enderror" name="password_confirmation" required autocomplete="new-password" autofocus>
+                      <label for="password-confirm">Xác nhận mật khẩu</label>
                     </div>
                     <div class="d-grid pt-1 mb-2">
                       <button class="btn btn-success btn-lg btn-block" type="submit">{{ __('Register') }}</button>

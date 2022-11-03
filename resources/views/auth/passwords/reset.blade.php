@@ -38,17 +38,17 @@
                   </div>
                   <div class="form-floating mb-3">
                     <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" placeholder="Enter Your Password" name="password" required autocomplete="new-password">
-                    <label for="password">{{ __('Password') }}</label>
+                    <label for="password">Mật khẩu</label>
                   </div>
                   <div class="form-floating mb-3">
                     <input id="password-confirm" type="password" class="form-control" name="password_confirmation" placeholder="Enter Your Confirm Password" required autocomplete="new-password">
-                    <label for="email">{{ __('Confirm Password') }}</label>
+                    <label for="email">Xác nhận mật khẩu</label>
                   </div>
                   <div class="d-grid pt-1 mb-2">
-                    <button class="btn btn-success btn-lg btn-block" type="submit">{{ __('Reset Password') }}</button>
+                    <button class="btn btn-success btn-lg btn-block" type="submit">Đặt lại mật khẩu</button>
                   </div>
-                  <p class="mt-4 mb-2 pb-lg-2" style="color: #693981;">Don't have an account? <a href="./register"
-                      style="color: #693981;">Register here</a></p>
+                  <p class="mt-4 mb-2 pb-lg-2" style="color: #693981;">Bạn chưa có tài khoản? <a href="./register"
+                      style="color: #693981;">Đăng ký ngay</a></p>
                 </form>
               </div>
             </div>

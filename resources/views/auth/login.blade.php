@@ -59,7 +59,7 @@
                                                                                                               style="color: #693981;">{{ __('Đăng ký ngay') }}</a></p>
                                 @endif
 
-                                <div class="or-seperator" style><b>Or</b></div>
+                                <div class="or-seperator" style><b>Hoặc</b></div>
                                 <div class="row-md-6 justify-content-center text-center">
                                     <a class="fb btn-login" href="{{ route('auth.facebook') }}" style="text-decoration: none;"><i class="fa fa-facebook-f me-2"></i><span>Đăng nhập với Facebook</span></a>
                                 </div>
