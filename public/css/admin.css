@@ -7,7 +7,7 @@
 }
 
 .img-type-product{
-  width: 5rem; 
+  width: 5rem;
   height: 5rem;
 }
 td {
@@ -36,11 +36,11 @@ tr {
 }
 .pagination li a:hover {
 	color: #666;
-}	
+}
 .pagination li.active a, .pagination li.active a.page-link {
 	background: #04AA6D;
 }
-.pagination li.active a:hover {        
+.pagination li.active a:hover {
 	background: #04AA6D;
 }
 .pagination li.disabled i {
@@ -54,7 +54,7 @@ tr {
 	float: left;
 	margin-top: 10px;
 	font-size: 13px;
-} 
+}
 .animated {
   -webkit-animation-duration: 1s;
   animation-duration: 1s;

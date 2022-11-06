@@ -1,46 +1,6 @@
 @extends('admin.layouts.app')
 
 @section('content')
-<div class="wrapper ">
-    <div class="sidebar" data-color="green">
-      <div class="logo">
-        <a class="simple-text logo-mini">
-          <img class="avatar border-gray rounded-circle" src="./img/avatar.jpg" alt="avatar">
-        </a>
-        <span class="simple-text logo-normal">
-          <a class="admin-home" href="#"><b title="Trang chủ">ADMIN: DI</b></a>&nbsp; &nbsp; 
-            <a href="#"><i class="fa fa-sign-out fa-lg" title="Đăng xuất" data-fa-transform="shrink-8 down-6"></i></a>
-        </span>
-      </div>
-      <div class="sidebar-wrapper" id="sidebar-wrapper">
-        <ul class="nav">
-          <li>
-            <a href="./dashboard.html">
-              <i class="fa fa-dashboard"></i>
-              <p>Dashboard</p>
-            </a>
-          </li>
-          <li class="active ">
-            <a href="./user.html">
-              <i class="fa fa-vcard"></i>
-              <p><b>User Profile</b> </p>
-            </a>
-          </li>
-          <li>
-            <a href="./account.html">
-              <i class="fa fa-group"></i>
-              <p>Quản lý tài khoản</p>
-            </a>
-          </li>
-          <li>
-            <a href="./type_product.html">
-              <i class="fa fa-shopping-bag"></i>
-              <p>Quản lý loại sản phẩm</p>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
     <div class="main-panel" id="main-panel">
       <!-- Navbar -->
       <nav class="navbar navbar-expand-lg navbar-transparent  bg-primary  navbar-absolute">
@@ -192,5 +152,4 @@
         </div>
       </footer>
     </div>
-  </div>
 @endsection

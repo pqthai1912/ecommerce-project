@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoriesController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\FacebookController;
@@ -34,8 +35,18 @@ Route::middleware(['auth','user-access:seller'])->group(function(){
 });
 
 // route admin
-Route::middleware(['auth','user-access:admin'])->group(function(){
-    Route::get('/admin/home', [HomeController::class, 'adminHome'])->name('admin.home');
+Route::group(['prefix' => 'admin'], function() {
+    Route::middleware(['auth','user-access:admin'])->group(function(){
+        Route::get('{name?}', [HomeController::class, 'adminHome'])
+            ->where('name', 'dashboard')
+            ->name('dashboard'); // default admin URL
+//        Route::get('dashboard', [HomeController::class, 'adminHome'])->name('admin.home');
+
+        // "admin::admin.area.index"
+        // https://localhost/ecommerce/public/admin/category
+        Route::resource('category', CategoriesController::class);
+    });
+
 });
 
 Route::controller(FacebookController::class)->group(function(){

@@ -1,46 +1,6 @@
 @extends('admin.layouts.app')
 
 @section('content')
-<div class="wrapper">
-    <div class="sidebar" data-color="green">
-      <div class="logo">
-        <a class="simple-text logo-mini">
-          <img class="avatar border-gray rounded-circle" src="./img/avatar.jpg" alt="avatar">
-        </a>
-        <span class="simple-text logo-normal">
-          <a class="admin-home" href="#"><b title="Trang chủ">ADMIN: DI</b></a>&nbsp; &nbsp; 
-            <a href="#"><i class="fa fa-sign-out fa-lg" title="Đăng xuất" data-fa-transform="shrink-8 down-6"></i></a>
-        </span>
-      </div>
-      <div class="sidebar-wrapper" id="sidebar-wrapper">
-        <ul class="nav">
-          <li>
-            <a href="./dashboard.html">
-              <i class="fa fa-dashboard"></i>
-              <p>Dashboard</p>
-            </a>
-          </li>
-          <li>
-            <a href="./user.html">
-              <i class="fa fa-vcard"></i>
-              <p>User Profile</p>
-            </a>
-          </li>
-          <li class="active">
-            <a href="./account.html">
-              <i class="fa fa-group"></i>
-              <p>Quản lý tài khoản</p>
-            </a>
-          </li>
-          <li>
-            <a href="./type_product.html">
-              <i class="fa fa-shopping-bag"></i>
-              <p><b>Quản lý loại sản phẩm</b></p>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
     <div class="main-panel" id="main-panel">
       <!-- Navbar -->
       <nav class="navbar navbar-expand-lg navbar-transparent  bg-primary  navbar-absolute">
@@ -188,11 +148,11 @@
 			<div class="modal-dialog">
 				<div class="modal-content">
 					<form>
-						<div class="modal-header text-justify">						
+						<div class="modal-header text-justify">
 							<h4 class="modal-title text-success"><b>TẠO TÀI KHOẢN</b></h4>
 							<button type="button" class="close align-middle" data-dismiss="modal" aria-hidden="true">&times;</button>
 						</div>
-						<div class="modal-body">					
+						<div class="modal-body">
 							<div class="form-group">
 								<label>Tên nhà bán hàng</label>
 								<input type="text" class="form-control" required>
@@ -208,7 +168,7 @@
 							<div class="form-group">
 								<label>Loại mật khẩu</label>
 								<input type="text" class="form-control" required>
-							</div>					
+							</div>
 						</div>
 						<div class="modal-footer">
 							<input type="button" class="btn btn-default" data-dismiss="modal" value="Hủy">
@@ -217,17 +177,17 @@
 					</form>
 				</div>
 			</div>
-		</div>  
+		</div>
 		<!-- Edit Modal -->
     <div id="editAccount" class="modal fade">
 			<div class="modal-dialog">
 				<div class="modal-content">
 					<form>
-						<div class="modal-header text-justify">						
+						<div class="modal-header text-justify">
 							<h4 class="modal-title text-warning"><b>CẬP NHẬT TÀI KHOẢN</b></h4>
 							<button type="button" class="close align-middle" data-dismiss="modal" aria-hidden="true">&times;</button>
 						</div>
-						<div class="modal-body">					
+						<div class="modal-body">
 							<div class="form-group">
 								<label>Tên nhà bán hàng</label>
 								<input type="text" class="form-control" required>
@@ -243,7 +203,7 @@
 							<div class="form-group">
 								<label>Loại sản phẩm</label>
 								<input type="text" class="form-control" required>
-							</div>					
+							</div>
 						</div>
 						<div class="modal-footer">
 							<input type="button" class="btn btn-default" data-dismiss="modal" value="Hủy">
@@ -252,17 +212,17 @@
 					</form>
 				</div>
 			</div>
-		</div>  
+		</div>
 		<!-- Delete Modal HTML -->
 		<div id="deleteAccount" class="modal fade">
 			<div class="modal-dialog">
 				<div class="modal-content">
 					<form>
-						<div class="modal-header">						
+						<div class="modal-header">
 							<h4 class="modal-title text-danger">XÓA TÀI KHOẢN</h4>
 							<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
 						</div>
-						<div class="modal-body">					
+						<div class="modal-body">
 							<p>Bạn có chắc muốn xóa tài khoản ... hem?</p>
 							<p class="text-danger"><small>Xóa rồi thì không thể phục hồi nữa</small></p>
 						</div>
@@ -274,7 +234,7 @@
 				</div>
 			</div>
 		</div>
-	  
+
       <footer class="footer">
         <div class=" container-fluid ">
           <div class="copyright" id="copyright">
@@ -283,5 +243,4 @@
         </div>
       </footer>
     </div>
-  </div>
 @endsection

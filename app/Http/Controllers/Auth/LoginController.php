@@ -53,7 +53,7 @@ class LoginController extends Controller
         {
             // lấy type ra so sánh, nhưng type này đã chuyển từ int thành string
             if(auth()->user()->role == 'admin'){
-                return redirect()->route('admin.home');
+                return redirect()->route('dashboard');
             }elseif (auth()->user()->role == 'seller'){
                 return redirect()->route('seller.home');
             }else{

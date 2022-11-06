@@ -1,66 +1,13 @@
 @extends('admin.layouts.app')
 
 @section('content')
-{{--    <div class="container">--}}
-{{--        <div class="row justify-content-center">--}}
-{{--            <div class="col-md-8">--}}
-{{--                <div class="card">--}}
-{{--                    <div class="card-header">{{ __('Dashboard') }}</div>--}}
-
-{{--                    <div class="card-body">--}}
-{{--                        You are a Admin User.--}}
-{{--                    </div>--}}
-{{--                </div>--}}
-{{--            </div>--}}
-{{--        </div>--}}
-{{--    </div>--}}
-<div class="wrapper">
-    <div class="sidebar" data-color="green">
-      <div class="logo">
-        <a href="#" class="simple-text logo-mini" title="Thông tin chi tiết">
-          <img class="avatar border-gray rounded-circle" src="./img/avatar.jpg" alt="avatar">
-        </a>
-        <span class="simple-text logo-normal">
-          <a class="admin-home" href="#"><b title="Trang chủ">ADMIN: DI</b></a>&nbsp; &nbsp; 
-            <a href="#"><i class="fa fa-sign-out fa-lg" title="Đăng xuất" data-fa-transform="shrink-8 down-6"></i></a>
-        </span>
-      </div>
-      <div class="sidebar-wrapper" id="sidebar-wrapper">
-        <ul class="nav">
-          <li class="active">
-            <a href="./dashboard">
-              <i class="fa fa-dashboard"></i>
-              <p><b>Dashboard</b></p>
-            </a>
-          </li>
-          <li>
-            <a href="./user">
-              <i class="fa fa-vcard"></i>
-              <p>User Profile</p>
-            </a>
-          </li>
-          <li>
-            <a href="./account">
-              <i class="fa fa-group"></i>
-              <p>Quản lý tài khoản</p>
-            </a>
-          </li>
-          <li>
-            <a href="./type_product">
-              <i class="fa fa-shopping-bag"></i>
-              <p>Quản lý loại sản phẩm</p>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-    <div class="main-panel" id="main-panel">
+<div class="main-panel" id="main-panel">
       <!-- Navbar -->
       <nav class="navbar navbar-expand-lg navbar-transparent bg-primary navbar-absolute">
         <div class="container-fluid">
           <div class="navbar-wrapper">
 		  <!-- Hiện thanh menu khi thu nhỏ -->
-            <div class="navbar-toggle"> 
+            <div class="navbar-toggle">
               <button type="button" class="navbar-toggler">
                 <span class="navbar-toggler-bar bar1"></span>
                 <span class="navbar-toggler-bar bar2"></span>
@@ -174,15 +121,15 @@
                     </div>
                     </div>
                 </div>
-    
+
               </div>
           </div>-->
-          
+
           <div class="card-body">
             <div class="table-responsive">
             <table class="table">
 				    <thead>
-					    <th class="text-success col-md-2"><h6><b>Thống kê theo</b><h6></th>
+					    <th class="text-success col-md-2"><h6><b>Thống kê theo</b></h6></th>
 						<th>
 							<select id="sort" class="form-control form-control-sm col-md-4">
 							<option>Ngày</option>
@@ -275,7 +222,7 @@
                         <td class="text-right">
                           288000
                         </td>
-                      </tr>                      
+                      </tr>
 					            <tr>
                         <td>
                           DH001
@@ -310,7 +257,7 @@
             </div>
           </div>
         </div>
-	    
+
       <footer class="footer">
         <div class=" container-fluid ">
           <div class="copyright" id="copyright">
@@ -319,5 +266,5 @@
         </div>
       </footer>
     </div>
-  </div>
+</div>
 @endsection
