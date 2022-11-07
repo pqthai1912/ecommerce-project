@@ -401,6 +401,10 @@
             // clear error when focus input
             $('.form-control').focus(function() { $('#error').addClass('d-none'); });
 
+            $(".tab").removeClass("active");
+            // $(".tab").addClass("active"); // instead of this do the below 
+            $("#tab-5").addClass("active");
+
         });
         function readURL(input, id) {
             id = id || '#modal-preview';

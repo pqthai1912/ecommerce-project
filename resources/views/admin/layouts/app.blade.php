@@ -46,7 +46,7 @@
                 <img class="avatar border-gray rounded-circle" src="{{url('/img/avatar.jpg')}}" alt="avatar">
             </a>
             <span class="simple-text logo-normal">
-          <a class="admin-home" href="#"><b title="Trang chủ">ADMIN: DI</b></a>&nbsp; &nbsp;
+            <a class="admin-home" href="#"><b title="Trang chủ">ADMIN: DI</b></a>&nbsp; &nbsp;
                 <a href="{{ route('logout') }}"
                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                 <i class="fa fa-sign-out fa-lg" title="Đăng xuất" data-fa-transform="shrink-8 down-6"></i></a>
@@ -54,39 +54,39 @@
                 <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                     @csrf
                 </form>
-        </span>
+            </span>
         </div>
         <div class="sidebar-wrapper" id="sidebar-wrapper">
             <ul class="nav sidebar-menu" data-widget="tree">
-                <li>
+                <li class="tab" id="tab-1">
                     <a href="{{ route('dashboard') }}">
                         <i class="fa fa-dashboard"></i>
                         <p>Dashboard</p>
                     </a>
                 </li>
-                <li>
+                <li class="tab" id="tab-2">
                     <a href="./user.html">
                         <i class="fa fa-vcard"></i>
                         <p>User Profile</p>
                     </a>
                 </li>
 
-                <li class="treeview">
+                <li class="treeview tab">
                     <a href="./account.html" class="align-middle">
                       <i class="fa fa-dashboard"></i> 
                       <p>Quản lý tài khoản</p>
                       <i class="fa fa-angle-left fa-xl"></i>
                     </a>
                     <ul class="treeview-menu">
-                      <li><a href="./user_account.html"><i class="fa fa-circle-o"></i> Tài khoảng người dùng</a></li> <!--class="active"-->
-                      <li><a href="./seller_account.html"><i class="fa fa-circle-o"></i> Tài khoản nhà bán hàng</a></li>
+                      <li id="tab-3"><a href="./user_account.html"><i class="fa fa-circle-o"></i> Tài khoản người dùng</a></li> <!--class="active"-->
+                      <li id="tab-4"><a href="./seller_account.html"><i class="fa fa-circle-o"></i> Tài khoản nhà bán hàng</a></li>
                     </ul>
                 </li>
 
-                <li class="active">
+                <li class="tab" id="tab-5">
                     <a href="{{ route('category.index') }}">
                         <i class="fa fa-shopping-bag"></i>
-                        <p><b>Quản lý loại sản phẩm</b></p>
+                        <p>Quản lý loại sản phẩm</p>
                     </a>
                 </li>
             </ul>
@@ -108,7 +108,15 @@
         $(document).ready(function() {
             // Javascript method's body can be found in assets/js/demos.js
             demo.initDashboardPageCharts();
+
+            // $(".tab").click(function () {
+            // $(".tab").removeClass("active");
+            // // $(".tab").addClass("active"); // instead of this do the below 
+            // $(this).addClass("active");   
+            // });
         });
+        
     </script>
+    
 </body>
 </html>
