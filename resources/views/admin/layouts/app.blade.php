@@ -37,7 +37,7 @@
     <link href="{{ asset('css/admin.css') }}" rel="stylesheet" />
 
 </head>
-<body>
+<body class="hold-transition sidebar-mini">
 <div class="wrapper">
     {{--nav--}}
     <div class="sidebar" data-color="green">
@@ -57,7 +57,7 @@
         </span>
         </div>
         <div class="sidebar-wrapper" id="sidebar-wrapper">
-            <ul class="nav">
+            <ul class="nav sidebar-menu" data-widget="tree">
                 <li>
                     <a href="{{ route('dashboard') }}">
                         <i class="fa fa-dashboard"></i>
@@ -70,12 +70,19 @@
                         <p>User Profile</p>
                     </a>
                 </li>
-                <li>
-                    <a href="./account.html">
-                        <i class="fa fa-group"></i>
-                        <p>Quản lý tài khoản</p>
+
+                <li class="treeview">
+                    <a href="./account.html" class="align-middle">
+                      <i class="fa fa-dashboard"></i> 
+                      <p>Quản lý tài khoản</p>
+                      <i class="fa fa-angle-left fa-xl"></i>
                     </a>
+                    <ul class="treeview-menu">
+                      <li><a href="./user_account.html"><i class="fa fa-circle-o"></i> Tài khoảng người dùng</a></li> <!--class="active"-->
+                      <li><a href="./seller_account.html"><i class="fa fa-circle-o"></i> Tài khoản nhà bán hàng</a></li>
+                    </ul>
                 </li>
+
                 <li class="active">
                     <a href="{{ route('category.index') }}">
                         <i class="fa fa-shopping-bag"></i>

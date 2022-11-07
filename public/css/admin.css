@@ -6,8 +6,394 @@
   color: rgb(234, 59, 118);
 }
 
+/*
+ * Core: General Layout Style
+ * -------------------------
+ */
+ .hold-transition .content-wrapper,
+ .hold-transition .right-side,
+ .hold-transition .main-footer,
+ .hold-transition .main-sidebar,
+ .hold-transition .left-side,
+ .hold-transition .main-header .navbar,
+ .hold-transition .main-header .logo,
+ .hold-transition .menu-open .fa-angle-left {
+   /* Fix for IE */
+   -webkit-transition: none;
+   -o-transition: none;
+   transition: none;
+ }
+ /*
+  * Component: Sidebar
+  * ------------------
+  */
+ 
+ .sidebar-menu {
+   list-style: none;
+   margin: 0;
+   padding: 0;
+ }
+ .sidebar-menu > li {
+   position: relative;
+   margin: 0;
+   padding: 0;
+ }
+ .sidebar-menu > li > a {
+   padding: 12px 5px 12px 15px;
+   display: block;
+ }
+ .sidebar-menu > li > a > .fa,
+ .sidebar-menu > li > a > .glyphicon,
+ .sidebar-menu > li > a > .ion {
+   width: 20px;
+ }
+ .sidebar-menu > li .label,
+ .sidebar-menu > li .badge {
+   margin-right: 5px;
+ }
+ .sidebar-menu > li .badge {
+   margin-top: 3px;
+ }
+ .sidebar-menu li.header {
+   padding: 10px 25px 10px 15px;
+   font-size: 12px;
+ }
+ .sidebar-menu li > a > .fa-angle-left,
+ .sidebar-menu li > a > .pull-right-container > .fa-angle-left {
+   width: auto;
+   height: auto;
+   padding: 0;
+   margin-right: 10px;
+   -webkit-transition: transform 0.5s ease;
+   -o-transition: transform 0.5s ease;
+   transition: transform 0.5s ease;
+ }
+ .sidebar-menu li > a > .fa-angle-left {
+   position: absolute;
+   top: 40%;
+   right: 10px;
+   margin-top: -8px;
+   font-size: 24px;
+ }
+ .sidebar-menu .menu-open > a > .fa-angle-left,
+ .sidebar-menu .menu-open > a > .pull-right-container > .fa-angle-left {
+   -webkit-transform: rotate(-90deg);
+   -ms-transform: rotate(-90deg);
+   -o-transform: rotate(-90deg);
+   transform: rotate(-90deg);
+ }
+ .sidebar-menu .active > .treeview-menu {
+   display: block;
+ }
+ /*
+  * Component: Sidebar Mini
+  */
+ @media (min-width: 768px) {
+   .sidebar-mini.sidebar-collapse .content-wrapper,
+   .sidebar-mini.sidebar-collapse .right-side,
+   .sidebar-mini.sidebar-collapse .main-footer {
+     margin-left: 50px !important;
+     z-index: 840;
+   }
+   .sidebar-mini.sidebar-collapse .main-sidebar {
+     -webkit-transform: translate(0, 0);
+     -ms-transform: translate(0, 0);
+     -o-transform: translate(0, 0);
+     transform: translate(0, 0);
+     width: 50px !important;
+     z-index: 850;
+   }
+   .sidebar-mini.sidebar-collapse .sidebar-menu > li {
+     position: relative;
+   }
+   .sidebar-mini.sidebar-collapse .sidebar-menu > li > a {
+     margin-right: 0;
+   }
+   .sidebar-mini.sidebar-collapse .sidebar-menu > li > a > span {
+     border-top-right-radius: 4px;
+   }
+   .sidebar-mini.sidebar-collapse .sidebar-menu > li:not(.treeview) > a > span {
+     border-bottom-right-radius: 4px;
+   }
+   .sidebar-mini.sidebar-collapse .sidebar-menu > li > .treeview-menu {
+     padding-top: 5px;
+     padding-bottom: 5px;
+     border-bottom-right-radius: 4px;
+   }
+   .sidebar-mini.sidebar-collapse .main-sidebar .user-panel > .info,
+   .sidebar-mini.sidebar-collapse .sidebar-form,
+   .sidebar-mini.sidebar-collapse .sidebar-menu > li > a > span,
+   .sidebar-mini.sidebar-collapse .sidebar-menu > li > .treeview-menu,
+   .sidebar-mini.sidebar-collapse .sidebar-menu > li > a > .pull-right,
+   .sidebar-mini.sidebar-collapse .sidebar-menu li.header {
+     display: none !important;
+     -webkit-transform: translateZ(0);
+   }
+   .sidebar-mini.sidebar-collapse .main-header .logo {
+     width: 50px;
+   }
+   .sidebar-mini.sidebar-collapse .main-header .logo > .logo-mini {
+     display: block;
+     margin-left: -15px;
+     margin-right: -15px;
+     font-size: 18px;
+   }
+   .sidebar-mini.sidebar-collapse .main-header .logo > .logo-lg {
+     display: none;
+   }
+   .sidebar-mini.sidebar-collapse .main-header .navbar {
+     margin-left: 50px;
+   }
+ }
+ .sidebar-mini:not(.sidebar-mini-expand-feature).sidebar-collapse .sidebar-menu > li:hover > a > span:not(.pull-right),
+ .sidebar-mini:not(.sidebar-mini-expand-feature).sidebar-collapse .sidebar-menu > li:hover > .treeview-menu {
+   display: block !important;
+   position: absolute;
+   width: 180px;
+   left: 50px;
+ }
+ .sidebar-mini:not(.sidebar-mini-expand-feature).sidebar-collapse .sidebar-menu > li:hover > a > span {
+   top: 0;
+   margin-left: -3px;
+   padding: 12px 5px 12px 20px;
+   background-color: inherit;
+ }
+ .sidebar-mini:not(.sidebar-mini-expand-feature).sidebar-collapse .sidebar-menu > li:hover > a > .pull-right-container {
+   position: relative !important;
+   float: right;
+   width: auto !important;
+   left: 180px !important;
+   top: -22px !important;
+   z-index: 900;
+ }
+ .sidebar-mini:not(.sidebar-mini-expand-feature).sidebar-collapse .sidebar-menu > li:hover > a > .pull-right-container > .label:not(:first-of-type) {
+   display: none;
+ }
+ .sidebar-mini:not(.sidebar-mini-expand-feature).sidebar-collapse .sidebar-menu > li:hover > .treeview-menu {
+   top: 44px;
+   margin-left: 0;
+ }
+ .sidebar-expanded-on-hover .main-footer,
+ .sidebar-expanded-on-hover .content-wrapper {
+   margin-left: 50px;
+ }
+ .sidebar-expanded-on-hover .main-sidebar {
+   box-shadow: 3px 0 8px rgba(0, 0, 0, 0.125);
+ }
+ .sidebar-menu,
+ .main-sidebar .user-panel,
+ .sidebar-menu > li.header {
+   white-space: nowrap;
+   overflow: hidden;
+ }
+ .sidebar-menu:hover {
+   overflow: visible;
+ }
+ .sidebar-form,
+ .sidebar-menu > li.header {
+   overflow: hidden;
+   text-overflow: clip;
+ }
+ .sidebar-menu li > a {
+   position: relative;
+ }
+ .sidebar-menu li > a > .pull-right-container {
+   position: absolute;
+   right: 10px;
+   top: 50%;
+   margin-top: -7px;
+ }
+ /*
+  * Component: Button
+  * -----------------
+  */
+ 
+ .treeview-menu {
+   display: none;
+   list-style: none;
+   padding: 0;
+   margin: 0;
+   padding-left: 5px;
+ }
+ .treeview-menu .treeview-menu {
+   padding-left: 20px;
+ }
+ .treeview-menu > li {
+   margin: 0;
+ }
+ .treeview-menu > li > a {
+   padding: 5px 5px 5px 15px;
+   display: block;
+   font-size: 14px;
+ }
+ .treeview-menu > li > a > .fa,
+ .treeview-menu > li > a > .glyphicon,
+ .treeview-menu > li > a > .ion {
+   width: 20px;
+ }
+ .treeview-menu > li > a > .pull-right-container > .fa-angle-left,
+ .treeview-menu > li > a > .pull-right-container > .fa-angle-down,
+ .treeview-menu > li > a > .fa-angle-left,
+ .treeview-menu > li > a > .fa-angle-down {
+   width: auto;
+ }
+ 
+ .nav > li > a > .label {
+   position: absolute;
+   top: 2px;
+   right: 7px;
+   text-align: center;
+   font-size: 9px;
+   padding: 2px 3px;
+   line-height: .9;
+   border-radius: 5px;
+ }
+ /* ============================================ */
+ .messages-menu{
+   margin-right: 16px;;
+ }
+ .dropdown-menu {
+   box-shadow: none;
+   border: 2px solid #04AA6D;
+   border-radius: 5px;
+ }
+ .SeeAll{
+   padding-bottom: 8px;
+ }
+ .dropdown-menu > li > a {
+   color: #777;
+ }
+ .navbar-nav > .notifications-menu > .dropdown-menu,
+ .navbar-nav > .messages-menu > .dropdown-menu{
+   width: 320px;
+   padding: 0 0 0 0;
+   margin: 0;
+   top: 100%;
+ }
+ .navbar-nav > .notifications-menu > .dropdown-menu > li,
+ .navbar-nav > .messages-menu > .dropdown-menu > li
+ {
+   position: relative;
+ }
+ .navbar-nav > .notifications-menu > .dropdown-menu > li.header,
+ .navbar-nav > .messages-menu > .dropdown-menu > li.header {
+   border-top-left-radius: 4px;
+   border-top-right-radius: 4px;
+   border-bottom-right-radius: 0;
+   border-bottom-left-radius: 0;
+   background-color: #ffffff;
+   padding: 7px 10px;
+   border-bottom: 1px solid #f4f4f4;
+   color: #04AA6D;
+   font-size: 14px;
+ }
+ .navbar-nav > .notifications-menu > .dropdown-menu > li.footer > a,
+ .navbar-nav > .messages-menu > .dropdown-menu > li.footer > a{
+   border-top-left-radius: 0;
+   border-top-right-radius: 0;
+   border-bottom-right-radius: 4px;
+   border-bottom-left-radius: 4px;
+   font-size: 12px;
+   background-color: #fff;
+   padding: 7px 10px;
+   border-bottom: 1px solid #eeeeee;
+   color: rgb(0, 0, 0) !important;
+   text-align: center;
+ }
+ 
+ 
+ .navbar-nav > .notifications-menu > .dropdown-menu > li .menu,
+ .navbar-nav > .messages-menu > .dropdown-menu > li .menu{
+   max-height: 200px;
+   margin: 0;
+   padding: 0;
+   list-style: none;
+   overflow-x: hidden;
+ }
+ .navbar-nav > .notifications-menu > .dropdown-menu > li .menu > li > a,
+ .navbar-nav > .messages-menu > .dropdown-menu > li .menu > li > a{
+   display: block;
+   white-space: nowrap;
+   /* Prevent text from breaking */
+   border-bottom: 1px solid #f4f4f4;
+ }
+ .navbar-nav > .notifications-menu > .dropdown-menu > li .menu > li > a {
+   color: #444444;
+   overflow: hidden;
+   text-overflow: ellipsis;
+   padding: 10px;
+ }
+ 
+ .navbar-nav > .messages-menu > .dropdown-menu > li .menu > li > a {
+   margin: 0;
+   padding: 10px 10px;
+ }
+ .navbar-nav > .messages-menu > .dropdown-menu > li .menu > li > a > div > img {
+   margin: auto 10px auto auto;
+   width: 40px;
+   height: 40px;
+ }
+ .navbar-nav > .messages-menu > .dropdown-menu > li .menu > li > a > h4 {
+   padding: 0;
+   margin: 0 0 0 45px;
+   color: #444444;
+   font-size: 15px;
+   position: relative;
+ }
+ .navbar-nav > .messages-menu > .dropdown-menu > li .menu > li > a > h4 > small {
+   color: #999999;
+   font-size: 10px;
+   position: absolute;
+   top: 0;
+   right: 0;
+ }
+ .navbar-nav > .messages-menu > .dropdown-menu > li .menu > li > a > p {
+   /* margin: 0 0 0 45px; */
+   font-size: 12px;
+   color: #888888;
+ }
+ .navbar-nav > .messages-menu > .dropdown-menu > li .menu > li > a:before,
+ .navbar-nav > .messages-menu > .dropdown-menu > li .menu > li > a:after {
+   content: " ";
+   display: table;
+ }
+ .navbar-nav > .messages-menu > .dropdown-menu > li .menu > li > a:after {
+   clear: both;
+ }
+ .lineMessage:hover {
+   color:#444444;
+ }
+ @media (max-width: 991px){
+   #notify-menu {
+     display: none;
+   }
+ }
+ /* ============================================ */
+ 
+ /* ====================================== */
+ 
+ .label-warning {
+   background-color: #f39c12 !important;
+ }
+ 
+ .label-success {
+   background-color: #00a65a !important;
+ }
+ /* ====================================== */
+
+
+
+
+
+
+
+
+
+
+
+
 .img-type-product{
-  width: 5rem;
+  width: 5rem; 
   height: 5rem;
 }
 td {
@@ -17,6 +403,27 @@ td {
 tr {
   font-size: 18px;
   /* font-size: 1.1vw; */
+}
+.status-center {
+  text-align: center;
+}
+.pending-SellerAccount{
+  background-color: rgb(234, 135, 14);
+  border-radius: 17px;
+  padding: 8px;
+  font-size: 12px;
+  color: #FFFFFF;
+}
+.pending-SellerAccount:hover{
+  color: rgb(254, 186, 212);
+  text-decoration: none;
+}
+.approved-SellerAccount{
+  background-color: rgb(3, 191, 87);
+  border-radius: 17px;
+  padding: 8px;
+  font-size: 12px;
+  color: #FFFFFF;
 }
 .pagination {
 	float: right;
@@ -36,11 +443,11 @@ tr {
 }
 .pagination li a:hover {
 	color: #666;
-}
+}	
 .pagination li.active a, .pagination li.active a.page-link {
 	background: #04AA6D;
 }
-.pagination li.active a:hover {
+.pagination li.active a:hover {        
 	background: #04AA6D;
 }
 .pagination li.disabled i {
@@ -54,7 +461,7 @@ tr {
 	float: left;
 	margin-top: 10px;
 	font-size: 13px;
-}
+} 
 .animated {
   -webkit-animation-duration: 1s;
   animation-duration: 1s;
@@ -3951,6 +4358,10 @@ Created using IcoMoon - icomoon.io
   background-color: #FFFFFF;
   box-shadow: 0 1px 15px 1px rgba(39, 39, 39, 0.1);
 }
+.sidebar .nav .treeview .treeview-menu li.active>a{
+  background-color: #FFFFFF;
+  box-shadow: 0 1px 15px 1px rgba(39, 39, 39, 0.1);
+}
 
 .sidebar .nav p,
 .off-canvas-sidebar .nav p {
@@ -4217,10 +4628,10 @@ Created using IcoMoon - icomoon.io
 .main-panel>.navbar {
   margin-bottom: 0;
 }
-
-.main-panel .header {
+/* ====================NOTE MESS NOTIFICATION ================== */
+/* .main-panel .header {
   margin-bottom: 50px;
-}
+} */
 
 .perfect-scrollbar-on .sidebar,
 .perfect-scrollbar-on .main-panel {
@@ -4269,10 +4680,10 @@ Created using IcoMoon - icomoon.io
 .panel-header-lg {
   height: 380px;
 }
-
-.footer {
+/* ============== Mess notifi =====================*/
+/* .footer {
   padding: 24px 0;
-}
+} */
 
 .footer.footer-default {
   background-color: #f2f2f2;
@@ -4914,12 +5325,13 @@ Created using IcoMoon - icomoon.io
 
   .navbar .dropdown.show .dropdown-menu,
   .navbar .dropdown .dropdown-menu {
-    background-color: transparent;
+    /* ================================MESS NOTIFI===================== */
+    /* background-color: transparent; */
     border: 0;
     transition: none;
     -webkit-box-shadow: none;
     box-shadow: none;
-    width: auto;
+    /* width: auto; */
     margin: 0px 1rem;
     margin-top: 0px;
   }
