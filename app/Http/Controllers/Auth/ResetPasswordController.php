@@ -27,4 +27,20 @@ class ResetPasswordController extends Controller
      * @var string
      */
     protected $redirectTo = RouteServiceProvider::HOME;
+
+    protected function rules()
+    {
+        return [
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ];
+    }
+
+    protected function validationErrorMessages()
+    {
+        return [
+            'password.required' => 'Vui lòng nhập mật khẩu',
+            'password.min' => 'Mật khẩu phải tối thiểu 8 ký tự',
+            'password.confirmed' => 'Xác nhận mật khẩu không khớp với mật khẩu',
+        ];
+    }
 }

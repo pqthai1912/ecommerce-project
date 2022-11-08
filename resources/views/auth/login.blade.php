@@ -25,12 +25,6 @@
                                 <h4 class="fw-bold text-center mb-3" style="letter-spacing: 1px;">Đăng nhập</h4>
 
                                 @include('flash-message')
-                                @if ($errors->any())
-                                    <div class="alert">
-                                        <span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
-                                        {{$errors->first()}}
-                                    </div>
-                                @endif
 
                                 <div class="input-field">
                                     <input id="email" type="text" class="form-control inputEmail" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>

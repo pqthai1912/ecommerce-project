@@ -116,7 +116,7 @@
                   </ul>
                 </li>
                 <!-- Tasks: style can be found in dropdown.less -->
-                
+
                 <!-- User Account: style can be found in dropdown.less -->
                 <!-- Control Sidebar Toggle Button -->
               </ul>
@@ -273,6 +273,27 @@
             --------------------------------------------
             --------------------------------------------*/
             var table = $('.data-table').DataTable({
+                language: {
+                    emptyTable:     "Không có dữ liệu trong bảng",
+                    info:           "HIển thị _START_ đến _END_ trong số _TOTAL_ mục nhập",
+                    infoEmpty:      "Hiển thị 0 đến 0 trong số 0 mục nhập",
+                    infoFiltered:   "(Được lọc từ tổng số _MAX_ mục nhập)",
+                    infoPostFix:    "",
+                    loadingRecords: "Đang tải...",
+                    search:         "Tìm kiếm:",
+                    searchPlaceholder: "Bạn đang muốn tìm...",
+                    zeroRecords:    "Không tìm thấy kết quả",
+                    paginate: {
+                        'previous': 'Trước',
+                        'next': 'Sau'
+                    },
+                    lengthMenu: 'Hiển thị <select>'+
+                        '<option value="10">10</option>'+
+                                '<option value="20">20</option>'+
+                            '<option value="30">30</option>'+
+                            '<option value="-1">Tất cả</option>'+
+                            '</select> mục'
+                },
                 processing: true,
                 serverSide: true,
                 ajax: "{{ route('category.index') }}",
@@ -402,7 +423,7 @@
             $('.form-control').focus(function() { $('#error').addClass('d-none'); });
 
             $(".tab").removeClass("active");
-            // $(".tab").addClass("active"); // instead of this do the below 
+            // $(".tab").addClass("active"); // instead of this do the below
             $("#tab-5").addClass("active");
 
         });

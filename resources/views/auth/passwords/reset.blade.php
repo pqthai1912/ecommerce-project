@@ -12,7 +12,7 @@
             </div>
             <div class="col-md-6 col-lg-7">
               <div class="card-body p-4 p-lg-5">
-                <form method="POST" action="{{ route('password.update') }}">
+                <form novalidate method="POST" action="{{ route('password.update') }}">
                   @csrf
                   <div class="d-flex mb-3 pb-1">
                     <div class="col-md-1">
@@ -25,19 +25,19 @@
                   </div>
 
                   <h4 class="fw-bold text-center mb-3 pb-3" style="letter-spacing: 1px;">{{ __('Reset Password') }}</h4>
-                  @if ($errors->any())
-                      <div class="alert">
-                        <span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
-                        {!! implode('', $errors->all(':message')) !!}
-                      </div>
-                  @endif
+                    @if ($errors->any())
+                        <div class="alert">
+                            <span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+                            {{$errors->first()}}
+                        </div>
+                    @endif
                   <input type="hidden" name="token" value="{{ $token }}">
                   <div class="form-floating mb-3">
-                    <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" placeholder="Enter Your Email" value="{{ $email ?? old('email') }}" name="email" required autocomplete="email" autofocus>
+                    <input type="email" class="form-control" id="email" value="{{ $email ?? old('email') }}" name="email" readonly>
                     <label for="email">{{ __('Email') }}</label>
                   </div>
                   <div class="form-floating mb-3">
-                    <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" placeholder="Enter Your Password" name="password" required autocomplete="new-password">
+                    <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" placeholder="Enter Your Password" name="password" required autocomplete="new-password" autofocus>
                     <label for="password">Mật khẩu</label>
                   </div>
                   <div class="form-floating mb-3">

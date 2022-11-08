@@ -7,6 +7,7 @@ use App\Providers\RouteServiceProvider;
 use Illuminate\Support\Facades\Auth; // them cai nay
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Support\Facades\Validator;
 
 class LoginController extends Controller
 {
@@ -44,10 +45,20 @@ class LoginController extends Controller
     public function login(Request $request)
     {
         $input = $request->all();
-        $this->validate($request,[
+        $messages = [
+            'email.required' => 'Vui lòng nhập email',
+            'email.email' => 'Email không đúng định dạng',
+            'password.required' => 'Vui lòng nhập mật khẩu',
+        ];
+        $rules = [
             'email' => 'required|email',
             'password' => 'required',
-        ]);
+        ];
+        $validator = Validator::make($request->all(),$rules,$messages);
+        if ($validator->fails()){
+            return redirect()->route('login')
+                ->with('error',$validator->errors()->first());
+        }
 
         if(auth()->attempt(array('email'=>$input['email'],'password'=> $input['password'])))
         {
