@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\File;
 
@@ -40,7 +41,7 @@ class CategoriesController extends Controller
                     return $btn;
                 })
                 ->rawColumns(['image','action'])
-                ->make(true);
+                ->make();
         }
 
         return view('admin.typeProduct');
@@ -86,7 +87,7 @@ class CategoriesController extends Controller
         }
 
         $details = ['name' => $request->input('name'),
-                    'slug' => $request->input('slug'),
+                    'slug' => Str::slug($request->input('slug')),
                     'description' => $request->input('description'),
                     'status' => $request->input('status') ? '1' : '0',
                     'popular' => $request->input('popular') ? '1' : '0',

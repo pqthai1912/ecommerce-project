@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\BrandsController;
 use App\Http\Controllers\Admin\CategoriesController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
@@ -45,6 +46,10 @@ Route::group(['prefix' => 'admin'], function() {
         // "admin::admin.area.index"
         // https://localhost/ecommerce/public/admin/category
         Route::resource('category', CategoriesController::class);
+
+        // "admin::admin.area.index"
+        // https://localhost/ecommerce/public/admin/brand
+        Route::resource('brand', BrandsController::class);
     });
 
 });

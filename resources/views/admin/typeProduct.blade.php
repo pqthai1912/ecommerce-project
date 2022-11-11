@@ -344,9 +344,15 @@
                     }
                     $('#description').val(data.description);
                     if (data.status === 1)
-                        $('#status').prop("checked", true);
+                        $('#status').attr("checked", true);
+                    else
+                        $('#status').attr("checked", false);
+
                     if (data.popular === 1)
-                        $('#popular').prop("checked", true);
+                        $('#popular').attr("checked", true);
+                    else
+                        $('#popular').attr("checked", false);
+
                     $('#meta_title').val(data.meta_title);
                     $('#meta_description').val(data.meta_description);
                     $('#meta_keywords').val(data.meta_keywords);

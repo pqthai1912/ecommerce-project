@@ -73,7 +73,7 @@
 
                 <li class="treeview tab">
                     <a href="./account.html" class="align-middle">
-                      <i class="fa fa-dashboard"></i> 
+                      <i class="fa fa-dashboard"></i>
                       <p>Quản lý tài khoản</p>
                       <i class="fa fa-angle-left fa-xl"></i>
                     </a>
@@ -87,6 +87,12 @@
                     <a href="{{ route('category.index') }}">
                         <i class="fa fa-shopping-bag"></i>
                         <p>Quản lý loại sản phẩm</p>
+                    </a>
+                </li>
+                <li class="tab" id="tab-6">
+                    <a href="{{ route('brand.index') }}">
+                        <i class="fa fa-shopping-bag"></i>
+                        <p>Quản lý thương hiệu</p>
                     </a>
                 </li>
             </ul>
@@ -111,12 +117,12 @@
 
             // $(".tab").click(function () {
             // $(".tab").removeClass("active");
-            // // $(".tab").addClass("active"); // instead of this do the below 
-            // $(this).addClass("active");   
+            // // $(".tab").addClass("active"); // instead of this do the below
+            // $(this).addClass("active");
             // });
         });
-        
+
     </script>
-    
+
 </body>
 </html>

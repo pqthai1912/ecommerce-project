@@ -14,10 +14,10 @@ return new class extends Migration
     public function up()
     {
         Schema::create('categories', function (Blueprint $table) {
-            $table->id();
+            $table->increments('id');
             $table->string('name');
             $table->string('slug');
-            $table->string('image');
+            $table->string('image')->nullable();
             $table->longText('description');
             $table->tinyInteger('status')->default('0');
             $table->tinyInteger('popular')->default('0');
