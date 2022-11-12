@@ -89,7 +89,15 @@
                         <p>Quản lý loại sản phẩm</p>
                     </a>
                 </li>
+
                 <li class="tab" id="tab-6">
+                    <a href="#">
+                      <i class="fa fa-shopping-bag"></i>
+                      <p>Quản lý sản phẩm</p>
+                    </a>
+                  </li>
+
+                <li class="tab" id="tab-7">
                     <a href="{{ route('brand.index') }}">
                         <i class="fa fa-shopping-bag"></i>
                         <p>Quản lý thương hiệu</p>

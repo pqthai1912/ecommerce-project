@@ -415,7 +415,7 @@ tr {
   color: #FFFFFF;
 }
 .pending-SellerAccount:hover{
-  color: rgb(254, 186, 212);
+  color: rgb(36, 36, 36);
   text-decoration: none;
 }
 .approved-SellerAccount{
@@ -424,6 +424,14 @@ tr {
   padding: 8px;
   font-size: 12px;
   color: #FFFFFF;
+}
+@media (max-width: 908px) {
+  .pending-SellerAccount{
+    font-size: 9px;
+  }
+  .approved-SellerAccount{
+    font-size: 9px;
+  }
 }
 .pagination {
 	float: right;
@@ -445,10 +453,10 @@ tr {
 	color: #666;
 }	
 .pagination li.active a, .pagination li.active a.page-link {
-	background: #04AA6D;
+	background: #007bff;
 }
 .pagination li.active a:hover {        
-	background: #04AA6D;
+	background: #3597ff;
 }
 .pagination li.disabled i {
 	color: #ccc;
@@ -1000,7 +1008,7 @@ fieldset[disabled] .navbar .navbar-nav>a.btn.active {
 }
 
 .btn-primary {
-  background-color: #f96332;
+  background-color: #007bff;
   color: #FFFFFF;
 }
 
@@ -2396,7 +2404,7 @@ p.description {
 .text-primary,
 a.text-primary:focus,
 a.text-primary:hover {
-  color: #f96332 !important;
+  color: #326af9 !important;
 }
 
 .text-info,
@@ -4107,7 +4115,7 @@ Created using IcoMoon - icomoon.io
 
 .table>thead>tr>th {
   border-bottom-width: 1px;
-  font-size: 1.45em;
+  font-size: 1.2em;
   font-weight: 300;
   border: 0;
 }
@@ -4587,6 +4595,21 @@ Created using IcoMoon - icomoon.io
 .sidebar[data-color="yellow"] .nav li.active>a:not([data-toggle="collapse"]) i,
 .off-canvas-sidebar[data-color="yellow"] .nav li.active>a:not([data-toggle="collapse"]) i {
   color: #FFB236;
+}
+
+.sidebar[data-color="blue"]:after,
+.off-canvas-sidebar[data-color="blue"]:after {
+  background: #3679ff;
+}
+
+.sidebar[data-color="blue"] .nav li.active>a:not([data-toggle="collapse"]),
+.off-canvas-sidebar[data-color="blue"] .nav li.active>a:not([data-toggle="collapse"]) {
+  color: #3679ff;
+}
+
+.sidebar[data-color="blue"] .nav li.active>a:not([data-toggle="collapse"]) i,
+.off-canvas-sidebar[data-color="blue"] .nav li.active>a:not([data-toggle="collapse"]) i {
+  color: #3679ff;
 }
 
 .visible-on-sidebar-regular {

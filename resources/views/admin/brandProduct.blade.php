@@ -374,7 +374,7 @@
             $('.form-control').focus(function() { $('#error').addClass('d-none'); });
 
             $(".tab").removeClass("active");
-            $("#tab-6").addClass("active");
+            $("#tab-7").addClass("active");
 
         });
     </script>
