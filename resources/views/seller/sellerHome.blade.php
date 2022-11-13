@@ -164,10 +164,10 @@
                     <th><b>Chi tiết đơn hàng</b></th>
                     <th><b>Thời gian</b></th>
                     <th><b>Doanh thu</b></th>
-                              <th class="text-right"><b>Thao tác</b></th>
+                    <th class="text-right"><b>Thao tác</b></th>
                   </thead>
                   <tbody>                     
-                              <tr>
+                    <tr>
                       <td>
                         DH001
                       </td>
@@ -184,10 +184,18 @@
                       </td>
                       <td class="text-right">
                         <a href="#editTypeProduct" data-toggle="modal" style="margin-right:2vw"><i class="fa fa-pencil fa-2x text-warning" ></i></a>
-                                    <a href="#deleteTypeProduct" data-toggle="modal"><i class="fa fa-trash fa-2x text-danger" ></i></a>
+                         <a href="#deleteTypeProduct" data-toggle="modal"><i class="fa fa-trash fa-2x text-danger" ></i></a>
                       </td>
                     </tr>
                   </tbody>
+                  <thead>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th class="text-left text-white bg-primary" colspan="2">
+                        <b> Tổng tiền: 189500000</b>
+                    </th>
+                  </thead>
                 </table>
                 <div class="clearfix">
                   <ul class="pagination" style="float:right">
