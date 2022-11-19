@@ -142,7 +142,7 @@
                 <h4 class="card-title text-success text-uppercase"> <b>Danh sách thương hiệu</b></h4>
                 <div class="row">
                   <div class="col-md-4">
-                      <a class="btn btn-success" href="javascript:void(0)" id="createNewCategory"><i class="fa fa-plus-circle fa-lg" aria-hidden="true"></i><span style="font-size: 1.2rem;">&nbsp;Tạo thương hiệu mới</span></a>
+                      <a class="btn btn-success" href="javascript:void(0)" id="createNewBrand"><i class="fa fa-plus-circle fa-lg" aria-hidden="true"></i><span style="font-size: 1.2rem;">&nbsp;Tạo thương hiệu mới</span></a>
                   </div>
                 </div>
                 <div class="table-responsive">
@@ -202,13 +202,6 @@
             </div>
         </div>
     </div>
-      <footer class="footer">
-        <div class=" container-fluid ">
-          <div class="copyright" id="copyright">
-            &copy; 2022, Designed by DT Coded by Di
-          </div>
-        </div>
-      </footer>
     </div>
 
     <script type="text/javascript">
@@ -271,7 +264,7 @@
             Click to Add Button
             --------------------------------------------
             --------------------------------------------*/
-            $('#createNewCategory').click(function () {
+            $('#createNewBrand').click(function () {
                 $('#saveBtn').val("create-brand");
                 $('#status').attr('checked',true); // jQuery 1.5.x and below
                 $('#brand_id').val('');
@@ -285,13 +278,13 @@
             Click to Edit Button
             --------------------------------------------
             --------------------------------------------*/
-            $('body').on('click', '.editCategory', function () {
+            $('body').on('click', '.editBrand', function () {
                 var brand_id = $(this).data('id'); // id này có thể khác id cột, vì nó phụ thuộc vào csdl
 
                 // url này hướng tới hàm edit trong admin
                 $.get("{{ route('brand.index') }}" +'/' + brand_id +'/edit', function (data) {
                     $('#modelHeading').html("Cập nhật thương hiệu");
-                    $('#saveBtn').val("edit-user");
+                    $('#saveBtn').val("edit-brand");
                     $('#ajaxModel').modal('show');
                     $('#brand_id').val(data.id);
                     $('#name').val(data.name);
@@ -334,7 +327,7 @@
                             $('#brandForm').trigger("reset");
                             $('#ajaxModel').modal('hide');
                             table.draw();
-                            alert(response.message);
+                            // alert(response.message);
                         }else{
                             $('#brandForm').trigger("reset");
                             $('#ajaxModel').modal('hide');
@@ -353,10 +346,12 @@
             Delete Category Code
             --------------------------------------------
             --------------------------------------------*/
-            $('body').on('click', '.deleteCategory', function () {
+            $('body').on('click', '.deleteBrand', function () {
 
                 var brand_id = $(this).data("id");
-                confirm("Bạn thật sự muốn xóa!");
+                if(!confirm("Bạn thật sự muốn xóa?")){
+                    return false;
+                } // để ngăn việc delete nếu ấn cancel
 
                 $.ajax({
                     type: "DELETE",

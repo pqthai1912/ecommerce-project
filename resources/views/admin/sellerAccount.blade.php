@@ -103,7 +103,7 @@
             </ul>
           </li>
           <!-- Tasks: style can be found in dropdown.less -->
-          
+
           <!-- User Account: style can be found in dropdown.less -->
           <!-- Control Sidebar Toggle Button -->
         </ul>
@@ -186,11 +186,11 @@
   <div class="modal-dialog">
     <div class="modal-content">
       <form>
-        <div class="modal-header text-justify">						
+        <div class="modal-header text-justify">
           <h4 class="modal-title text-success"><b>TẠO TÀI KHOẢN</b></h4>
           <button type="button" class="close align-middle" data-dismiss="modal" aria-hidden="true">&times;</button>
         </div>
-        <div class="modal-body">					
+        <div class="modal-body">
           <div class="form-group">
             <label>Tên người dùng</label>
             <input type="text" class="form-control" required>
@@ -206,7 +206,7 @@
           <div class="form-group">
             <label>Xác nhận mật khẩu</label>
             <input type="text" class="form-control" required>
-          </div>					
+          </div>
         </div>
         <div class="modal-footer">
           <input type="button" class="btn btn-default" data-dismiss="modal" value="Hủy">
@@ -215,17 +215,17 @@
       </form>
     </div>
   </div>
-</div>  
+</div>
 <!-- Edit Modal -->
 <div id="editAccount" class="modal fade">
   <div class="modal-dialog">
     <div class="modal-content">
       <form>
-        <div class="modal-header text-justify">						
+        <div class="modal-header text-justify">
           <h4 class="modal-title text-warning"><b>CẬP NHẬT TÀI KHOẢN</b></h4>
           <button type="button" class="close align-middle" data-dismiss="modal" aria-hidden="true">&times;</button>
         </div>
-        <div class="modal-body">					
+        <div class="modal-body">
           <div class="form-group">
             <label>Tên người dùng</label>
             <input type="text" class="form-control" required>
@@ -241,7 +241,7 @@
           <div class="form-group">
             <label>Xác nhận mật khẩu</label>
             <input type="text" class="form-control" required>
-          </div>					
+          </div>
         </div>
         <div class="modal-footer">
           <input type="button" class="btn btn-default" data-dismiss="modal" value="Hủy">
@@ -250,17 +250,17 @@
       </form>
     </div>
   </div>
-</div>  
+</div>
 <!-- Delete Modal HTML -->
 <div id="deleteAccount" class="modal fade">
   <div class="modal-dialog">
     <div class="modal-content">
       <form>
-        <div class="modal-header">						
+        <div class="modal-header">
           <h4 class="modal-title text-danger">XÓA TÀI KHOẢN</h4>
           <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
         </div>
-        <div class="modal-body">					
+        <div class="modal-body">
           <p>Bạn có chắc muốn xóa tài khoản ... hem?</p>
           <p class="text-danger"><small>Xóa rồi thì không thể phục hồi nữa</small></p>
         </div>
@@ -273,19 +273,12 @@
   </div>
 </div>
 
-  <footer class="footer">
-    <div class=" container-fluid ">
-      <div class="copyright" id="copyright">
-        &copy; 2022, Designed by DT Coded by Di
-      </div>
-    </div>
-  </footer>
 </div>
 
 <script>
   $(document).ready(function() {
       $(".tab").removeClass("active");
-      // $(".tab").addClass("active"); // instead of this do the below 
+      // $(".tab").addClass("active"); // instead of this do the below
       $("#tab-4").addClass("active");
   });
 </script>

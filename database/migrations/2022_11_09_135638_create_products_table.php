@@ -14,22 +14,30 @@ return new class extends Migration
     public function up()
     {
         Schema::create('products', function (Blueprint $table) {
-            $table->increments('id');
-            $table->bigInteger('category_id');
-            $table->bigInteger('seller_id'); //ai bán
-            $table->mediumText('small_description');
+            $table->id();
+            $table->string('name');
+            $table->unsignedBigInteger('category_id');
+//            $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
+            $table->unsignedBigInteger('seller_id'); //ai bán
+//            $table->foreignId('brand_id')->constrained('brands')->onDelete('cascade'); // nhập tay chuỗi
+            $table->string('brand');
             $table->longText('description');
-            $table->string('image')->nullable();
-            $table->string('branch'); // nhập tay chuỗi
-            $table->string('qty');//so luong
-            $table->string('tax');
+
+            $table->bigInteger('original_price');
+            $table->bigInteger('selling_price');
+            $table->integer('qty');//so luong
+
             $table->tinyInteger('status');
             $table->tinyInteger('trending');
             $table->mediumText('meta_title');
             $table->mediumText('meta_keywords');
-            $table->mediumText('meta_description');
             // rate, đã bán dc bn
+
+            // seller
             $table->timestamps();
+
+            $table->foreign('category_id')->references('id')->on('categories')->onDelete('cascade');
+//            $table->foreign('brand_id')->references('id')->on('brands')->onDelete('cascade');
         });
     }
 

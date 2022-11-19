@@ -30,9 +30,9 @@ class BrandsController extends Controller
                 })
                 ->addColumn('action', function($row){
 
-                    $btn = '<a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Edit" class="edit btn btn-primary btn-sm editCategory">Sửa</a>'; //dùng id này để sửa
+                    $btn = '<a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Edit" class="edit btn btn-primary btn-sm editBrand">Sửa</a>'; //dùng id này để sửa
 
-                    $btn = $btn.' <a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Delete" class="btn btn-danger btn-sm deleteCategory">Xóa</a>'; //dùng id này để xóa
+                    $btn = $btn.' <a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Delete" class="btn btn-danger btn-sm deleteBrand">Xóa</a>'; //dùng id này để xóa
 
                     return $btn;
                 })
@@ -145,6 +145,6 @@ class BrandsController extends Controller
     {
         //
         Brand::where('id',$id)->delete();
-        return response()->json(['success'=>'Thương hiệu đã xóa thành công.']);
+        return response()->json(['success'=>'Đã xóa thương hiệu này thành công.']);
     }
 }

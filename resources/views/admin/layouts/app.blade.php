@@ -91,7 +91,7 @@
                 </li>
 
                 <li class="tab" id="tab-6">
-                    <a href="#">
+                    <a href="{{ route('product.index') }}">
                       <i class="fa fa-shopping-bag"></i>
                       <p>Quản lý sản phẩm</p>
                     </a>
@@ -103,6 +103,12 @@
                         <p>Quản lý thương hiệu</p>
                     </a>
                 </li>
+                <li class="tab" id="tab-8">
+                    <a href="{{ route('color.index') }}">
+                        <i class="fa fa-shopping-bag"></i>
+                        <p>Quản lý mã màu</p>
+                    </a>
+                </li>
             </ul>
         </div>
     </div>
@@ -111,26 +117,19 @@
         @yield('content')
     </main>
 </div>
+{{--footer--}}
+<footer class="footer pr-3" style="background-color: #EBECF1;">
+    <div class="copyright" id="copyright">
+        &copy; 2022, Designed by DT Coded by DT store
+    </div>
+</footer>
     <!-- Chart JS -->
     <script  type="text/javascript" src="{{asset('js/chartjs.min.js')}}" defer></script>
     <!--  Notifications Plugin    -->
     <!--<script src="../assets/js/plugins/bootstrap-notify.js"></script>-->
     <!-- Control Center for Now Ui Dashboard: parallax effects, scripts for the example pages etc -->
     <script type="text/javascript" src="{{asset('js/admin.js')}}" defer></script><!-- Now Ui Dashboard DEMO methods, don't include it in your project! -->
-    <script type="text/javascript" src="{{asset('js/demo.js')}}" defer></script>
-    <script>
-        $(document).ready(function() {
-            // Javascript method's body can be found in assets/js/demos.js
-            demo.initDashboardPageCharts();
-
-            // $(".tab").click(function () {
-            // $(".tab").removeClass("active");
-            // // $(".tab").addClass("active"); // instead of this do the below
-            // $(this).addClass("active");
-            // });
-        });
-
-    </script>
+    @yield('js-dashboard')
 
 </body>
 </html>

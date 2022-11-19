@@ -25,9 +25,6 @@
             </div>
             <a class="navbar-brand" href="#">Loại sản phẩm</a>
 
-
-
-
             <ul class="nav navbar-nav" id="notify-menu">
                 <!-- Messages: style can be found in dropdown.less-->
                 <li class="dropdown messages-menu">
@@ -121,11 +118,6 @@
                 <!-- Control Sidebar Toggle Button -->
               </ul>
 
-
-
-
-
-
           </div>
           <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation" aria-controls="navigation-index" aria-expanded="false" aria-label="Toggle navigation">
           </button>
@@ -144,19 +136,6 @@
                   <div class="col-md-4">
                       <a class="btn btn-success" href="javascript:void(0)" id="createNewCategory"><i class="fa fa-plus-circle fa-lg" aria-hidden="true"></i><span style="font-size: 1.2rem;">&nbsp;Tạo thể loại mới</span></a>
                   </div>
-{{--                  <div class="col-md-4">--}}
-{{--                    <form>--}}
-{{--                    --}}{{--Search--}}
-{{--                      <div class="input-group no-border">--}}
-{{--                          <input type="text" value="" class="form-control" placeholder="Search...">--}}
-{{--                          <div class="input-group-append">--}}
-{{--                            <div class="input-group-text">--}}
-{{--                            <i class="fa fa-search fa-lg"></i>--}}
-{{--                            </div>--}}
-{{--                          </div>--}}
-{{--                      </div>--}}
-{{--                    </form>--}}
-{{--                  </div>--}}
                 </div>
                 <div class="table-responsive">
                   <table class="table table-bordered data-table" width="99%">
@@ -243,13 +222,6 @@
             </div>
         </div>
     </div>
-      <footer class="footer">
-        <div class=" container-fluid ">
-          <div class="copyright" id="copyright">
-            &copy; 2022, Designed by DT Coded by Di
-          </div>
-        </div>
-      </footer>
     </div>
 
     <script type="text/javascript">
@@ -332,7 +304,7 @@
                 // url này hướng tới hàm edit trong admin
                 $.get("{{ route('category.index') }}" +'/' + category_id +'/edit', function (data) {
                     $('#modelHeading').html("Cập nhật thể loại");
-                    $('#saveBtn').val("edit-user");
+                    $('#saveBtn').val("edit-category");
                     $('#ajaxModel').modal('show');
                     $('#category_id').val(data.id);
                     $('#name').val(data.name);
@@ -389,7 +361,7 @@
                             $('#categoryForm').trigger("reset");
                             $('#ajaxModel').modal('hide');
                             table.draw();
-                            alert(response.message);
+                            // alert(response.message);
                         }else{
                             $('#categoryForm').trigger("reset");
                             $('#ajaxModel').modal('hide');
@@ -411,7 +383,9 @@
             $('body').on('click', '.deleteCategory', function () {
 
                 var category_id = $(this).data("id");
-                confirm("Bạn thật sự muốn xóa!");
+                if(!confirm("Bạn thật sự muốn xóa?")){
+                    return false;
+                } // để ngăn việc delete nếu ấn cancel
 
                 $.ajax({
                     type: "DELETE",

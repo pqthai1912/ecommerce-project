@@ -104,7 +104,7 @@
                 </ul>
               </li>
               <!-- Tasks: style can be found in dropdown.less -->
-              
+
               <!-- User Account: style can be found in dropdown.less -->
               <!-- Control Sidebar Toggle Button -->
             </ul>
@@ -350,21 +350,23 @@
             </div>
           </div>
         </div>
-
-      <footer class="footer">
-        <div class=" container-fluid ">
-          <div class="copyright" id="copyright">
-            &copy; 2022, Designed by DT Coded by Di
-          </div>
-        </div>
-      </footer>
     </div>
 </div>
+@section('js-dashboard')
+    <script type="text/javascript" src="{{asset('js/demo.js')}}" defer></script>
+    <script>
+        $(document).ready(function() {
+            // Javascript method's body can be found in assets/js/demos.js
+            demo.initDashboardPageCharts();
+        });
+
+    </script>
+@endsection
 <script>
   $(document).ready(function() {
       $(".tab").removeClass("active");
-      // $(".tab").addClass("active"); // instead of this do the below 
-      $("#tab-1").addClass("active");   
+      // $(".tab").addClass("active"); // instead of this do the below
+      $("#tab-1").addClass("active");
   });
 </script>
 @endsection

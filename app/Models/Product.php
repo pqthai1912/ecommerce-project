@@ -10,17 +10,35 @@ class Product extends Model
     use HasFactory;
     // bua sau tiep tuc viết hàm CRUD cho product + triển khai giao diện
     protected $fillable = [
+        'name',
         'category_id',
         'seller_id',
-        'small_description',
+        'brand',
         'description',
-        'image',
+        'original_price',
+        'selling_price',
         'qty',
-        'tax',
         'status',
         'trending',
         'meta_title',
         'meta_keywords',
-        'meta_description',
     ];
+
+    //sp thuoc 1 the loai
+    public function category()
+    {
+        return $this->belongsTo(Category::class, 'category_id', 'id');
+    }
+
+    // 1 product co rat nhiu anh
+    public function productImages()
+    {
+        return $this->hasMany(ProductImage::class, 'product_id', 'id');
+    }
+
+    // 1 product co rat nhiu mau
+    public function ProductColors()
+    {
+        return $this->hasMany(ProductColor::class, 'product_id', 'id');
+    }
 }

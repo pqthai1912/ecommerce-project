@@ -163,7 +163,7 @@ class CategoriesController extends Controller
      * Remove the specified resource from storage.
      *
      * @param  \App\Models\Category  $category
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function destroy($id)
     {
@@ -172,6 +172,6 @@ class CategoriesController extends Controller
 //        Category::find($id)->delete()->first(['image']);
         File::delete('assets/uploads/category/'.$data->image);
         Category::where('id',$id)->delete();
-        return response()->json(['success'=>'Thể loại đã xóa thành công.']);
+        return response()->json(['success'=>'Đã xóa thể loại này thành công.']);
     }
 }

@@ -2,10 +2,16 @@
 
 use App\Http\Controllers\Admin\BrandsController;
 use App\Http\Controllers\Admin\CategoriesController;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Admin\ColorsController;
+use App\Http\Controllers\Admin\ProductColorController;
+use App\Http\Controllers\Admin\ProductImageController;
+use App\Http\Controllers\Admin\ProductsController;
 use App\Http\Controllers\FacebookController;
 use App\Http\Controllers\GoogleController;
+use App\Http\Controllers\HomeController;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+
 //use App\Http\Controllers\Auth\FacebookController;
 
 /*
@@ -50,6 +56,18 @@ Route::group(['prefix' => 'admin'], function() {
         // "admin::admin.area.index"
         // https://localhost/ecommerce/public/admin/brand
         Route::resource('brand', BrandsController::class);
+
+        // "admin::admin.area.index"
+        // https://localhost/ecommerce/public/admin/product
+        Route::resource('product', ProductsController::class);
+        Route::get('product-image/{product_image_id}/delete',[ProductImageController::class, 'destroyImage'])->name('productImageDel');
+        Route::post('product/product-color/{prod_color_id}',[ProductColorController::class, 'updateProdColorQty'])->name('productColorEdit');
+        Route::get('product/product-color/{prod_color_id}/delete',[ProductColorController::class, 'deleteProdColor'])->name('productColorDel');
+
+
+        // "admin::admin.area.index"
+        // https://localhost/ecommerce/public/admin/color
+        Route::resource('color', ColorsController::class);
     });
 
 });
