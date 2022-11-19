@@ -362,7 +362,6 @@
 
                     },
                     error: function (response) {
-                        // mai tìm hiểu tại sao chỉnh sủa thành công mà lại xuống đây???
                         console.log('Error:', response);
                     }
                 })

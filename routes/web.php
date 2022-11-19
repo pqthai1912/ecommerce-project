@@ -29,11 +29,12 @@ Route::get('/', function () {
     return redirect()->route('home');
 });
 
-// từ vị trí này trở đi đều phải thông qua login mới vào được
-Auth::routes(['verify' => true]);
-
 // route user
 Route ::get('/home', [HomeController::class, 'index'])->name('home');
+
+
+// từ vị trí này trở đi đều phải thông qua login mới vào được
+Auth::routes(['verify' => true]);
 
 
 // route seller
