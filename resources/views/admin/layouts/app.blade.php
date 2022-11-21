@@ -78,8 +78,8 @@
                       <i class="fa fa-angle-left fa-xl"></i>
                     </a>
                     <ul class="treeview-menu">
-                      <li id="tab-3"><a href="./user_account.html"><i class="fa fa-circle-o"></i> Tài khoản người dùng</a></li> <!--class="active"-->
-                      <li id="tab-4"><a href="./seller_account.html"><i class="fa fa-circle-o"></i> Tài khoản nhà bán hàng</a></li>
+                      <li id="tab-3"><a href="{{ route('user.index')}}"><i class="fa fa-circle-o"></i> Tài khoản người dùng</a></li> <!--class="active"-->
+                      <li id="tab-4"><a href="{{ route('category.index')}}"><i class="fa fa-circle-o"></i> Tài khoản nhà bán hàng</a></li>
                     </ul>
                 </li>
 

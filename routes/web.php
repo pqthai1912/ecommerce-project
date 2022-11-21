@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\ColorsController;
 use App\Http\Controllers\Admin\ProductColorController;
 use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\ProductsController;
+use App\Http\Controllers\Admin\UsersController;
 use App\Http\Controllers\FacebookController;
 use App\Http\Controllers\GoogleController;
 use App\Http\Controllers\HomeController;
@@ -69,6 +70,10 @@ Route::group(['prefix' => 'admin'], function() {
         // "admin::admin.area.index"
         // https://localhost/ecommerce/public/admin/color
         Route::resource('color', ColorsController::class);
+
+        // "admin::admin.area.index"
+        // https://localhost/ecommerce/public/admin/user
+        Route::resource('user', UsersController::class);
     });
 
 });

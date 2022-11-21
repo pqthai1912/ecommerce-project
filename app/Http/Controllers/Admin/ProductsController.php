@@ -30,11 +30,6 @@ class ProductsController extends Controller
 
             return Datatables::of($data)
                 ->addIndexColumn() // đánh số tự động từ 1
-//                ->addColumn('image', function ($row) {
-//                    $url= asset('assets/uploads/category/'.$row->image);
-//                    return '<img src="'.$url.'" border="0" width="40" class="img-rounded" align="center" />';
-//                })
-//                ->addColumn('image', 'image') //image.blade.php
                 ->addColumn('category_id', function($row){
                     return $row->category->name;
                 })
@@ -61,7 +56,6 @@ class ProductsController extends Controller
     public function create()
     {
         //
-//        return view('admin.products.create', compact('categories','brands'));
     }
 
     /**
@@ -80,7 +74,7 @@ class ProductsController extends Controller
      * Display the specified resource.
      *
      * @param  \App\Models\Product  $product
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
      */
     public function show(Product $product)
     {

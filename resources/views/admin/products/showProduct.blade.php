@@ -134,8 +134,6 @@
         <div class="container-fluid ">
             <div class="wrapper row">
                 <div class="preview col-md-6">
-                    {{--Còn hiển thị hình ảnh vs security cho cái mô tả chi tiết là tạm xong trang này, à gắn thêm link cho những thẻ a.--}}
-
                         <div class="preview-pic tab-content" >
                             @if($product->productImages)
                                 @foreach($product->productImages as $image)
@@ -184,10 +182,13 @@
 {{--                        <span class="size" data-toggle="tooltip" title="xtra large">xl</span>--}}
 {{--                    </h5>--}}
                     <p>Số lượng sản phẩm: {{$product->qty}}</p>
-                    <h5 class="colors">colors:
-                        <span class="color orange not-available" data-toggle="tooltip" title="Not In store"></span>
-                        <span class="color green"></span>
-                        <span class="color blue"></span>
+                    <h5 class="colors">Màu sắc:
+{{--                        <span class="color orange not-available" data-toggle="tooltip" title="Not In store"></span>--}}
+                        @forelse($product->productColors as $productColor)
+                            <span class="color" style="background: {{$productColor->color->code}};"></span>
+                        @empty
+                           <span class="color">Không có màu nào</span>
+                        @endforelse
                     </h5>
                     <div>
                         <a href="{{route('product.index')}}/{{$product->id}}/edit" class="add-to-cart btn btn-primary" type="button">Edit</a>

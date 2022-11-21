@@ -71,4 +71,11 @@ class User extends Authenticatable implements MustVerifyEmail
         );
     }
 
+    public function profileUsers()
+    {
+        return $this->hasOne(ProfileUser::class, 'user_id', 'id');
+    }
+
+
+
 }
