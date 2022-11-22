@@ -1,5 +1,16 @@
 @extends('admin.layouts.app')
 
+@push('styles')
+    <link href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.10.19/css/dataTables.bootstrap4.min.css" rel="stylesheet">
+@endpush
+
+@push('javascript')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.0/jquery.validate.js"></script>
+    <script src="https://cdn.datatables.net/1.10.16/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.19/js/dataTables.bootstrap4.min.js"></script>
+@endpush
+
 @section('content')
     <div class="main-panel" id="main-panel">
       <!-- Navbar -->
@@ -120,219 +131,88 @@
           <div class="col-md-12">
             <div class="card">
               <div class="card-body">
-                <h4 class="card-title text-success text-uppercase"> <b>Danh sách cửa hàng của nhà bán hàng</b></h4>
+                <h4 class="card-title text-success text-uppercase"> <b>Danh sách tài khoản đăng ký bán hàng</b></h4>
                 <div class="row">
                   <div class="col-md-4">
-                    <a href="#addAccount" class="btn btn-success" data-toggle="modal"><i class="fa fa-plus-circle fa-lg" aria-hidden="true"></i> <span style="font-size: 1.2rem;">&nbsp;Tạo/Duyệt tài khoản mới?</span></a>
-                  </div>
-                  <div class="col-md-4"></div>
-                  <div class="col-md-4">
-                    <form>
-                      <div class="input-group no-border">
-                      <input type="text" value="" class="form-control" placeholder="Search...">
-                      <div class="input-group-append">
-                        <div class="input-group-text">
-                        <i class="fa fa-search fa-lg"></i>
-                        </div>
-                      </div>
-                      </div>
-                    </form>
+                    <a href="#addAccount" class="btn btn-success" data-toggle="modal"><i class="fa fa-plus-circle fa-lg" aria-hidden="true"></i> <span style="font-size: 1.2rem;">&nbsp;Duyệt đăng ký bán hàng</span></a>
                   </div>
                 </div>
-                <div class="table-responsive">
-                  <table class="table">
-                    <thead class="text-success">
+                  <div class="table-responsive">
+                      <table class="table table-bordered data-table" width="99%">
+                          <thead class="text-success">
                       <th><b>STT</b></th>
+                      <th><b>Tên cửa hàng</b></th>
                       <th><b>Tên nhà bán hàng</b></th>
-                      <th><b>Tên tài khoản</b></th>
-                      <th><b>Loại sản phẩm</b></th>
-					            <th class="text-right"><b>Thao tác</b></th>
+                      <th><b>Số điện thoại</b></th>
+                      <th><b>Thao tác</b></th>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td>
-                          Số thứ tự hoặc mã
-                        </td>
-                        <td>
-                          Shizuka
-                        </td>
-                        <td>
-                          components
-                        <td>
-                          Bao gồm: vga, cpu, mainboard, ...
-                        </td>
-						            <td class="text-right ">
-                          <a href="#editAccount" data-toggle="modal" style="margin-right:2vw"><i class="fa fa-pencil fa-2x text-warning" ></i></a>
-						              <a href="#deleteAccount" data-toggle="modal"><i class="fa fa-trash fa-2x text-danger" ></i></a>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>
-                          Số thứ tự hoặc mã
-                        </td>
-                        <td>
-                          Shizuka
-                        </td>
-                        <td>
-                          gears
-                        <td>
-                          $36,738
-                        </td>
-						            <td class="text-right ">
-                          <a href="#editAccount" data-toggle="modal" style="margin-right:2vw"><i class="fa fa-pencil fa-2x text-warning" ></i></a>
-						              <a href="#deleteAccount" data-toggle="modal"><i class="fa fa-trash fa-2x text-danger" ></i></a>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>
-                          Số thứ tự hoặc mã
-                        </td>
-                        <td>
-                          Shizuka
-                        </td>
-                        <td>
-                          PC
-                        <td>
-                          $36,738
-                        </td>
-						            <td class="text-right ">
-                          <a href="#editAccount" data-toggle="modal" style="margin-right:2vw"><i class="fa fa-pencil fa-2x text-warning" ></i></a>
-						              <a href="#deleteAccount" data-toggle="modal"><i class="fa fa-trash fa-2x text-danger" ></i></a>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>
-                          Số thứ tự hoặc mã
-                        </td>
-                        <td>
-                          Shizuka
-                        </td>
-                        <td>
-                          screens
-                        <td>
-                          $36,738
-                        </td>
-						            <td class="text-right">
-                          <a href="#editAccount" data-toggle="modal" style="margin-right:2vw"><i class="fa fa-pencil fa-2x text-warning" ></i></a>
-						              <a href="#deleteAccount" data-toggle="modal"><i class="fa fa-trash fa-2x text-danger" ></i></a>
-                        </td>
-                      </tr>
+
                     </tbody>
                   </table>
-                  <div class="clearfix">
-                    <ul class="pagination" style="float:right">
-                      <li class="page-item"><a href="#" class="page-link">Previous</a></li>
-                      <li class="page-item active"><a href="#" class="page-link">1</a></li>
-                      <li class="page-item"><a href="#" class="page-link">2</a></li>
-                      <li class="page-item"><a href="#" class="page-link">3</a></li>
-                      <li class="page-item"><a href="#" class="page-link">4</a></li>
-                      <li class="page-item"><a href="#" class="page-link">5</a></li>
-                      <li class="page-item"><a href="#" class="page-link">Next</a></li>
-                    </ul>
-                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-		<!-- Add Modal -->
-		<div id="addAccount" class="modal fade">
-			<div class="modal-dialog">
-				<div class="modal-content">
-					<form>
-						<div class="modal-header text-justify">
-							<h4 class="modal-title text-success"><b>TẠO TÀI KHOẢN</b></h4>
-							<button type="button" class="close align-middle" data-dismiss="modal" aria-hidden="true">&times;</button>
-						</div>
-						<div class="modal-body">
-							<div class="form-group">
-								<label>Tên nhà bán hàng</label>
-								<input type="text" class="form-control" required>
-							</div>
-							<div class="form-group">
-								<label>Tên tài khoản - Email</label>
-								<input type="email" class="form-control" required>
-							</div>
-							<div class="form-group">
-								<label>Mật khẩu</label>
-								<input type="text" class="form-control" required></textarea>
-							</div>
-							<div class="form-group">
-								<label>Loại mật khẩu</label>
-								<input type="text" class="form-control" required>
-							</div>
-						</div>
-						<div class="modal-footer">
-							<input type="button" class="btn btn-default" data-dismiss="modal" value="Hủy">
-							<input type="submit" class="btn btn-success" value="Tạo">
-						</div>
-					</form>
-				</div>
-			</div>
-		</div>
-		<!-- Edit Modal -->
-    <div id="editAccount" class="modal fade">
-			<div class="modal-dialog">
-				<div class="modal-content">
-					<form>
-						<div class="modal-header text-justify">
-							<h4 class="modal-title text-warning"><b>CẬP NHẬT TÀI KHOẢN</b></h4>
-							<button type="button" class="close align-middle" data-dismiss="modal" aria-hidden="true">&times;</button>
-						</div>
-						<div class="modal-body">
-							<div class="form-group">
-								<label>Tên nhà bán hàng</label>
-								<input type="text" class="form-control" required>
-							</div>
-							<div class="form-group">
-								<label>Tên tài khoản - Email</label>
-								<input type="email" class="form-control" required>
-							</div>
-							<div class="form-group">
-								<label>Mật khẩu</label>
-								<input type="text" class="form-control" required></textarea>
-							</div>
-							<div class="form-group">
-								<label>Loại sản phẩm</label>
-								<input type="text" class="form-control" required>
-							</div>
-						</div>
-						<div class="modal-footer">
-							<input type="button" class="btn btn-default" data-dismiss="modal" value="Hủy">
-							<input type="submit" class="btn btn-warning" value="Cập nhật">
-						</div>
-					</form>
-				</div>
-			</div>
-		</div>
-		<!-- Delete Modal HTML -->
-		<div id="deleteAccount" class="modal fade">
-			<div class="modal-dialog">
-				<div class="modal-content">
-					<form>
-						<div class="modal-header">
-							<h4 class="modal-title text-danger">XÓA TÀI KHOẢN</h4>
-							<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-						</div>
-						<div class="modal-body">
-							<p>Bạn có chắc muốn xóa tài khoản ... hem?</p>
-							<p class="text-danger"><small>Xóa rồi thì không thể phục hồi nữa</small></p>
-						</div>
-						<div class="modal-footer">
-							<input type="button" class="btn btn-default" data-dismiss="modal" value="Cancel">
-							<input type="submit" class="btn btn-danger" value="Xóa">
-						</div>
-					</form>
-				</div>
-			</div>
-		</div>
     </div>
     <script>
       $(document).ready(function() {
+          /*------------------------------------------
+         --------------------------------------------
+         Pass Header Token
+         --------------------------------------------
+         --------------------------------------------*/
+          $.ajaxSetup({
+              headers: {
+                  'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+              }
+          });
+
+          /*------------------------------------------
+          --------------------------------------------
+          Render DataTable
+          --------------------------------------------
+          --------------------------------------------*/
+          var table = $('.data-table').DataTable({
+              language: {
+                  emptyTable:     "Không có dữ liệu trong bảng",
+                  info:           "HIển thị _START_ đến _END_ trong số _TOTAL_ mục nhập",
+                  infoEmpty:      "Hiển thị 0 đến 0 trong số 0 mục nhập",
+                  infoFiltered:   "(Được lọc từ tổng số _MAX_ mục nhập)",
+                  infoPostFix:    "",
+                  loadingRecords: "Đang tải...",
+                  search:         "Tìm kiếm:",
+                  searchPlaceholder: "Bạn đang muốn tìm...",
+                  zeroRecords:    "Không tìm thấy kết quả",
+                  paginate: {
+                      'previous': 'Trước',
+                      'next': 'Sau'
+                  },
+                  lengthMenu: 'Hiển thị <select>'+
+                      '<option value="10">10</option>'+
+                      '<option value="20">20</option>'+
+                      '<option value="30">30</option>'+
+                      '<option value="-1">Tất cả</option>'+
+                      '</select> mục'
+              },
+              processing: true,
+              serverSide: true,
+              ajax: "{{ route('seller.index') }}",
+              columns: [
+                  {data: 'DT_RowIndex', name: 'DT_RowIndex'},
+                  {data: 'store', name: 'store'},
+                  {data: 'name', name: 'name'},
+                  // {data: 'email', name: 'email'},
+                  {data: 'phone', name: 'phone'},
+                  {data: 'action', name: 'action', orderable: false, searchable: false},
+              ]
+          });
+
           $(".tab").removeClass("active");
           // $(".tab").addClass("active"); // instead of this do the below
-          $("#tab-3").addClass("active");
+          $("#tab-4").addClass("active");
       });
     </script>
 @endsection

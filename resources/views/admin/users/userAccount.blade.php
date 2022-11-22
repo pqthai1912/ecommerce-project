@@ -145,7 +145,7 @@
                       <th><b>Tên người dùng</b></th>
                       <th><b>Email</b></th>
                       <th><b>Phone</b></th>
-                      <th class="text-right"><b>Thao tác</b></th>
+                      <th><b>Thao tác</b></th>
                       </thead>
                       <tbody>
 
@@ -215,7 +215,7 @@
 
         $(".tab").removeClass("active");
         // $(".tab").addClass("active"); // instead of this do the below
-        $("#tab-4").addClass("active");
+        $("#tab-3").addClass("active");
 
     });
 

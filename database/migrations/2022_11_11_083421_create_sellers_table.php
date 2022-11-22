@@ -14,17 +14,20 @@ return new class extends Migration
     public function up()
     {
         Schema::create('sellers', function (Blueprint $table) {
-            $table->increments('id');
-            $table->bigInteger('user_id'); // thuộc tài khoản user nào
-            $table->bigInteger('category_id'); // bán thể loại gì
+            $table->id();
+            $table->unsignedBigInteger('user_id'); // thuộc tài khoản user nào
+//            $table->unsignedBigInteger('category_id'); // bán thể loại gì
             $table->string('name'); // tên trên cccd
             $table->string('identity_card'); // số định danh trên cccd
             $table->string('store_name');
-            $table->string('logo')->nullable(); // hiển thị trên cửa hàng
+            $table->string('logo')->default('img/logoStore.png'); // hiển thị trên cửa hàng
             $table->string('address'); //nơi bán hàng
             $table->string('phone');
             //cần 1 cột id_ví, nữa bổ sung sau
             $table->timestamps();
+
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+//            $table->foreign('category_id')->references('id')->on('categories')->onDelete('cascade');
         });
     }
 

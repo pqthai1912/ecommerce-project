@@ -74,6 +74,7 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
+        // k cần tạo profile user ở đây vì, khi ng dùng mún bổ sung thông tin profile thì updateOrCreate là dc
         return User::create([
             'name' => $data['name'],
             'email' => $data['email'],

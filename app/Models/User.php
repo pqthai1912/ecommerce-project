@@ -71,11 +71,16 @@ class User extends Authenticatable implements MustVerifyEmail
         );
     }
 
-    public function profileUsers()
+    public function profileUser()
     {
         return $this->hasOne(ProfileUser::class, 'user_id', 'id');
     }
 
+    // nếu chưa có kích hoạt chế độ trở thành nhà bán hàng thì hk cần gọi hàm này
+    public function profileSeller()
+    {
+        return $this->hasOne(Seller::class, 'user_id', 'id');
+    }
 
 
 }

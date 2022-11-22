@@ -19,7 +19,6 @@ class UsersController extends Controller
      */
     public function index(Request $request)
     {
-        //where(['role', '<>', '2'])->
         if ($request->ajax()) {
 
             $data = User::select(['id','name','email','role'])->where('role', '<>', '2')->latest()->get(); // bắt buộc phải chọn cột được phép hiển thị hk là hk select dc
@@ -27,7 +26,7 @@ class UsersController extends Controller
             return Datatables::of($data)
                 ->addIndexColumn() // đánh số tự động từ 1
                 ->addColumn('phone', function($row){
-                    return $row->profileUsers->phone ?? 'Chưa cập nhật';
+                    return $row->profileUser->phone ?? 'Chưa cập nhật';
                 })
                 ->addColumn('action', function($row){
                     return  '<a href="'.route('user.index').'/' . $row->id.'" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="View" class="view btn btn-primary btn-sm viewProduct">Xem</a>'; //dùng id này để sửa

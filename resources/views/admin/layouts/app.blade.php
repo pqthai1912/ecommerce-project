@@ -79,7 +79,7 @@
                     </a>
                     <ul class="treeview-menu">
                       <li id="tab-3"><a href="{{ route('user.index')}}"><i class="fa fa-circle-o"></i> Tài khoản người dùng</a></li> <!--class="active"-->
-                      <li id="tab-4"><a href="{{ route('category.index')}}"><i class="fa fa-circle-o"></i> Tài khoản nhà bán hàng</a></li>
+                      <li id="tab-4"><a href="{{ route('seller.index')}}"><i class="fa fa-circle-o"></i> Tài khoản đăng ký bán hàng</a></li>
                     </ul>
                 </li>
 

@@ -125,19 +125,15 @@
             </div>
             <div class="card-body">
               <div class="author">
-                @if($user->profileUsers)
-                  <img class="avatar border-gray" src="{{url(($user->profileUsers->avatar != null) ? $user->profileUsers->avatar : '/img/avatar.jpg')}}" alt="Img">
-                  <h5 class="title">{{$user->name}}</h5>
-                  <p class="description">
-                    {{$user->email}}
-                  </p>
+                @if($user->profileUser)
+                  <img class="avatar border-gray" src="{{url(($user->profileUser->avatar != null) ? $user->profileUser->avatar : '/img/avatar.jpg')}}" alt="Img">
                 @else
                   <img class="avatar border-gray" src="{{asset('img/avatar.jpg')}}" alt="Img">
-                  <h5 class="title">USER</h5>
-                  <p class="description">
-                    user@gmail.com
-                  </p>
                 @endif
+                <h5 class="title">{{$user->name}}</h5>
+                <p class="description">
+                    {{$user->email}}
+                </p>
               </div>
             </div>
           </div>
@@ -149,7 +145,40 @@
               <h5 class="title">View Profile</h5>
             </div>
             <div class="card-body">
-              @if($user->profileUsers)
+              @if($user->profileUser)
+              <form>
+                <div class="row">
+                  <div class="col-md-6 pr-1">
+                    <div class="form-group">
+                      <label>Họ tên</label>
+                      <input type="text" class="form-control" disabled="" placeholder="Username" value="{{$user->name}}">
+                    </div>
+                  </div>
+                  <div class="col-md-6 pl-1">
+                    <div class="form-group">
+                      <label for="exampleInputEmail1">Email</label>
+                      <input type="email" class="form-control" disabled="" placeholder="Email" value="{{$user->email}}">
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="form-group">
+                      <label>Số điện thoại</label>
+                      <input type="text" class="form-control" disabled="" placeholder="Home Address" value="{{($user->profileUser->phone != null) ? $user->profileUser->phone : 'Chưa cập nhật'}}">
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="form-group">
+                      <label>Address</label>
+                      <input type="text" class="form-control" disabled="" placeholder="Home Address" value="{{($user->profileUser->address != null) ? $user->profileUser->address : 'Chưa cập nhật'}}">
+                    </div>
+                  </div>
+                </div>
+              </form>
+              @else
               <form>
                 <div class="row">
                   <div class="col-md-6 pr-1">
@@ -169,48 +198,15 @@
                   <div class="col-md-12">
                     <div class="form-group">
                       <label>Số điện thoại</label>
-                      <input type="text" class="form-control" disabled="" placeholder="Home Address" value="{{($user->profileUsers->phone != null) ? $user->profileUsers->phone : 'Chưa cập nhật'}}">
+                      <input type="text" class="form-control" disabled="" placeholder="Home Address" value="Chưa cập nhật">
                     </div>
                   </div>
                 </div>
                 <div class="row">
                   <div class="col-md-12">
                     <div class="form-group">
-                      <label>Address</label>
-                      <input type="text" class="form-control" disabled="" placeholder="Home Address" value="{{($user->profileUsers->address != null) ? $user->profileUsers->address : 'Chưa cập nhật'}}">
-                    </div>
-                  </div>
-                </div>
-              </form>
-              @else
-              <form>
-                <div class="row">
-                  <div class="col-md-6 pr-1">
-                    <div class="form-group">
-                      <label>Username</label>
-                      <input type="text" class="form-control" disabled="" placeholder="Username" value="user">
-                    </div>
-                  </div>
-                  <div class="col-md-6 pl-1">
-                    <div class="form-group">
-                      <label for="exampleInputEmail1">Email address</label>
-                      <input type="email" class="form-control" disabled="" placeholder="Email" value="user@gmail.com">
-                    </div>
-                  </div>
-                </div>
-                <div class="row">
-                  <div class="col-md-12">
-                    <div class="form-group">
-                      <label>Số điện thoại</label>
-                      <input type="text" class="form-control" disabled="" placeholder="Home Address" value="0918999888">
-                    </div>
-                  </div>
-                </div>
-                <div class="row">
-                  <div class="col-md-12">
-                    <div class="form-group">
-                      <label>Address</label>
-                      <input type="text" class="form-control" disabled="" placeholder="Home Address" value="Q7, HCM">
+                      <label>Địa chỉ</label>
+                      <input type="text" class="form-control" disabled="" placeholder="Home Address" value="Chưa cập nhật">
                     </div>
                   </div>
                 </div>
@@ -298,7 +294,7 @@
         </div>
       </div>  --}}
     </div>
-    
+
 </div>
 
 @endsection
