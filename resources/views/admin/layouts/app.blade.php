@@ -61,18 +61,33 @@
                 <li class="tab" id="tab-1">
                     <a href="{{ route('dashboard') }}">
                         <i class="fa fa-dashboard"></i>
-                        <p>Dashboard</p>
+                            <p>Trang chủ</p>
                     </a>
                 </li>
-                <li class="tab" id="tab-2">
-                    <a href="./user.html">
+{{--                <li class="tab" id="tab-2">--}}
+{{--                    <a href="{{route('profileAdmin')}}">--}}
+{{--                        <i class="fa fa-vcard"></i>--}}
+{{--                        <p>Hồ sơ cá nhân</p>--}}
+{{--                    </a>--}}
+{{--                </li>--}}
+
+                <li class="treeview tab">
+                    <a href="#" class="align-middle">
                         <i class="fa fa-vcard"></i>
-                        <p>User Profile</p>
+                        <p>Tài khoản của tôi</p>
+                        <i class="fa fa-angle-left fa-xl"></i>
                     </a>
+                    <ul class="treeview-menu">
+                        <li id="tab-2"> <a href="{{route('profileAdmin')}}">
+                                <i class="fa fa-circle-o"></i>
+                                <p>Hồ sơ cá nhân</p>
+                            </a></li>
+                        <li id="tab-9"><a href="{{ route('changePwdAdmin')}}"><i class="fa fa-circle-o"></i>Đổi mật khẩu</a></li>
+                    </ul>
                 </li>
 
                 <li class="treeview tab">
-                    <a href="./account.html" class="align-middle">
+                    <a href="#" class="align-middle">
                       <i class="fa fa-dashboard"></i>
                       <p>Quản lý tài khoản</p>
                       <i class="fa fa-angle-left fa-xl"></i>

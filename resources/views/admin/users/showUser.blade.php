@@ -142,7 +142,7 @@
           <div class="card">
             <div class="card-header">
               <a href="{{route('user.index')}}" class="text-success"><i class="fa fa-solid fa-2x fa-angle-left mb-2"></i></a>
-              <h5 class="title">View Profile</h5>
+              <h5 class="title">Hồ sơ của {{$user->name}}</h5>
             </div>
             <div class="card-body">
               @if($user->profileUser)

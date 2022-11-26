@@ -135,7 +135,7 @@
           <div class="card">
             <div class="card-header">
               <a href="{{route('seller.index')}}" class="text-success"><i class="fa fa-solid fa-2x fa-angle-left mb-2"></i></a>
-              <h5 class="title">Hồ sơ của {{$seller->name}}</h5>
+              <h5 class="title">Hồ sơ nhà bán</h5>
             </div>
             <div class="card-body">
               <form>

@@ -8,9 +8,11 @@ use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\ProductsController;
 use App\Http\Controllers\Admin\SellersController;
 use App\Http\Controllers\Admin\UsersController;
+use App\Http\Controllers\ChangePasswordController;
 use App\Http\Controllers\FacebookController;
 use App\Http\Controllers\GoogleController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -80,7 +82,15 @@ Route::group(['prefix' => 'admin'], function() {
         // https://localhost/ecommerce/public/admin/seller
         Route::resource('seller', SellersController::class);
 
+        // "admin::admin.area.index"
+        // https://localhost/ecommerce/public/admin/profile
+        Route::get('profile',[ProfileController::class, 'index'])->name('profileAdmin');
+        Route::post('profile',[ProfileController::class, 'updateAdminDetail'])->name('profileAdminEdit');
 
+        // "admin::admin.area.index"
+        // https://localhost/ecommerce/public/admin/change-password
+        Route::get('change-password',[ChangePasswordController::class, 'changePassword'])->name('changePwdAdmin');
+        Route::post('change-password',[ChangePasswordController::class, 'updatePassword'])->name('changePwdAdminEdit');
     });
 
 });
