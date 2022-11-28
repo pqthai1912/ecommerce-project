@@ -19,10 +19,11 @@ return new class extends Migration
 //            $table->unsignedBigInteger('category_id'); // bán thể loại gì
             $table->string('name'); // tên trên cccd
             $table->string('identity_card'); // số định danh trên cccd
-            $table->string('store_name');
+            $table->string('store_name')->unique();
             $table->string('logo')->default('img/logoStore.png'); // hiển thị trên cửa hàng
             $table->string('address'); //nơi bán hàng
             $table->string('phone');
+            $table->boolean('approved')->default(0)->nullable();
             //cần 1 cột id_ví, nữa bổ sung sau
             $table->timestamps();
 

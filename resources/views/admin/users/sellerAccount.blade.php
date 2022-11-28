@@ -110,7 +110,7 @@
                       </li>
                     </ul>
                   </li>
-                  <li class="SeeAll footer"><a href="#">View all</a></li>
+{{--                  <li class="SeeAll footer"><a href="#">View all</a></li>--}}
                 </ul>
               </li>
               <!-- Tasks: style can be found in dropdown.less -->
@@ -133,9 +133,9 @@
               <div class="card-body">
                 <h4 class="card-title text-success text-uppercase"> <b>Danh sách tài khoản đăng ký bán hàng</b></h4>
                 <div class="row">
-                  <div class="col-md-4">
-                    <a href="#addAccount" class="btn btn-success" data-toggle="modal"><i class="fa fa-plus-circle fa-lg" aria-hidden="true"></i> <span style="font-size: 1.2rem;">&nbsp;Duyệt đăng ký bán hàng</span></a>
-                  </div>
+{{--                  <div class="col-md-4">--}}
+{{--                    <a href="#addAccount" class="btn btn-success" data-toggle="modal"><i class="fa fa-plus-circle fa-lg" aria-hidden="true"></i> <span style="font-size: 1.2rem;">&nbsp;Duyệt đăng ký bán hàng</span></a>--}}
+{{--                  </div>--}}
                 </div>
                   <div class="table-responsive">
                       <table class="table table-bordered data-table" width="99%">
@@ -144,6 +144,7 @@
                       <th><b>Tên cửa hàng</b></th>
                       <th><b>Tên nhà bán hàng</b></th>
                       <th><b>Số điện thoại</b></th>
+                      <th><b>Kiểm duyệt</b></th>
                       <th><b>Thao tác</b></th>
                     </thead>
                     <tbody>
@@ -201,13 +202,15 @@
               serverSide: true,
               ajax: "{{ route('seller.index') }}",
               columns: [
-                  {data: 'DT_RowIndex', name: 'DT_RowIndex'},
-                  {data: 'store', name: 'store'},
-                  {data: 'name', name: 'name'},
+                  {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false},
+                  {data: 'store', name: 'store', orderable: false},
+                  {data: 'name', name: 'name', orderable: false},
                   // {data: 'email', name: 'email'},
-                  {data: 'phone', name: 'phone'},
+                  {data: 'phone', name: 'phone', orderable: false},
+                  {data: 'approved', name: 'approved'},
                   {data: 'action', name: 'action', orderable: false, searchable: false},
-              ]
+              ],
+              order: [[4, 'asc']]
           });
 
           $(".tab").removeClass("active");

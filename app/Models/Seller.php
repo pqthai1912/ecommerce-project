@@ -17,12 +17,17 @@ class Seller extends Model
         'store_name',
         'logo',
         'address',
-        'phone'
+        'phone',
+        'approved'
         //thêm 1 cái check tài khoản duyệt hay chưa
     ];
 
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id', 'id'); // user_id là thuộc tính này, còn id là khóa tham chiếu tới
+    }
+
+    public function product(){
+        return $this->hasMany(Product::class, 'product_id', 'id');
     }
 }

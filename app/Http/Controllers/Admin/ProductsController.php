@@ -33,6 +33,9 @@ class ProductsController extends Controller
                 ->addColumn('category_id', function($row){
                     return $row->category->name;
                 })
+                ->addColumn('seller_id', function($row){
+                    return $row->seller->name;
+                })
                 ->addColumn('action', function($row){
                     $btn =  '<a href="'.route('product.index').'/' . $row->id.'" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="View" class="view btn btn-info btn-sm viewProduct">Xem</a>'; //dùng id này để sửa
 
@@ -41,7 +44,7 @@ class ProductsController extends Controller
                     return $btn.'<a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Delete" class="btn btn-danger btn-sm deleteProduct">Xóa</a>'; //dùng id này để xóa
 
                 })
-                ->rawColumns(['action'])
+                ->rawColumns(['category_id','seller_id','action'])
                 ->make();
         }
         return view('admin.products.index');

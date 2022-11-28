@@ -108,8 +108,6 @@
     <script>
         $(document).ready(function() {
             // Javascript method's body can be found in assets/js/demos.js
-            demo.initDashboardPageCharts();
-
             // $(".tab").click(function () {
             // $(".tab").removeClass("active");
             // // $(".tab").addClass("active"); // instead of this do the below

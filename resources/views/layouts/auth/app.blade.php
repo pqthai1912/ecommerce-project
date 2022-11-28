@@ -30,5 +30,12 @@
     </main>
 
 <script src="./js/login.js"></script>
+<script type="text/javascript">
+    var fade_out = function() {
+        $(".alert-block").hide(1000);
+
+    };
+    setTimeout(fade_out, 10000);
+</script>
 </body>
 </html>

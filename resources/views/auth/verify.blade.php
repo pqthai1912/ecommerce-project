@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.auth.app')
 
 @section('content')
 <div class="container py-3 h-100">
@@ -12,8 +12,8 @@
             </div>
             <div class="col-md-6 col-lg-7">
               <div class="card-body p-4 p-lg-5">
-                
-                  
+
+
                   <div class="d-flex mb-3 pb-1">
                     <div class="col-md-12">
                       <i class="fa fa-shopping-bag fa-2x me-1" style="color: #198754;"></i>
@@ -22,7 +22,7 @@
                   </div>
 
                   <h4 class="fw-bold text-center mb-3 pb-3" style="letter-spacing: 1px;">{{ __('Verify Your Email Address') }}</h4>
-                
+
                   @if (session('resent'))
                         <div class="alert alert-success" role="alert">
                             {{ __('Một liên kết xác thực mới đã được gửi đến địa chỉ email của bạn.') }}

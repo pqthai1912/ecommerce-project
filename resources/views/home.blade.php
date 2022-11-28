@@ -4,8 +4,10 @@
 
 <!-- SECTION -->
 <div class="section">
+
     <!-- container -->
     <div class="container">
+        @include('flash-message')
         <!-- row -->
         <div class="row">
             <!-- section title -->

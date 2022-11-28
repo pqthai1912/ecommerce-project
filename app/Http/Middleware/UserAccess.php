@@ -12,7 +12,7 @@ class UserAccess
      *
      * @param  \Illuminate\Http\Request  $request
      * @param  \Closure(\Illuminate\Http\Request): (\Illuminate\Http\Response|\Illuminate\Http\RedirectResponse)  $next
-     * @return \Illuminate\Http\Response|\Illuminate\Http\RedirectResponse
+     * @return \Illuminate\Http\Response
      */
     public function handle(Request $request, Closure $next, $userType)
     {
@@ -20,8 +20,8 @@ class UserAccess
         {
             return $next($request);
         }
-
-        return response()->json(['You do not have permission to access for this page!']);
+        $message = 'Bạn không có quyền truy cập vào trang này';
+        return response()->view('error',compact('message'));
 
     }
 }

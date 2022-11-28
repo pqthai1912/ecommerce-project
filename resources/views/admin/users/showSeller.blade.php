@@ -127,6 +127,21 @@
               <div class="author">
                   <img class="avatar border-gray" src="{{url(($seller->logo != null) ? $seller->logo : '/img/logoStore.png')}}" alt="Img">
                   <h5 class="title">{{$seller->store_name}}</h5>
+                  <div>
+                      @if(!$seller->approved)
+                          <form action="{{route('seller.update',$seller->id)}}" method="post">
+                              @csrf
+                              @method('PUT')
+                              <button class="btn btn-success">Duyệt</button>
+                          </form>
+                          <form action="{{route('seller.destroy',$seller->id)}}" method="post">
+                              @csrf
+                              @method('DELETE')
+                              <button class="btn btn-danger">Từ chối</button>
+                          </form>
+                      @endif
+                  </div>
+
               </div>
             </div>
           </div>

@@ -13,6 +13,7 @@ use App\Http\Controllers\FacebookController;
 use App\Http\Controllers\GoogleController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RegisterStoreController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -33,22 +34,30 @@ Route::get('/', function () {
     return redirect()->route('home');
 });
 
-// route user
-Route ::get('/home', [HomeController::class, 'index'])->name('home');
-
-
-// từ vị trí này trở đi đều phải thông qua login mới vào được
 Auth::routes(['verify' => true]);
 
+// route user
+Route::get('/home', [HomeController::class, 'index'])->name('home');
+
+// user nhưng chỉ client vào dc
+Route::middleware(['auth','user-access:user','verified'])->group(function(){
+    Route::get('/register-seller', [RegisterStoreController::class, 'registerForm'])->name('sellerForm');
+    Route::post('/register-seller', [RegisterStoreController::class, 'addNewSeller'])->name('sellerFormAdd');
+});
 
 // route seller
-Route::middleware(['auth','user-access:seller'])->group(function(){
-    Route::get('/seller/home', [HomeController::class, 'sellerHome'])->name('seller.home');
+Route::group(['prefix' => 'seller'], function() {
+    Route::middleware(['auth','user-access:seller', 'seller-access','verified'])->group(function(){
+        Route::get('{name?}', [HomeController::class, 'sellerHome'])
+            ->where('name', 'dashboard')
+            ->name('sellerHome'); // default seller URL
+//        Route::get('/home', [HomeController::class, 'sellerHome'])->name('seller.home');
+    });
 });
 
 // route admin
 Route::group(['prefix' => 'admin'], function() {
-    Route::middleware(['auth','user-access:admin'])->group(function(){
+    Route::middleware(['auth','user-access:admin','verified'])->group(function(){
         Route::get('{name?}', [HomeController::class, 'adminHome'])
             ->where('name', 'dashboard')
             ->name('dashboard'); // default admin URL

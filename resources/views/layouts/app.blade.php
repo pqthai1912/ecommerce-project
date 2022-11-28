@@ -102,7 +102,14 @@
                                     </form>
                                 </div>
                             </li>
-                            <li><a href="#"><i class="fa fa-dollar"></i>Trở thành nhà bán hàng</a></li>
+                        @if(Auth::user()->role === 'seller')
+                            {{--La seller--}}
+                            <li><a href="{{route('sellerHome')}}"><i class="fa fa-dollar"></i>Vào Cửa hàng</a></li>
+                        @else
+                            {{--Dang cho duyet hoac bi tat chuc nang ban hang tro thanh khach hang--}}
+                            <li><a href="{{route('sellerForm')}}"><i class="fa fa-dollar"></i>Đăng ký bán hàng</a></li>
+                        @endif
+
                         @endguest
                     </ul>
 
@@ -355,5 +362,12 @@
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js" integrity="sha512-XtmMtDEcNz2j7ekrtHvOVR4iwwaD6o/FUJe6+Zq+HgcCsk3kj4uSQQR8weQ2QVj1o0Pk6PwYLohm206ZzNfubg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 	<script src="{{ asset('js/home.js') }}"></script>
+    <script type="text/javascript">
+        var fade_out = function() {
+            $(".alert-block").hide(1000);
+
+        };
+        setTimeout(fade_out, 10000);
+    </script>
 </body>
 </html>

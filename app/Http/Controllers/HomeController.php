@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Product;
+use App\Models\Seller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class HomeController extends Controller
 {
@@ -23,13 +26,20 @@ class HomeController extends Controller
      */
     public function index()
     {
-        return view('home');
+        // kiểm tra user có hay k
+        $products = Product::all();
+        if (Auth::check()){
+            $user = Auth::user();
+            $seller = Seller::where('user_id',$user->id)->first();
+            return view('home',compact('user','seller', 'products'));
+        }
+        return view('home', compact('products'));
     }
 
     /**
      * Show the application dashboard.
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
      */
     public function sellerHome()
     {

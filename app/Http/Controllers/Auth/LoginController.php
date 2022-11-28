@@ -66,7 +66,7 @@ class LoginController extends Controller
             if(auth()->user()->role == 'admin'){
                 return redirect()->route('dashboard');
             }elseif (auth()->user()->role == 'seller'){
-                return redirect()->route('seller.home');
+                return redirect()->route('sellerHome');
             }else{
                 return redirect()->route('home');
             }
