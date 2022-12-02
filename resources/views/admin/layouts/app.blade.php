@@ -38,7 +38,7 @@
 
 </head>
 <body class="hold-transition sidebar-mini">
-<div class="wrapper">
+<div class="">
     {{--nav--}}
     <div class="sidebar" data-color="green">
         <div class="logo">

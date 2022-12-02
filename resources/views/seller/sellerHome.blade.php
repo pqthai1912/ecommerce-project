@@ -166,7 +166,7 @@
                     <th><b>Doanh thu</b></th>
                     <th class="text-right"><b>Thao tác</b></th>
                   </thead>
-                  <tbody>                     
+                  <tbody>
                     <tr>
                       <td>
                         DH001
@@ -219,11 +219,11 @@
           <div class="modal-dialog">
               <div class="modal-content">
                   <form>
-                      <div class="modal-header text-justify">						
+                      <div class="modal-header text-justify">
                           <h4 class="modal-title text-success"><b>TẠO LOẠI SẢN PHẨM</b></h4>
                           <button type="button" class="close align-middle" data-dismiss="modal" aria-hidden="true">&times;</button>
                       </div>
-                      <div class="modal-body">					
+                      <div class="modal-body">
                           <div class="form-group">
                               <label>Mã sản phẩm</label>
                               <input type="email" class="form-control" required>
@@ -243,7 +243,7 @@
                           <div class="form-group">
                               <label>Thông tin</label>
                               <textarea class="form-control" required></textarea>
-                          </div>					
+                          </div>
                       </div>
                       <div class="modal-footer">
                           <input type="button" class="btn btn-default" data-dismiss="modal" value="Hủy">
@@ -258,11 +258,11 @@
           <div class="modal-dialog">
               <div class="modal-content">
                   <form>
-                      <div class="modal-header text-justify">						
+                      <div class="modal-header text-justify">
                           <h4 class="modal-title text-warning"><b>CẬP NHẬT LOẠI SẢN PHẨM</b></h4>
                           <button type="button" class="close align-middle" data-dismiss="modal" aria-hidden="true">&times;</button>
                       </div>
-                      <div class="modal-body">					
+                      <div class="modal-body">
                           <div class="form-group">
                               <label>Mã loại sản phẩm</label>
                               <input type="text" class="form-control" required>
@@ -278,7 +278,7 @@
                           <div class="form-group">
                               <label>Thông tin</label>
                               <textarea class="form-control" required></textarea>
-                          </div>				
+                          </div>
                       </div>
                       <div class="modal-footer">
                           <input type="button" class="btn btn-default" data-dismiss="modal" value="Hủy">
@@ -287,17 +287,17 @@
                   </form>
               </div>
           </div>
-      </div>  
+      </div>
       <!-- Delete Modal HTML -->
       <div id="deleteTypeProduct" class="modal fade">
           <div class="modal-dialog">
               <div class="modal-content">
                   <form>
-                      <div class="modal-header">						
+                      <div class="modal-header">
                           <h4 class="modal-title text-danger">XÓA LOẠI SẢN PHẨM</h4>
                           <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                       </div>
-                      <div class="modal-body">			
+                      <div class="modal-body">
                           <p>Bạn có chắc muốn xóa loại sản phẩm ... hem?</p>
                           <p class="text-danger"><small>Xóa rồi thì không thể phục hồi nữa</small></p>
                       </div>
@@ -309,7 +309,7 @@
               </div>
           </div>
       </div>
-    
+
     <footer class="footer">
       <div class="container-fluid">
         <div class="copyright" id="copyright">
@@ -318,4 +318,11 @@
       </div>
     </footer>
   </div>
+<script>
+    $(document).ready(function() {
+        $(".tab").removeClass("active");
+        // $(".tab").addClass("active"); // instead of this do the below
+        $("#tab-1").addClass("active");
+    });
+</script>
 @endsection

@@ -8,6 +8,9 @@ use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\ProductsController;
 use App\Http\Controllers\Admin\SellersController;
 use App\Http\Controllers\Admin\UsersController;
+use App\Http\Controllers\Seller\ProductColorSellerController;
+use App\Http\Controllers\Seller\ProductImageSellerController;
+use App\Http\Controllers\Seller\ProductsSellerController;
 use App\Http\Controllers\ChangePasswordController;
 use App\Http\Controllers\FacebookController;
 use App\Http\Controllers\GoogleController;
@@ -52,6 +55,13 @@ Route::group(['prefix' => 'seller'], function() {
             ->where('name', 'dashboard')
             ->name('sellerHome'); // default seller URL
 //        Route::get('/home', [HomeController::class, 'sellerHome'])->name('seller.home');
+
+        // https://localhost/ecommerce/public/seller/productSeller
+        Route::resource('productSeller', ProductsSellerController::class);
+
+        Route::get('product-image/{product_image_id}/delete',[ProductImageSellerController::class, 'destroyImage'])->name('productSellerImageDel');
+        Route::post('product/product-color/{prod_color_id}',[ProductColorSellerController::class, 'updateProdColorQty'])->name('productSellerColorEdit');
+        Route::get('product/product-color/{prod_color_id}/delete',[ProductColorSellerController::class, 'deleteProdColor'])->name('productSellerColorDel');
     });
 });
 

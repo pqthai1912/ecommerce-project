@@ -1,7 +1,10 @@
 @extends('admin.layouts.app')
 
 @push('javascript')
-    <script src="https://cdn.tiny.cloud/1/4r7wne3vt2vooka291s9beziyj4dij9bxso4ftvmg81k1t6t/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>    <script>
+
+{{--    <script src="https://cdn.tiny.cloud/1/4r7wne3vt2vooka291s9beziyj4dij9bxso4ftvmg81k1t6t/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>--}}
+    <script src="https://cdn.tiny.cloud/1/my8zhyguk47rqiux3lrs487f3mjf3rcp3met27x2qaw266b9/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <script>
         tinymce.init({
             selector: 'textarea',
             plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount checklist mediaembed casechange export formatpainter pageembed linkchecker a11ychecker tinymcespellchecker permanentpen powerpaste advtable advcode editimage tinycomments tableofcontents footnotes mergetags autocorrect',

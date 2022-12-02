@@ -93,8 +93,6 @@
       </div>
     </div>
   </div>
-
-
   <footer class="footer">
     <div class=" container-fluid ">
       <div class="copyright" id="copyright">
@@ -103,4 +101,11 @@
     </div>
   </footer>
 </div>
+<script>
+    $(document).ready(function() {
+        $(".tab").removeClass("active");
+        // $(".tab").addClass("active"); // instead of this do the below
+        $("#tab-4").addClass("active");
+    });
+</script>
 @endsection

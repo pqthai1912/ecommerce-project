@@ -26,6 +26,7 @@
     @stack('styles')
 
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.slim.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
@@ -36,9 +37,10 @@
     {{-- <link href="{{ asset('css/app.css') }}" rel="stylesheet"> --}}
     <link href="{{ asset('css/admin.css') }}" rel="stylesheet" />
 
+
 </head>
 <body class="hold-transition sidebar-mini">
-<div class="wrapper">
+<div class=""> {{--có wrapper bị lỗi nền trắng--}}
     {{--nav--}}
     <div class="sidebar" data-color="blue">
         <div class="logo">
@@ -59,7 +61,7 @@
         <div class="sidebar-wrapper" id="sidebar-wrapper">
             <ul class="nav sidebar-menu" data-widget="tree">
                 <li class="tab" id="tab-1">
-                    <a href="{{ route('dashboard') }}">
+                    <a href="{{ route('sellerHome') }}">
                         <i class="fa fa-dashboard"></i>
                         <p>Dashboard</p>
                     </a>
@@ -72,20 +74,20 @@
                 </li>
 
                 <li class="tab" id="tab-3">
-                    <a href="#">
+                    <a href="{{ route('productSeller.create') }}">
                         <i class="fa fa-plus-square"></i>
                         <p>Thêm sản phẩm</p>
                     </a>
                 </li>
                 <li class="tab" id="tab-4">
-                    <a href="#">
+                    <a href="{{route('productSeller.index')}}">
                         <i class="fa fa-shopping-bag"></i>
-              <p>Quản lý sản phẩm</p>
+                        <p>Quản lý sản phẩm</p>
                     </a>
                 </li>
 
                 <li class="tab" id="tab-5">
-                    <a href="#">
+                   <a href="#"> {{-- {{route('productSeller.show')}}--}}
                         <i class="fa fa-gift"></i>
                         <p>Quản lý đơn đặt hàng</p>
                     </a>

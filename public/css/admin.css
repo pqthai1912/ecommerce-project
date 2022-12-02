@@ -5,7 +5,6 @@
 .admin-home:hover{
   color: rgb(234, 59, 118);
 }
-
 /*
  * Core: General Layout Style
  * -------------------------
@@ -27,7 +26,7 @@
   * Component: Sidebar
   * ------------------
   */
- 
+
  .sidebar-menu {
    list-style: none;
    margin: 0;
@@ -207,7 +206,7 @@
   * Component: Button
   * -----------------
   */
- 
+
  .treeview-menu {
    display: none;
    list-style: none;
@@ -237,7 +236,7 @@
  .treeview-menu > li > a > .fa-angle-down {
    width: auto;
  }
- 
+
  .nav > li > a > .label {
    position: absolute;
    top: 2px;
@@ -300,8 +299,8 @@
    color: rgb(0, 0, 0) !important;
    text-align: center;
  }
- 
- 
+
+
  .navbar-nav > .notifications-menu > .dropdown-menu > li .menu,
  .navbar-nav > .messages-menu > .dropdown-menu > li .menu{
    max-height: 200px;
@@ -323,7 +322,7 @@
    text-overflow: ellipsis;
    padding: 10px;
  }
- 
+
  .navbar-nav > .messages-menu > .dropdown-menu > li .menu > li > a {
    margin: 0;
    padding: 10px 10px;
@@ -369,13 +368,13 @@
    }
  }
  /* ============================================ */
- 
+
  /* ====================================== */
- 
+
  .label-warning {
    background-color: #f39c12 !important;
  }
- 
+
  .label-success {
    background-color: #00a65a !important;
  }
@@ -393,7 +392,7 @@
 
 
 .img-type-product{
-  width: 5rem; 
+  width: 5rem;
   height: 5rem;
 }
 td {
@@ -451,11 +450,11 @@ tr {
 }
 .pagination li a:hover {
 	color: #666;
-}	
+}
 .pagination li.active a, .pagination li.active a.page-link {
 	background: #007bff;
 }
-.pagination li.active a:hover {        
+.pagination li.active a:hover {
 	background: #3597ff;
 }
 .pagination li.disabled i {
@@ -469,7 +468,7 @@ tr {
 	float: left;
 	margin-top: 10px;
 	font-size: 13px;
-} 
+}
 .animated {
   -webkit-animation-duration: 1s;
   animation-duration: 1s;
@@ -5917,10 +5916,10 @@ Created using IcoMoon - icomoon.io
 
 @media screen and (max-width: 768px) {
   .nav-tabs {
-    display: inline-block;
+    /*display: inline-block;*/
     width: 100%;
-    padding-left: 100px;
-    padding-right: 100px;
+    /*padding-left: 100px;*/
+    /*padding-right: 100px;*/
     text-align: center;
   }
 
