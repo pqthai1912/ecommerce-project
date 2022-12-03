@@ -134,27 +134,30 @@
         <div class="container-fluid ">
             <div class="wrapper row">
                 <div class="preview col-md-6">
-
                         <div class="preview-pic tab-content" >
                             @if($product->productImages)
-                                @foreach($product->productImages as $image)
+                                @forelse($product->productImages as $image)
                                     @if(($loop->index) == 0)
-                                        <div class="tab-pane active" id="pic-{{ ($loop->index)+1 }}"><img src="{{url($image->image)}}" alt="Img" height="100%"/></div>
+                                        <div class="tab-pane active" id="pic-{{ ($loop->index)+1 }}"><img src="{{url($image->image ?? '/img/giftbox.png')}}" alt="Img" height="100%"/></div>
                                     @else
-                                        <div class="tab-pane" id="pic-{{ ($loop->index)+1 }}"><img src="{{url($image->image)}}" alt="Img" height="100%"/></div>
+                                        <div class="tab-pane" id="pic-{{ ($loop->index)+1 }}"><img src="{{url($image->image  ?? '/img/giftbox.png')}}" alt="Img" height="100%"/></div>
                                     @endif
-                                @endforeach
+                                @empty
+                                    <div class="tab-pane active" id="pic-1"><img src="{{url('/img/giftbox.png')}}" alt="Img" height="100%"/></div>
+                                @endforelse
                             @endif
                         </div>
                         <ul class="preview-thumbnail nav nav-tabs">
                             @if($product->productImages)
-                                @foreach($product->productImages as $image)
+                                @forelse($product->productImages as $image)
                                     @if(($loop->index) == 0)
-                                        <li class="active"><a data-target="#pic-1" data-toggle="tab"><img src="{{url($image->image)}}" alt="Img" /></a></li>
+                                        <li class="active"><a data-target="#pic-1" data-toggle="tab"><img src="{{url($image->image ?? '/img/giftbox.png')}}" alt="Img" /></a></li>
                                     @else
-                                        <li><a data-target="#pic-{{ ($loop->index)+1 }}" data-toggle="tab"><img src="{{url($image->image)}}" alt="Img"/></a></li>
+                                        <li><a data-target="#pic-{{ ($loop->index)+1 }}" data-toggle="tab"><img src="{{url($image->image  ?? '/img/giftbox.png')}}" alt="Img"/></a></li>
                                     @endif
-                                @endforeach
+                                @empty
+                                    <li class="active"><a data-target="#pic-1" data-toggle="tab"><img src="{{url('/img/giftbox.png')}}" alt="Img" /></a></li>
+                                @endforelse
                             @endif
                         </ul>
 
@@ -188,7 +191,7 @@
                         @forelse($product->productColors as $productColor)
                             <span class="color" style="background: {{$productColor->color->code}};"></span>
                         @empty
-                           <span class="color">Không có màu nào</span>
+                           <span class="color" style="background: black;"></span>
                         @endforelse
                     </h5>
                     <div>
