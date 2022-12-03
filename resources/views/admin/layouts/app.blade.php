@@ -13,57 +13,391 @@
     <!-- Scripts -->
     <script src="{{ asset('js/app.js') }}" defer></script>
 
-    <!-- Fonts -->
-    <link rel="dns-prefetch" href="//fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,200" rel="stylesheet" />
-{{--    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.0.0-alpha/css/bootstrap.css">//cái này gây ra lỗi font--}}
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto|Varela+Round">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-    @stack('styles')
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.7/dist/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
 
-    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
+    <!--     Fonts and icons     -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,600,700,800" rel="stylesheet" />
+    <link href="https://use.fontawesome.com/releases/v5.0.6/css/all.css" rel="stylesheet">
+    @stack('styles')
+    <!-- Nucleo Icons -->
+    <link href="{{asset('/css/nucleo-icons.css')}}" rel="stylesheet" />
+    <!-- CSS Files -->
+    <link href="{{ asset('/css/black-dashboard.css?v=1.0.0')}}" rel="stylesheet" />
+    <link href="{{ asset('/demo/demo.css')}}" rel="stylesheet" />
+
+    <!-- Fonts -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.perfect-scrollbar/1.5.5/perfect-scrollbar.min.js" integrity="sha512-X41/A5OSxoi5uqtS6Krhqz8QyyD8E/ZbN7B4IaBSgqPLRbWVuXJXr9UwOujstj71SoVxh5vxgy7kmtd17xrJRw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     @stack('javascript')
 
-    <!-- Styles -->
-    {{-- <link href="{{ asset('css/app.css') }}" rel="stylesheet"> --}}
-    <link href="{{ asset('css/admin.css') }}" rel="stylesheet" />
-
 </head>
-<body class="hold-transition sidebar-mini">
-<div class="">
-    {{--nav--}}
-    <div class="sidebar" data-color="green">
-        <div class="logo">
-            <a class="simple-text logo-mini">
-                <img class="avatar border-gray rounded-circle" src="{{url('/img/avatar.jpg')}}" alt="avatar">
-            </a>
-            <span class="simple-text logo-normal">
-            <a class="admin-home" href="#"><b title="Trang chủ">ADMIN: DI</b></a>&nbsp; &nbsp;
-                <a href="{{ route('logout') }}"
-                   onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                <i class="fa fa-sign-out fa-lg" title="Đăng xuất" data-fa-transform="shrink-8 down-6"></i></a>
-
-                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                    @csrf
-                </form>
-            </span>
-        </div>
-        <div class="sidebar-wrapper" id="sidebar-wrapper">
-            <ul class="nav sidebar-menu" data-widget="tree">
-                <li class="tab" id="tab-1">
+<body class="white-content">
+<div class="wrapper">
+    <div class="sidebar">
+        <!--
+          Tip 1: You can change the color of the sidebar using: data-color="blue | green | orange | red"
+      -->
+        <div class="sidebar-wrapper">
+            <div class="logo">
+                <a href="javascript:void(0)" class="simple-text logo-mini">
+                    DT
+                </a>
+                <a href="javascript:void(0)" class="simple-text logo-normal">
+                    Creative Thai
+                </a>
+            </div>
+            <ul class="nav">
+                <li class="{{(Request::is('admin') or Request::is('admin/dashboard')) ? 'active' : ''}}">
                     <a href="{{ route('dashboard') }}">
-                        <i class="fa fa-dashboard"></i>
-                            <p>Trang chủ</p>
+                        <i class="tim-icons icon-chart-pie-36"></i>
+                        <p>Dashboard</p>
                     </a>
                 </li>
+                <li class="{{Request::is('admin/user') ? 'active' : ''}}">
+                    <a href="{{ route('user.index')}}">
+                        <i class="tim-icons icon-atom"></i>
+                        <p>Tài khoản người dùng</p>
+                    </a>
+                </li>
+                <li class="{{Request::is('admin/seller') ? 'active' : ''}}">
+                    <a href="{{ route('seller.index')}}">
+                        <i class="tim-icons icon-atom"></i>
+                        <p>Tài khoản đăng ký bán hàng</p>
+                    </a>
+                </li>
+{{--                <li>--}}
+{{--                    <a href="./notifications.html">--}}
+{{--                        <i class="tim-icons icon-bell-55"></i>--}}
+{{--                        <p>Notifications</p>--}}
+{{--                    </a>--}}
+{{--                </li>--}}
+                <li class="{{Request::is('admin/profile') ? 'active' : ''}}">
+                    <a href="{{route('profileAdmin')}}">
+                        <i class="tim-icons icon-single-02"></i>
+                        <p>Hồ sơ cá nhân</p>
+                    </a>
+                </li>
+                <li class="{{Request::is('admin/category') ? 'active' : ''}}">
+                    <a href="{{ route('category.index') }}">
+                        <i class="tim-icons icon-puzzle-10"></i>
+                        <p>Quản lý loại sản phẩm</p>
+                    </a>
+                </li>
+                <li class="{{Request::is('admin/product') ? 'active' : ''}}">
+                    <a href="{{ route('product.index') }}">
+                        <i class="tim-icons icon-align-center"></i>
+                        <p>Quản lý sản phẩm</p>
+                    </a>
+                </li>
+                <li class="{{Request::is('admin/brand') ? 'active' : ''}}">
+                    <a href="{{ route('brand.index') }}">
+                        <i class="tim-icons icon-world"></i>
+                        <p>Quản lý thương hiệu</p>
+                    </a>
+                </li>
+                <li class="{{Request::is('admin/color') ? 'active' : ''}}">
+                    <a href="{{ route('color.index') }}">
+                        <i class="tim-icons icon-world"></i>
+                        <p>Quản lý mã màu</p>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+    <div class="main-panel">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-absolute navbar-transparent">
+            <div class="container-fluid">
+                <div class="navbar-wrapper">
+                    <div class="navbar-toggle d-inline">
+                        <button type="button" class="navbar-toggler">
+                            <span class="navbar-toggler-bar bar1"></span>
+                            <span class="navbar-toggler-bar bar2"></span>
+                            <span class="navbar-toggler-bar bar3"></span>
+                        </button>
+                    </div>
+{{--                    @yield('title')--}}
+                </div>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-bar navbar-kebab"></span>
+                    <span class="navbar-toggler-bar navbar-kebab"></span>
+                    <span class="navbar-toggler-bar navbar-kebab"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navigation" style="background-color: pink;">
+                    <ul class="navbar-nav ml-auto" >
+{{--                        <li class="search-bar input-group">--}}
+{{--                            <button class="btn btn-link" id="search-button" data-toggle="modal" data-target="#searchModal"><i class="tim-icons icon-zoom-split" ></i>--}}
+{{--                                <span class="d-lg-none d-md-block">Search</span>--}}
+{{--                            </button>--}}
+{{--                        </li>--}}
+                        <li class="dropdown nav-item" >
+                            <a href="javascript:void(0)" class="dropdown-toggle nav-link" data-toggle="dropdown">
+                                <div class="notification d-none d-lg-block d-xl-block"></div>
+                                <i class="tim-icons icon-sound-wave"></i>
+                                <p class="d-lg-none">
+                                    Notifications
+                                </p>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-right dropdown-navbar">
+                                <li class="nav-link"><a href="#" class="nav-item dropdown-item">Mike John responded to your email</a></li>
+                                <li class="nav-link"><a href="javascript:void(0)" class="nav-item dropdown-item">You have 5 more tasks</a></li>
+                                <li class="nav-link"><a href="javascript:void(0)" class="nav-item dropdown-item">Your friend Michael is in town</a></li>
+                                <li class="nav-link"><a href="javascript:void(0)" class="nav-item dropdown-item">Another notification</a></li>
+                                <li class="nav-link"><a href="javascript:void(0)" class="nav-item dropdown-item">Another one</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown nav-item">
+                            <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown" >
+                                <div class="photo">
+                                    <img src="{{url(Auth::user()->profileUser->avatar)}}" alt="Profile Photo">
+                                </div>
+                                <b class="caret d-none d-lg-block d-xl-block"></b>
+{{--                                <p class="d-lg-none">--}}
+{{--                                </p>--}}
+{{--                                <a class="d-lg-none" href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Đăng xuất</a>--}}
+
+                            </a>
+                            <ul class="dropdown-menu dropdown-navbar">
+                                <li class="nav-link"><a href="{{route('profileAdmin')}}" class="nav-item dropdown-item">Hồ sơ</a></li>
+                                <li class="nav-link"><a href="{{ route('changePwdAdmin')}}" class="nav-item dropdown-item">Đổi mật khẩu</a></li>
+                                <li class="dropdown-divider"></li>
+                                <li class="nav-link">
+                                    <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="nav-item dropdown-item">Đăng xuất</a>
+                                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                        @csrf
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="separator d-lg-none"></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+{{--        <div class="modal modal-search fade" id="searchModal" tabindex="-1" role="dialog" aria-labelledby="searchModal" aria-hidden="true">--}}
+{{--            <div class="modal-dialog" role="document">--}}
+{{--                <div class="modal-content">--}}
+{{--                    <div class="modal-header">--}}
+{{--                        <input type="text" class="form-control" id="inlineFormInputGroup" placeholder="SEARCH">--}}
+{{--                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">--}}
+{{--                            <i class="tim-icons icon-simple-remove"></i>--}}
+{{--                        </button>--}}
+{{--                    </div>--}}
+{{--                </div>--}}
+{{--            </div>--}}
+{{--        </div>--}}
+        <!-- End Navbar -->
+
+        @yield('content')
+
+        <footer class="footer">
+            <div class="container-fluid">
+                <div class="copyright">
+                    ©
+                    <script>
+                        document.write(new Date().getFullYear())
+                    </script>2022 made <i class="tim-icons icon-heart-2"></i> by
+                    <a href="javascript:void(0)" target="_blank">Thai</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+</div>
+<div class="fixed-plugin">
+    <div class="dropdown show-dropdown">
+        <a href="#" data-toggle="dropdown">
+            <i class="fa fa-cog fa-2x"> </i>
+        </a>
+        <ul class="dropdown-menu">
+            <li class="header-title"> Sidebar Background</li>
+            <li class="adjustments-line">
+                <a href="javascript:void(0)" class="switch-trigger background-color">
+                    <div class="badge-colors text-center">
+                        <span class="badge filter badge-primary active" data-color="primary"></span>
+                        <span class="badge filter badge-info" data-color="blue"></span>
+                        <span class="badge filter badge-success" data-color="green"></span>
+                    </div>
+                    <div class="clearfix"></div>
+                </a>
+            </li>
+            <li class="adjustments-line text-center color-change">
+{{--                <span class="color-label">LIGHT MODE</span>--}}
+{{--                <span class="badge light-badge mr-2"></span>--}}
+{{--                <span class="badge dark-badge ml-2"></span>--}}
+{{--                <span class="color-label">DARK MODE</span>--}}
+            </li>
+        </ul>
+    </div>
+</div>
+<script src="{{asset('/js/plugins/perfect-scrollbar.jquery.min.js')}}"></script>
+<!-- Chart JS -->
+<script src="{{asset('/js/plugins/chartjs.min.js')}}"></script>
+<!--  Notifications Plugin    -->
+<script src="{{asset('/js/plugins/bootstrap-notify.js')}}"></script>
+<script src="{{asset('/js/black-dashboard.min.js')}}"></script>
+<!-- Control Center for Black Dashboard: parallax effects, scripts for the example pages etc -->
+<script src="{{asset('/demo/demo.js')}}"></script>
+<script>
+    $(document).ready(function() {
+        $().ready(function() {
+            $sidebar = $('.sidebar');
+            $navbar = $('.navbar');
+            $main_panel = $('.main-panel');
+
+            $full_page = $('.full-page');
+
+            $sidebar_responsive = $('body > .navbar-collapse');
+            sidebar_mini_active = true;
+            white_color = false;
+
+            window_width = $(window).width();
+
+            fixed_plugin_open = $('.sidebar .sidebar-wrapper .nav li.active a p').html();
+
+
+
+            $('.fixed-plugin a').click(function(event) {
+                if ($(this).hasClass('switch-trigger')) {
+                    if (event.stopPropagation) {
+                        event.stopPropagation();
+                    } else if (window.event) {
+                        window.event.cancelBubble = true;
+                    }
+                }
+            });
+
+            $('.fixed-plugin .background-color span').click(function() {
+                $(this).siblings().removeClass('active');
+                $(this).addClass('active');
+
+                var new_color = $(this).data('color');
+
+                if ($sidebar.length != 0) {
+                    $sidebar.attr('data', new_color);
+                }
+
+                if ($main_panel.length != 0) {
+                    $main_panel.attr('data', new_color);
+                }
+
+                if ($full_page.length != 0) {
+                    $full_page.attr('filter-color', new_color);
+                }
+
+                if ($sidebar_responsive.length != 0) {
+                    $sidebar_responsive.attr('data', new_color);
+                }
+            });
+
+            $('.switch-sidebar-mini input').on("switchChange.bootstrapSwitch", function() {
+                var $btn = $(this);
+
+                if (sidebar_mini_active == true) {
+                    $('body').removeClass('sidebar-mini');
+                    sidebar_mini_active = false;
+                    blackDashboard.showSidebarMessage('Sidebar mini deactivated...');
+                } else {
+                    $('body').addClass('sidebar-mini');
+                    sidebar_mini_active = true;
+                    blackDashboard.showSidebarMessage('Sidebar mini activated...');
+                }
+
+                // we simulate the window Resize so the charts will get updated in realtime.
+                var simulateWindowResize = setInterval(function() {
+                    window.dispatchEvent(new Event('resize'));
+                }, 180);
+
+                // we stop the simulation of Window Resize after the animations are completed
+                setTimeout(function() {
+                    clearInterval(simulateWindowResize);
+                }, 1000);
+            });
+
+            $('.switch-change-color input').on("switchChange.bootstrapSwitch", function() {
+                var $btn = $(this);
+
+                if (white_color == true) {
+
+                    $('body').addClass('change-background');
+                    setTimeout(function() {
+                        $('body').removeClass('change-background');
+                        $('body').removeClass('white-content');
+                    }, 900);
+                    white_color = false;
+                } else {
+
+                    $('body').addClass('change-background');
+                    setTimeout(function() {
+                        $('body').removeClass('change-background');
+                        $('body').addClass('white-content');
+                    }, 900);
+
+                    white_color = true;
+                }
+            });
+
+            $('.light-badge').click(function() {
+                $('body').addClass('white-content');
+            });
+
+            $('.dark-badge').click(function() {
+                $('body').removeClass('white-content');
+            });
+        });
+        // trong cái profileUser ở sql thêm thuộc tính làm sao để khi tới trang này nó bik màu trắng hay đen, màu như thế nào...
+    });
+</script>
+
+@yield('js-dashboard')
+
+<script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
+<script>
+    window.TrackJS &&
+    TrackJS.install({
+        token: "ee6fab19c5a04ac1a32a645abde4613a",
+        application: "black-dashboard-free"
+    });
+</script>
+
+</body>
+
+
+
+
+
+
+
+
+{{--<body class="hold-transition sidebar-mini">--}}
+{{--<div class="">--}}
+{{--    --}}{{----}}{{--nav--}}
+{{--    <div class="sidebar" data-color="green">--}}
+{{--        <div class="logo">--}}
+{{--            <a class="simple-text logo-mini">--}}
+{{--                <img class="avatar border-gray rounded-circle" src="{{url('/img/avatar.jpg')}}" alt="avatar">--}}
+{{--            </a>--}}
+{{--            <span class="simple-text logo-normal">--}}
+{{--            <a class="admin-home" href="#"><b title="Trang chủ">ADMIN: DI</b></a>&nbsp; &nbsp;--}}
+{{--                <a href="{{ route('logout') }}"--}}
+{{--                   onclick="event.preventDefault(); document.getElementById('logout-form').submit();">--}}
+{{--                <i class="fa fa-sign-out fa-lg" title="Đăng xuất" data-fa-transform="shrink-8 down-6"></i></a>--}}
+
+{{--                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">--}}
+{{--                    @csrf--}}
+{{--                </form>--}}
+{{--            </span>--}}
+{{--        </div>--}}
+{{--        <div class="sidebar-wrapper" id="sidebar-wrapper">--}}
+{{--            <ul class="nav sidebar-menu" data-widget="tree">--}}
+{{--                <li class="tab" id="tab-1">--}}
+{{--                    <a href="{{ route('dashboard') }}">--}}
+{{--                        <i class="fa fa-dashboard"></i>--}}
+{{--                            <p>Trang chủ</p>--}}
+{{--                    </a>--}}
+{{--                </li>--}}
 {{--                <li class="tab" id="tab-2">--}}
 {{--                    <a href="{{route('profileAdmin')}}">--}}
 {{--                        <i class="fa fa-vcard"></i>--}}
@@ -71,80 +405,69 @@
 {{--                    </a>--}}
 {{--                </li>--}}
 
-                <li class="treeview tab">
-                    <a href="#" class="align-middle">
-                        <i class="fa fa-vcard"></i>
-                        <p>Tài khoản của tôi</p>
-                        <i class="fa fa-angle-left fa-xl"></i>
-                    </a>
-                    <ul class="treeview-menu">
-                        <li id="tab-2"> <a href="{{route('profileAdmin')}}">
-                                <i class="fa fa-circle-o"></i>
-                                <p>Hồ sơ cá nhân</p>
-                            </a></li>
-                        <li id="tab-9"><a href="{{ route('changePwdAdmin')}}"><i class="fa fa-circle-o"></i>Đổi mật khẩu</a></li>
-                    </ul>
-                </li>
+{{--                <li class="treeview tab">--}}
+{{--                    <a href="#" class="align-middle">--}}
+{{--                        <i class="fa fa-vcard"></i>--}}
+{{--                        <p>Tài khoản của tôi</p>--}}
+{{--                        <i class="fa fa-angle-left fa-xl"></i>--}}
+{{--                    </a>--}}
+{{--                    <ul class="treeview-menu">--}}
+{{--                        <li id="tab-2"> <a href="{{route('profileAdmin')}}">--}}
+{{--                                <i class="fa fa-circle-o"></i>--}}
+{{--                                <p>Hồ sơ cá nhân</p>--}}
+{{--                            </a></li>--}}
+{{--                        <li id="tab-9"><a href="{{ route('changePwdAdmin')}}"><i class="fa fa-circle-o"></i>Đổi mật khẩu</a></li>--}}
+{{--                    </ul>--}}
+{{--                </li>--}}
 
-                <li class="treeview tab">
-                    <a href="#" class="align-middle">
-                      <i class="fa fa-dashboard"></i>
-                      <p>Quản lý tài khoản</p>
-                      <i class="fa fa-angle-left fa-xl"></i>
-                    </a>
-                    <ul class="treeview-menu">
-                      <li id="tab-3"><a href="{{ route('user.index')}}"><i class="fa fa-circle-o"></i> Tài khoản người dùng</a></li> <!--class="active"-->
-                      <li id="tab-4"><a href="{{ route('seller.index')}}"><i class="fa fa-circle-o"></i> Tài khoản đăng ký bán hàng</a></li>
-                    </ul>
-                </li>
+{{--                <li class="treeview tab">--}}
+{{--                    <a href="#" class="align-middle">--}}
+{{--                      <i class="fa fa-dashboard"></i>--}}
+{{--                      <p>Quản lý tài khoản</p>--}}
+{{--                      <i class="fa fa-angle-left fa-xl"></i>--}}
+{{--                    </a>--}}
+{{--                    <ul class="treeview-menu">--}}
+{{--                      <li id="tab-3"><a href="{{ route('user.index')}}"><i class="fa fa-circle-o"></i> Tài khoản người dùng</a></li> <!--class="active"-->--}}
+{{--                      <li id="tab-4"><a href="{{ route('seller.index')}}"><i class="fa fa-circle-o"></i> Tài khoản đăng ký bán hàng</a></li>--}}
+{{--                    </ul>--}}
+{{--                </li>--}}
 
-                <li class="tab" id="tab-5">
-                    <a href="{{ route('category.index') }}">
-                        <i class="fa fa-shopping-bag"></i>
-                        <p>Quản lý loại sản phẩm</p>
-                    </a>
-                </li>
+{{--                <li class="tab" id="tab-5">--}}
+{{--                    <a href="{{ route('category.index') }}">--}}
+{{--                        <i class="fa fa-shopping-bag"></i>--}}
+{{--                        <p>Quản lý loại sản phẩm</p>--}}
+{{--                    </a>--}}
+{{--                </li>--}}
 
-                <li class="tab" id="tab-6">
-                    <a href="{{ route('product.index') }}">
-                      <i class="fa fa-shopping-bag"></i>
-                      <p>Quản lý sản phẩm</p>
-                    </a>
-                  </li>
+{{--                <li class="tab" id="tab-6">--}}
+{{--                    <a href="{{ route('product.index') }}">--}}
+{{--                      <i class="fa fa-shopping-bag"></i>--}}
+{{--                      <p>Quản lý sản phẩm</p>--}}
+{{--                    </a>--}}
+{{--                  </li>--}}
 
-                <li class="tab" id="tab-7">
-                    <a href="{{ route('brand.index') }}">
-                        <i class="fa fa-shopping-bag"></i>
-                        <p>Quản lý thương hiệu</p>
-                    </a>
-                </li>
-                <li class="tab" id="tab-8">
-                    <a href="{{ route('color.index') }}">
-                        <i class="fa fa-shopping-bag"></i>
-                        <p>Quản lý mã màu</p>
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </div>
-    {{--container--}}
-    <main>
-        @yield('content')
-    </main>
-</div>
-{{--footer--}}
-<footer class="footer pr-3" style="background-color: #EBECF1;">
-    <div class="copyright" id="copyright">
-        &copy; 2022, Designed by DT Coded by DT store
-    </div>
-</footer>
-    <!-- Chart JS -->
-    <script  type="text/javascript" src="{{asset('js/chartjs.min.js')}}" defer></script>
-    <!--  Notifications Plugin    -->
-    <!--<script src="../assets/js/plugins/bootstrap-notify.js"></script>-->
-    <!-- Control Center for Now Ui Dashboard: parallax effects, scripts for the example pages etc -->
-    <script type="text/javascript" src="{{asset('js/admin.js')}}" defer></script><!-- Now Ui Dashboard DEMO methods, don't include it in your project! -->
-    @yield('js-dashboard')
+{{--                <li class="tab" id="tab-7">--}}
+{{--                    <a href="{{ route('brand.index') }}">--}}
+{{--                        <i class="fa fa-shopping-bag"></i>--}}
+{{--                        <p>Quản lý thương hiệu</p>--}}
+{{--                    </a>--}}
+{{--                </li>--}}
+{{--                <li class="tab" id="tab-8">--}}
+{{--                    <a href="{{ route('color.index') }}">--}}
+{{--                        <i class="fa fa-shopping-bag"></i>--}}
+{{--                        <p>Quản lý mã màu</p>--}}
+{{--                    </a>--}}
+{{--                </li>--}}
+{{--            </ul>--}}
+{{--        </div>--}}
+{{--    </div>--}}
+{{--    --}}{{----}}{{--container--}}
+{{--    <main>--}}
+{{--        @yield('content')--}}
+{{--    </main>--}}
+{{--</div>--}}
 
-</body>
+{{--    @yield('js-dashboard')--}}
+
+{{--</body>--}}
 </html>
