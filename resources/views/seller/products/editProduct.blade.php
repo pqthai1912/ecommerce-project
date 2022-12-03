@@ -214,7 +214,7 @@
                         </div>
                         <div class="form-group">
                             {{--Thêm cái button show hide here--}}
-                            <label><b>Màu sắc (Nếu có)</b></label>
+                            <label><b>Màu sắc (Nếu bạn không chọn, mặc định sẽ là màu đen)</b></label>
                             <div class="row">
                                 @forelse($colors as $colorItem)
                                     <div class="col-md-3">

@@ -143,8 +143,7 @@
             <div class="card">
                 <div class="card-body">
                     <a href="{{route('product.index')}}" class="text-success"><i class="fa fa-solid fa-2x fa-angle-left"></i></a>
-                    <h4 class="card-title text-success text-uppercase modal-header" style="padding: 0px"><b>Chỉnh sửa
-                            sản phẩm</b></h4>
+                    <h5 class="card-title text-success text-uppercase modal-header" style="padding: 0px;"><b>sản phẩm của {{$product->seller->name}}</b></h5>
                     <form novalidate action="{{route('product.update',$product->id)}}" enctype="multipart/form-data"  method="POST">
                         @csrf
                         @method('PUT')
@@ -215,7 +214,7 @@
                         </div>
                         <div class="form-group">
                             {{--Thêm cái button show hide here--}}
-                            <label><b>Màu sắc (Nếu có)</b></label>
+                            <label><b>Màu sắc (Nếu bạn không chọn, mặc định sẽ là màu đen)</b></label>
                             <div class="row">
                                 @forelse($colors as $colorItem)
                                     <div class="col-md-3">
