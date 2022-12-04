@@ -4,7 +4,7 @@
     <title>Đăng ký nhà bán hàng</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/material-design-iconic-font/2.2.0/css/material-design-iconic-font.css" integrity="sha512-9j3GcomYXBnTpYYxgqV2U8wxkJ8tWkzz55b/LDhX1RYQ4DF36slQJQt+OXj9W28KEsZlJYUTck0X6IeE+IiP8Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
     <!-- STYLE CSS -->
     <link rel="stylesheet" href="{{ asset('css/upSeller.css') }}">
     <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.js"></script>
@@ -38,8 +38,12 @@
         <form action="{{route('sellerFormAdd')}}" method="post" enctype="multipart/form-data">
             @csrf
             <div id="wizard">
+                <div class="row">
+                    <a href="{{route('home')}}" class="text-info"><i class="col-md-1 fa fa-solid fa-2x fa-angle-left mb-3"></i></a>
                 <!-- SECTION 1 -->
-                <h4 class="title">ĐĂNG KÝ TRỞ THÀNH NHÀ BÁN HÀNG</h4>
+                    <h4 class="title col-md-10">ĐĂNG KÝ TRỞ THÀNH NHÀ BÁN HÀNG</h4>
+                </div>
+                
                 <section>
                     <div class="form-header">
 
