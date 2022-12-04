@@ -1,38 +1,98 @@
 <html lang="en">
 <head>
-    <title>Simple Form with image upload preview using PHP and Mysql</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký nhà bán hàng</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/material-design-iconic-font/2.2.0/css/material-design-iconic-font.css" integrity="sha512-9j3GcomYXBnTpYYxgqV2U8wxkJ8tWkzz55b/LDhX1RYQ4DF36slQJQt+OXj9W28KEsZlJYUTck0X6IeE+IiP8Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+
+    <!-- STYLE CSS -->
+    <link rel="stylesheet" href="{{ asset('css/upSeller.css') }}">
     <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.js"></script>
 </head>
 <body>
 {{--Them bootstrap de chay cai nay--}}
 @include('flash-message')
 {{--ĐỪNG DÙNG CHUNG HEADER CÁI KIA, Xau lam NHA!!!!--}}
+{{--<form action="{{route('sellerFormAdd')}}" method="post" enctype="multipart/form-data">--}}
+{{--    @csrf--}}
+{{--    <lable align="right">Họ tên đầy đủ:</lable>--}}
+{{--    <input type="text" name="name" value="{{ old('name') }}" /><br>--}}
+{{--    <lable align="right">Email:</lable>--}}
+{{--    <input type="text" name="email" value="{{$user->email}}" readonly/><br>--}}
+{{--    <lable align="right">CMND/CCCD:</lable>--}}
+{{--    <input inputmode="numeric" oninput="this.value = this.value.replace(/\D+/g, '')" name="identity_card"  maxlength="12" value="{{ old('identity_card') }}"/><br>--}}
+{{--    <lable align="right">Số điện thoại:</lable>--}}
+{{--    <input inputmode="numeric" oninput="this.value = this.value.replace(/\D+/g, '')"  name="phone" maxlength="10" value="{{ old('identity_card') }}"/><br>--}}
+{{--    <lable align="right">Tên cửa hàng</lable>--}}
+{{--    <input type="text" name="store_name"  value="{{ old('identity_card') }}"/><br>--}}
+{{--    <lable align="right">Địa chỉ cửa hàng</lable>--}}
+{{--    <input type="text" name="address"  value="{{ old('identity_card') }}"/><br>--}}
+{{--    <lable align="right">Logo cửa hàng:</lable> <br>--}}
+{{--    <input type="file" name="logo" id="profile-img"  accept="image/*"/><br>--}}
+{{--        Show ảnh--}}
+{{--    <img src="" id="profile-img-tag" width="100px" />--}}
+{{--    <br>--}}
+{{--    <input type="submit" name="register" value="submit" />--}}
+{{--</form>--}}
+    <div class="wrapper">
+        <form action="{{route('sellerFormAdd')}}" method="post" enctype="multipart/form-data">
+            @csrf
+            <div id="wizard">
+                <!-- SECTION 1 -->
+                <h4 class="title">ĐĂNG KÝ TRỞ THÀNH NHÀ BÁN HÀNG</h4>
+                <section>
+                    <div class="form-header">
 
-<form action="{{route('sellerFormAdd')}}" method="post" enctype="multipart/form-data">
+                        <div class="avartar">
+                            <a href="#" style="text-align: center;">
+                                <img src="{{asset('img/avatar.jpg')}}" id="profile-img-tag" alt="" style="width: 120px; height: 120px; border-radius: 50%;">
+                            </a>
+                            <div class="avartar-picker">
+                                <input type="file" name="logo" id="profile-img" accept="image/*" class="inputfile" />
+                                <label for="profile-img">
+                                    <i class="zmdi zmdi-camera"></i>
+                                    <span>Chọn logo cửa hàng</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="form-holder active">
+                                <input type="text" placeholder="Họ và tên" class="form-control" name="name" value="{{ old('name') }}">
+                            </div>
+                            <div class="form-holder">
+                                <input inputmode="numeric" oninput="this.value = this.value.replace(/\D+/g, '')" name="identity_card"  maxlength="12" value="{{ old('identity_card') }}" placeholder="CMND/CCCD" class="form-control">
+                            </div>
+                            <div class="form-holder">
+                                <input inputmode="numeric" oninput="this.value = this.value.replace(/\D+/g, '')"  name="phone" maxlength="10" value="{{ old('identity_card') }}" placeholder="Số điện thoại" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-holder">
+                        <input type="text" placeholder="Email" class="form-control" name="email" value="{{$user->email}}" readonly>
+                    </div>
+                    <div class="form-holder">
+                        <input type="text" name="store_name" value="{{ old('identity_card') }}" placeholder="Tên cửa hàng" class="form-control">
+                    </div>
+                    <div class="form-holder">
+                        <input type="text" name="address" value="{{ old('identity_card') }}" placeholder="Địa chỉ cửa hàng" class="form-control">
+                    </div>
+                    <button class="btn-a" type="submit" name="register" value="submit">Submit</button>
+                </section>
+            </div>
+        </form>
+    </div>
 
-    @csrf
-
-    <lable align="right">Họ tên đầy đủ:</lable>
-    <input type="text" name="name" value="{{ old('name') }}" /><br>
-    <lable align="right">Email:</lable>
-    <input type="text" name="email" value="{{$user->email}}" readonly/><br>
-    <lable align="right">CMND/CCCD:</lable>
-    <input inputmode="numeric" oninput="this.value = this.value.replace(/\D+/g, '')" name="identity_card"  maxlength="12" value="{{ old('identity_card') }}"/><br>
-    <lable align="right">Số điện thoại:</lable>
-    <input inputmode="numeric" oninput="this.value = this.value.replace(/\D+/g, '')"  name="phone" maxlength="10" value="{{ old('identity_card') }}"/><br>
-    <lable align="right">Tên cửa hàng</lable>
-    <input type="text" name="store_name"  value="{{ old('identity_card') }}"/><br>
-    <lable align="right">Địa chỉ cửa hàng</lable>
-    <input type="text" name="address"  value="{{ old('identity_card') }}"/><br>
-    <lable align="right">Logo cửa hàng:</lable> <br>
-    <input type="file" name="logo" id="profile-img"  accept="image/*"/><br>
-    {{--    Show ảnh--}}
-    <img src="" id="profile-img-tag" width="100px" />
-    <br>
-    <input type="submit" name="register" value="submit" />
-
-</form>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js" integrity="sha512-aVKKRRi/Q/YV+4mjoKBsE4x3H+BkegoM/em46NNlCqNTmUYADjBbeNefNxYV7giUp0VxICtqdrbqU7iVaeZNXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-steps/1.1.0/jquery.steps.min.js" integrity="sha512-bE0ncA3DKWmKaF3w5hQjCq7ErHFiPdH2IGjXRyXXZSOokbimtUuufhgeDPeQPs51AI4XsqDZUK7qvrPZ5xboZg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script type="text/javascript">
+    $(function(){
+        // Input Focus
+        $('.form-holder').delegate("input", "focus", function(){
+            $('.form-holder').removeClass("active");
+            $(this).parent().addClass("active");
+        });
+    });
+
     function readURL(input) {
         if (input.files && input.files[0]) {
             var reader = new FileReader();
