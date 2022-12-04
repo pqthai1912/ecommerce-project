@@ -134,32 +134,28 @@
         <div class="container-fluid ">
             <div class="wrapper row">
                 <div class="preview col-md-6">
-                    <div class="preview-pic tab-content" >
-                        @if($product->productImages)
-                            @forelse($product->productImages as $image)
-                                @if(($loop->index) == 0)
-                                    <div class="tab-pane active" id="pic-{{ ($loop->index)+1 }}"><img src="{{url($image->image ?? '/img/giftbox.png')}}" alt="Img" height="100%"/></div>
-                                @else
-                                    <div class="tab-pane" id="pic-{{ ($loop->index)+1 }}"><img src="{{url($image->image  ?? '/img/giftbox.png')}}" alt="Img" height="100%"/></div>
-                                @endif
-                            @empty
-                                <div class="tab-pane active" id="pic-1"><img src="{{url('/img/giftbox.png')}}" alt="Img" height="100%"/></div>
-                            @endforelse
-                        @endif
-                    </div>
-                    <ul class="preview-thumbnail nav nav-tabs">
-                        @if($product->productImages)
-                            @forelse($product->productImages as $image)
-                                @if(($loop->index) == 0)
-                                    <li class="active"><a data-target="#pic-1" data-toggle="tab"><img src="{{url($image->image ?? '/img/giftbox.png')}}" alt="Img" /></a></li>
-                                @else
-                                    <li><a data-target="#pic-{{ ($loop->index)+1 }}" data-toggle="tab"><img src="{{url($image->image  ?? '/img/giftbox.png')}}" alt="Img"/></a></li>
-                                @endif
-                            @empty
-                                <li class="active"><a data-target="#pic-1" data-toggle="tab"><img src="{{url('/img/giftbox.png')}}" alt="Img" /></a></li>
-                            @endforelse
-                        @endif
-                    </ul>
+                        <div class="preview-pic tab-content" >
+                            @if($product->productImages)
+                                @foreach($product->productImages as $image)
+                                    @if(($loop->index) == 0)
+                                        <div class="tab-pane active" id="pic-{{ ($loop->index)+1 }}"><img src="{{url($image->image)}}" alt="Img" height="100%"/></div>
+                                    @else
+                                        <div class="tab-pane" id="pic-{{ ($loop->index)+1 }}"><img src="{{url($image->image)}}" alt="Img" height="100%"/></div>
+                                    @endif
+                                @endforeach
+                            @endif
+                        </div>
+                        <ul class="preview-thumbnail nav nav-tabs">
+                            @if($product->productImages)
+                                @foreach($product->productImages as $image)
+                                    @if(($loop->index) == 0)
+                                        <li class="active"><a data-target="#pic-1" data-toggle="tab"><img src="{{url($image->image)}}" alt="Img" /></a></li>
+                                    @else
+                                        <li><a data-target="#pic-{{ ($loop->index)+1 }}" data-toggle="tab"><img src="{{url($image->image)}}" alt="Img"/></a></li>
+                                    @endif
+                                @endforeach
+                            @endif
+                        </ul>
 
                 </div>
                 <div class="details col-md-6">
@@ -191,7 +187,7 @@
                         @forelse($product->productColors as $productColor)
                             <span class="color" style="background: {{$productColor->color->code}};"></span>
                         @empty
-                            <span class="color" style="background: black;"></span>
+                           <span class="color">Không có màu nào</span>
                         @endforelse
                     </h5>
                     <div>
