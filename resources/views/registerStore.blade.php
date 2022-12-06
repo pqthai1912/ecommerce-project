@@ -12,7 +12,6 @@
 <body>
 {{--Them bootstrap de chay cai nay--}}
 @include('flash-message')
-{{--ĐỪNG DÙNG CHUNG HEADER CÁI KIA, Xau lam NHA!!!!--}}
 {{--<form action="{{route('sellerFormAdd')}}" method="post" enctype="multipart/form-data">--}}
 {{--    @csrf--}}
 {{--    <lable align="right">Họ tên đầy đủ:</lable>--}}
@@ -43,13 +42,13 @@
                 <!-- SECTION 1 -->
                     <h4 class="title col-md-10">ĐĂNG KÝ TRỞ THÀNH NHÀ BÁN HÀNG</h4>
                 </div>
-                
+
                 <section>
                     <div class="form-header">
 
                         <div class="avartar">
                             <a href="#" style="text-align: center;">
-                                <img src="{{asset('img/avatar.jpg')}}" id="profile-img-tag" alt="" style="width: 120px; height: 120px; border-radius: 50%;">
+                                <img src="{{asset('/img/Default_store.png')}}" id="profile-img-tag" alt="" style="width: 120px; height: 120px; border-radius: 50%;">
                             </a>
                             <div class="avartar-picker">
                                 <input type="file" name="logo" id="profile-img" accept="image/*" class="inputfile" />

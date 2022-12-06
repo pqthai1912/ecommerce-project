@@ -57,14 +57,15 @@
                 </li>
                 <li class="{{Request::is('admin/user') ? 'active' : ''}}">
                     <a href="{{ route('user.index')}}">
-                        <i class="tim-icons icon-atom"></i>
+                        <i class="fa fa-users"></i>
+{{--                        <i class="tim-icons icon-atom"></i>--}}
                         <p>Tài khoản người dùng</p>
                     </a>
                 </li>
                 <li class="{{Request::is('admin/seller') ? 'active' : ''}}">
                     <a href="{{ route('seller.index')}}">
-                        <i class="tim-icons icon-atom"></i>
-                        <p>Tài khoản đăng ký bán hàng</p>
+                        <i class="tim-icons icon-bank"></i>
+                        <p>Tài khoản bán hàng</p>
                     </a>
                 </li>
 {{--                <li>--}}
@@ -75,31 +76,31 @@
 {{--                </li>--}}
                 <li class="{{Request::is('admin/profile') ? 'active' : ''}}">
                     <a href="{{route('profileAdmin')}}">
-                        <i class="tim-icons icon-single-02"></i>
+                        <i class="tim-icons icon-badge"></i>
                         <p>Hồ sơ cá nhân</p>
                     </a>
                 </li>
                 <li class="{{Request::is('admin/category') ? 'active' : ''}}">
                     <a href="{{ route('category.index') }}">
-                        <i class="tim-icons icon-puzzle-10"></i>
+                        <i class="tim-icons icon-tag"></i>
                         <p>Quản lý loại sản phẩm</p>
                     </a>
                 </li>
                 <li class="{{Request::is('admin/product') ? 'active' : ''}}">
                     <a href="{{ route('product.index') }}">
-                        <i class="tim-icons icon-align-center"></i>
+                        <i class="tim-icons icon-app"></i>
                         <p>Quản lý sản phẩm</p>
                     </a>
                 </li>
                 <li class="{{Request::is('admin/brand') ? 'active' : ''}}">
                     <a href="{{ route('brand.index') }}">
-                        <i class="tim-icons icon-world"></i>
+                        <i class="tim-icons icon-atom"></i>
                         <p>Quản lý thương hiệu</p>
                     </a>
                 </li>
                 <li class="{{Request::is('admin/color') ? 'active' : ''}}">
                     <a href="{{ route('color.index') }}">
-                        <i class="tim-icons icon-world"></i>
+                        <i class="tim-icons icon-palette"></i>
                         <p>Quản lý mã màu</p>
                     </a>
                 </li>
@@ -133,22 +134,38 @@
 {{--                                <span class="d-lg-none d-md-block">Search</span>--}}
 {{--                            </button>--}}
 {{--                        </li>--}}
+                        @if($seller_isApproved > 0 )
                         <li class="dropdown nav-item" >
                             <a href="javascript:void(0)" class="dropdown-toggle nav-link" data-toggle="dropdown">
                                 <div class="notification d-none d-lg-block d-xl-block"></div>
                                 <i class="tim-icons icon-sound-wave"></i>
                                 <p class="d-lg-none">
-                                    Notifications
+                                    Thông báo
                                 </p>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-right dropdown-navbar">
-                                <li class="nav-link"><a href="#" class="nav-item dropdown-item">Mike John responded to your email</a></li>
-                                <li class="nav-link"><a href="javascript:void(0)" class="nav-item dropdown-item">You have 5 more tasks</a></li>
-                                <li class="nav-link"><a href="javascript:void(0)" class="nav-item dropdown-item">Your friend Michael is in town</a></li>
-                                <li class="nav-link"><a href="javascript:void(0)" class="nav-item dropdown-item">Another notification</a></li>
-                                <li class="nav-link"><a href="javascript:void(0)" class="nav-item dropdown-item">Another one</a></li>
+
+                                <li class="nav-link"><a href="{{route('seller.index')}}" class="nav-item dropdown-item">Có <b>{{ $seller_isApproved }}</b>
+                                    Tài khoản đăng ký bán hàng cần được phê duyệt.</a>
+                                </li>
+                                {{--<li class="nav-link"><a href="javascript:void(0)" class="nav-item dropdown-item">You have 5 more tasks</a></li>--}}
                             </ul>
                         </li>
+                        @else
+                            <li class="dropdown nav-item" >
+                                <a href="javascript:void(0)" class="dropdown-toggle nav-link" data-toggle="dropdown">
+                                    <div class="d-none d-lg-block d-xl-block"></div>
+                                    <i class="tim-icons icon-sound-wave"></i>
+                                    <p class="d-lg-none">
+                                        Thông báo
+                                    </p>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-right dropdown-navbar">
+
+                                    <li class="nav-link"><a href="#" class="nav-item dropdown-item">Không có thông báo nào.</a></li>
+                                </ul>
+                            </li>
+                        @endif
                         <li class="dropdown nav-item">
                             <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown" >
                                 <div class="photo">

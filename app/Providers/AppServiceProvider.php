@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\Category;
+use App\Models\Seller;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -23,6 +25,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        //
+        // Using view composer to set following variables globally
+        view()->composer('*',function($view) {
+//            $view->with('user', Auth::user());
+            // admin -> notifications -> tài khoản bán hàng cần duyệt
+            $view->with('seller_isApproved', Seller::where('approved','0')->count());
+
+            //trang chủ
+            $view->with('categories', Category::all());
+        });
     }
 }

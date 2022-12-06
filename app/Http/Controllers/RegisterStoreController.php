@@ -63,6 +63,9 @@ class RegisterStoreController extends Controller
             $finalImagePathName = $destinationPath.$fileName;
 
             $details['logo'] = $finalImagePathName;
+        }else{
+            // nếu k chọn ảnh thì ảnh mặc định sẽ được thêm vào
+            $details['logo'] = '/img/Default_store.png';
         }
 
         $user = Auth::user();
@@ -72,5 +75,4 @@ class RegisterStoreController extends Controller
     }
 }
 
-// mai bổ sung bên admin trang duyệt bán hàng (không bik nên cho modal-log hay là bắt đầu 1 trang mới @@)
 // và ở trang seller cho thêm quyền tắt tài khoản(không dc phép chỉnh sửa thông tin của người khác) và xóa tài khoản.

@@ -35,7 +35,7 @@
                       <th><b>Thao tác</b></th>
                     </thead>
                     <tbody>
-                        Ajax fetch data here
+                        {{--Ajax fetch data here--}}
                     </tbody>
                   </table>
                 </div>

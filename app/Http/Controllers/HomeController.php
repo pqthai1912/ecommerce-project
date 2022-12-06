@@ -28,12 +28,13 @@ class HomeController extends Controller
     {
         // kiểm tra user có hay k
         $products = Product::all();
+        $product_limit = Product::where('trending','1')->take(10)->get();
         if (Auth::check()){
             $user = Auth::user();
             $seller = Seller::where('user_id',$user->id)->first();
             return view('home',compact('user','seller', 'products'));
         }
-        return view('home', compact('products'));
+        return view('home', compact('products','product_limit'));
     }
 
     /**
