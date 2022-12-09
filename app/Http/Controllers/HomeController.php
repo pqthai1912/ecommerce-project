@@ -24,17 +24,40 @@ class HomeController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function index()
+    public function index(Request $request)
     {
         // kiểm tra user có hay k
-        $products = Product::all();
         $product_limit = Product::where('trending','1')->take(10)->get();
+        $products_recommend = Product::inRandomOrder()->paginate(12)->onEachSide(1); // chỉnh ở đây để hiển thị sản phẩm trên 1 trang
+
+        if ($request->ajax()) {
+            $html = '';
+
+            foreach ($products_recommend as $product) {
+                $html .= '<div class="col-md-2 col-sm-3 col-xs-6"><div class="product"><div class="product-img">';
+                if($product->productImages->count() > 0)
+                    $html .=  '<img src="'.url(($product->productImages[0]->image != null) ? $product->productImages[0]->image : '/img/giftbox.png').'" alt="">';
+                else
+                    $html .=  '<img src="'.url('/img/giftbox.png').'" alt="">';
+
+                $html .= '<div class="product-label"><span class="new">NEW</span></div></div><div class="product-body">';
+                $html .= '<p class="product-category">'.$product->category->name.'</p>';
+                $html .= '<h3 class="product-name"><a href="#">'.$product->name.'</a></h3>';
+                $html .= '<div class="product-rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>';
+                $html .= '<div class="product-btns">';
+                $html .= '<h4 class="product-price">'.number_format($product->selling_price, 0, '', '.').'VNĐ<br>';
+                $html .= '<del class="product-old-price">'.number_format($product->original_price, 0, '', '.').'VNĐ</del></h4></div></div>';
+                $html .= '<div class="add-to-cart"><button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> Add to cart</button></div></div></div>';
+            }
+
+            return $html;
+        }
         if (Auth::check()){
             $user = Auth::user();
             $seller = Seller::where('user_id',$user->id)->first();
-            return view('home',compact('user','seller', 'products'));
+            return view('home',compact('user','seller', 'product_limit'));
         }
-        return view('home', compact('products','product_limit'));
+        return view('home', compact('product_limit'));
     }
 
     /**

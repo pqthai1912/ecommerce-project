@@ -277,49 +277,49 @@
 
             <!-- Products tab & slick -->
             <div class="col-md-12">
-                <div class="row">
-                    @forelse($products->random()->get() as $product)
-                        <!-- product -->
-                        <div class="col-md-2">
-                            <div class="product">
-                                <div class="product-img">
-                                    @if($product->productImages->count() > 0)
-                                        <img src="{{url(($product->productImages[0]->image != null) ? $product->productImages[0]->image : '/img/giftbox.png')}}" alt="">
-                                    @else
-                                        <img src="{{url('/img/giftbox.png')}}" alt="">
-                                    @endif
-                                    <div class="product-label">
-                                        {{--<span class="sale">-30%</span>--}}
-                                        <span class="new">NEW</span>
-                                    </div>
-                                </div>
-                                <div class="product-body">
-                                    <p class="product-category">{{$product->category->name}}</p>
-                                    <h3 class="product-name"><a href="#">{{$product->name}}</a></h3>
+                <div class="row" id="product-more">
+{{--                    @forelse($products->random()->get() as $product)--}}
+{{--                        <!-- product -->--}}
+{{--                        <div class="col-md-2">--}}
+{{--                            <div class="product">--}}
+{{--                                <div class="product-img">--}}
+{{--                                    @if($product->productImages->count() > 0)--}}
+{{--                                        <img src="{{url(($product->productImages[0]->image != null) ? $product->productImages[0]->image : '/img/giftbox.png')}}" alt="">--}}
+{{--                                    @else--}}
+{{--                                        <img src="{{url('/img/giftbox.png')}}" alt="">--}}
+{{--                                    @endif--}}
+{{--                                    <div class="product-label">--}}
+{{--                                        --}}{{--<span class="sale">-30%</span>--}}
+{{--                                        <span class="new">NEW</span>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                                <div class="product-body">--}}
+{{--                                    <p class="product-category">{{$product->category->name}}</p>--}}
+{{--                                    <h3 class="product-name"><a href="#">{{$product->name}}</a></h3>--}}
 
-                                    <div class="product-rating">
-                                        <i class="fa fa-star"></i>
-                                        <i class="fa fa-star"></i>
-                                        <i class="fa fa-star"></i>
-                                        <i class="fa fa-star"></i>
-                                        <i class="fa fa-star"></i>
-                                    </div>
-                                    <div class="product-btns">
-                                        <h4 class="product-price">{{number_format($product->selling_price, 0, '', '.')}}VNĐ <br>
-                                            <del class="product-old-price">{{number_format($product->original_price, 0, '', '.')}}VNĐ</del>
-                                        </h4>
-                                    </div>
-                                </div>
-                                <div class="add-to-cart">
-                                    <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> Add to cart</button>
-                                </div>
-                            </div>
-                        </div>
+{{--                                    <div class="product-rating">--}}
+{{--                                        <i class="fa fa-star"></i>--}}
+{{--                                        <i class="fa fa-star"></i>--}}
+{{--                                        <i class="fa fa-star"></i>--}}
+{{--                                        <i class="fa fa-star"></i>--}}
+{{--                                        <i class="fa fa-star"></i>--}}
+{{--                                    </div>--}}
+{{--                                    <div class="product-btns">--}}
+{{--                                        <h4 class="product-price">{{number_format($product->selling_price, 0, '', '.')}}VNĐ <br>--}}
+{{--                                            <del class="product-old-price">{{number_format($product->original_price, 0, '', '.')}}VNĐ</del>--}}
+{{--                                        </h4>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                                <div class="add-to-cart">--}}
+{{--                                    <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> Add to cart</button>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
 
-                        <!-- /product -->
-                    @empty
-                        <div class="product">Không có sản phẩm nào</div>
-                    @endforelse
+{{--                    <!-- /product -->--}}
+{{--                    @empty--}}
+{{--                        <div class="product">Không có sản phẩm nào</div>--}}
+{{--                    @endforelse--}}
                 </div>
             </div>
             <!-- /Products tab & slick -->
@@ -327,91 +327,49 @@
         <!-- /row -->
         <div class="col-md-12">
             <div class="hot-deal">
-                <a class="primary-btn cta-btn" href="#">Xem thêm</a>
+{{--                <a type="button" class="primary-btn cta-btn" href="#">Xem thêm</a>--}}
+                <button class="primary-btn cta-btn" id="load-more" data-paginate="2">Xem thêm</button>
+                <p class="invisible">Hết sản phẩm.</p>
             </div>
         </div>
     </div>
     <!-- /container -->
 </div>
-{{--<div class="section">--}}
-{{--    <!-- container -->--}}
-{{--    <div class="container">--}}
-{{--        <div class="section-title">--}}
-{{--            <h4 class="title">Gợi ý hôm nay</h4>--}}
-{{--            <div class="section-nav">--}}
-{{--            </div>--}}
-{{--        </div>--}}
-{{--        <!-- row -->--}}
-{{--        <div class="row">--}}
 
-{{--                @forelse($products->random()->get() as $product)--}}
-{{--                    @if($loop->index === 0 )--}}
-{{--                    <div class="col-sm-4 col-md-3 col-xs-4">--}}
-{{--                        <div class="products-widget-slick" data-nav="#slick-nav-3">--}}
-{{--                            <div>--}}
-{{--                    @endif--}}
-{{--                    @if ($loop->index !== 0 and (($loop->index) % 4 ) === 0)--}}
-{{--                        --}}{{--Đóng 1 hàng lại--}}
-{{--                            </div>--}}
-{{--                        </div>--}}
-{{--                    </div>--}}
-{{--                    --}}{{--Thêm 1 hàng mới--}}
-{{--                    <div class="col-sm-4 col-md-3 col-xs-4">--}}
-{{--                        <div class="products-widget-slick" data-nav="#slick-nav-3">--}}
-{{--                            <div>--}}
+<script type="text/javascript">
+    var paginate = 1;
+    loadMoreData(paginate);
 
-{{--                                <!-- product widget -->--}}
-{{--                                <div class="product-widget">--}}
-{{--                                    <div class="product-img">--}}
-{{--                                        <img src="./img/product08.png" alt="">--}}
-{{--                                    </div>--}}
-{{--                                    <div class="product-body">--}}
-{{--                                        <p class="product-category">Category</p>--}}
-{{--                                        <h3 class="product-name"><a href="#">product name goes here</a></h3>--}}
-{{--                                        <h4 class="product-price">$980.00 <del class="product-old-price">$990.00</del></h4>--}}
-{{--                                    </div>--}}
-{{--                                </div>--}}
-{{--                                <!-- /product widget -->--}}
-
-{{--                    @else--}}
-{{--                    <!-- product widget -->--}}
-{{--                        <div class="product-widget">--}}
-{{--                            <div class="product-img">--}}
-{{--                                @if($product->productImages->count() > 0)--}}
-{{--                                    <img src="{{url(($product->productImages[0]->image != null) ? $product->productImages[0]->image : '/img/giftbox.png')}}" alt="">--}}
-{{--                                @else--}}
-{{--                                    <img src="{{url('/img/giftbox.png')}}" alt="">--}}
-{{--                                @endif--}}
-{{--                            </div>--}}
-{{--                            <div class="product-body">--}}
-{{--                                <p class="product-category">{{$product->category->name}}</p>--}}
-{{--                                <h3 class="product-name"><a href="#">{{$product->name}}</a></h3>--}}
-{{--                                <h4 class="product-price">{{number_format($product->selling_price, 0, '', '.')}}VNĐ--}}
-{{--                                    <del class="product-old-price">{{number_format($product->original_price, 0, '', '.')}}VNĐ</del></h4>--}}
-{{--                            </div>--}}
-{{--                        </div>--}}
-{{--                        <!-- /product widget -->--}}
-{{--                    @endif--}}
-{{--                @empty--}}
-{{--                <div class="col-sm-4 col-md-3 col-xs-4">--}}
-{{--                    <div class="products-widget-slick" data-nav="#slick-nav-3">Không có sản phẩm</div>--}}
-{{--                </div>--}}
-{{--                @endforelse--}}
-{{--        --}}{{--Van phai dong lai du mo ra khi khong co j--}}
-{{--                </div>--}}
-{{--            </div>--}}
-{{--        </div>--}}
-{{--                <!-- /row -->--}}
-
-{{--        <div class="col-md-12">--}}
-{{--            <div class="hot-deal">--}}
-{{--                <a class="primary-btn cta-btn" href="#">Xem thêm</a>--}}
-{{--            </div>--}}
-{{--        </div>--}}
-{{--    </div>--}}
-{{--    <!-- /container -->--}}
-
-{{--</div>--}}
-{{--<!-- /SECTION -->--}}
+    // khi click load more
+    $('#load-more').click(function() {
+        var page = $(this).data('paginate');
+        loadMoreData(page);
+        $(this).data('paginate', page+1); // tăng thêm 1 vào data-paginate
+    });
+    // run function when user click load more button
+    function loadMoreData(paginate) {
+        $.ajax({
+            url: '?page=' + paginate,
+            type: 'get',
+            datatype: 'html',
+            beforeSend: function() {
+                $('#load-more').text('Đang tải...');
+            }
+        })
+            .done(function(data) {
+                if(data.length == 0) {
+                    $('.invisible').removeClass('invisible');
+                    $('#load-more').hide();
+                    return;
+                } else {
+                    $('#load-more').text('Xem thêm...');
+                    $('#product-more').append(data);
+                }
+            })
+            .fail(function(jqXHR, ajaxOptions, thrownError) {
+                alert('Something went wrong.');
+            });
+    }
+</script>
 
 @endsection

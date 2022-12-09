@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Category;
+use App\Models\Product;
 use App\Models\Seller;
 use Illuminate\Support\ServiceProvider;
 
@@ -32,6 +33,7 @@ class AppServiceProvider extends ServiceProvider
             $view->with('seller_isApproved', Seller::where('approved','0')->count());
 
             //trang chủ
+            $view->with('products', Product::all());
             $view->with('categories', Category::all());
         });
     }
