@@ -27,10 +27,10 @@ class CategoriesController extends Controller
 
             return Datatables::of($data)
                 ->addIndexColumn() // đánh số tự động từ 1
-//                ->addColumn('image', function ($row) {
-//                    $url= asset('assets/uploads/category/'.$row->image);
-//                    return '<img src="'.$url.'" border="0" width="40" class="img-rounded" align="center" />';
-//                })
+                ->addColumn('description', function($row){
+                    $hide_script = strlen(strip_tags($row->description)) > 30 ? '...' : '';
+                    return substr(strip_tags($row->description),0, 30) . $hide_script;
+                })
                 ->addColumn('image', 'image') //image.blade.php
                 ->addColumn('action', function($row){
 
@@ -92,8 +92,9 @@ class CategoriesController extends Controller
                     'status' => $request->input('status') ? '1' : '0',
                     'popular' => $request->input('popular') ? '1' : '0',
                     'meta_title' => $request->input('meta_title'),
-                    'meta_description' => $request->input('meta_description'),
-                    'meta_keywords' => $request->input('meta_keywords'),];
+//                    'meta_description' => '', //$request->input('meta_description')
+//                    'meta_keywords' => '', //$request->input('meta_keywords')
+            ];
 
         // kiểm tra có ảnh?
         if ($files = $request->file('image')) {

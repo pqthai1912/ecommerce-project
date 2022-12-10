@@ -113,7 +113,7 @@ class ProductsController extends Controller
      */
     public function update(Request $request, int $product_id)
     {
-        //
+        // mình còn nợ 1 cái input kích thước thiết bị, 1 cái quản lý size (quần áo, dày dép, bla bla)
         $product = Category::findOrFail($request->input('category_id'))->products()->where('id',$product_id)->first();
         if($product){
             $product->update([

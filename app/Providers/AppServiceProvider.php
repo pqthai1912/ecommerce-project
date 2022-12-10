@@ -34,7 +34,7 @@ class AppServiceProvider extends ServiceProvider
 
             //trang chủ
             $view->with('products', Product::all());
-            $view->with('categories', Category::all());
+            $view->with('categories', Category::where('status','1')->get());
         });
     }
 }

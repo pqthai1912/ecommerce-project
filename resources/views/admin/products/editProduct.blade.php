@@ -115,42 +115,44 @@
                             </div>
                         </div>
                         {{--Bảng CRUD product_color--}}
-                        <div class="table-responsive">
-                            <div id="check-error"></div>
-                            <table class="table table-sm table-bordered">
-                                <thead>
-                                    <tr>
-                                        <th>Tên mã màu</th>
-                                        <th>Số lượng</th>
-                                        <th>Hành động</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach($product->productColors as $productColor)
-                                    <tr class="prod-color-tr">
-                                        <td>
-                                            @if($productColor->color)
-                                                {{$productColor->color->name}}
-                                            @else
-                                                Không tìm thấy màu nào.
-                                            @endif
+                        @if(count($product->productColors) > 0)
+                            <div class="table-responsive">
+                                <div id="check-error"></div>
+                                <table class="table table-sm table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Tên mã màu</th>
+                                            <th>Số lượng</th>
+                                            <th>Hành động</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach($product->productColors as $productColor)
+                                        <tr class="prod-color-tr">
+                                            <td>
+                                                @if($productColor->color)
+                                                    {{$productColor->color->name}}
+                                                @else
+                                                    Không tìm thấy màu nào.
+                                                @endif
 
-                                        </td>
-                                        <td>{{ $productColor->color->name }}</td>
-                                        <td>
-                                            <div class="input-group mb-3" style="width: 150px;">
-                                                <input  type="text" value="{{ $productColor->qty }}" class="productColorQuantity form-control form-control=sm"/>
-                                                <button type="button" value="{{ $productColor->id }}" class="updateProductColorBtn btn btn-primary btn-sm text-white">Sửa</button>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <button type="button" value="{{ $productColor->id }}" class="deleteProductColorBtn btn btn-danger btn-sm text-white">Xóa</button>
-                                        </td>
-                                    </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
+                                            </td>
+                                            <td>{{ $productColor->color->name }}</td>
+                                            <td>
+                                                <div class="input-group mb-3" style="width: 150px;">
+                                                    <input  type="text" value="{{ $productColor->qty }}" class="productColorQuantity form-control form-control=sm"/>
+                                                    <button type="button" value="{{ $productColor->id }}" class="updateProductColorBtn btn btn-primary btn-sm text-white">Sửa</button>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <button type="button" value="{{ $productColor->id }}" class="deleteProductColorBtn btn btn-danger btn-sm text-white">Xóa</button>
+                                            </td>
+                                        </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        @endif
                         {{--Fix chỗ này dùm cho giao diện đẹp--}}
                         {{--2. Mô tả chi tiết--}}
                         <div class="mb-3">

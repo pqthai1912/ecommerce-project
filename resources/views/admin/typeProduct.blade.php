@@ -58,7 +58,8 @@
                     <form id="categoryForm" name="categoryForm" class="form-horizontal" enctype="multipart/form-data" >
                         <div id="error" class="alert alert-danger alert-block d-none">
                         </div>
-                        Dùng cái này vì nó tương ứng id trên csdl
+{{--                        Dùng cái này vì nó tương ứng id trên csdl--}}
+
                         <input type="hidden" name="category_id" id="category_id">
                         <div class="form-group">
                             <label for="name">Tên thể loại</label>
@@ -66,20 +67,8 @@
                         </div>
                         <div class="form-group">
                             <label for="slug">Tên miền URI</label>
-                            Thêm cái span ví dụ /electronics
+{{--                            Thêm cái span ví dụ /electronics--}}
                             <input type="text" class="form-control" id="slug" name="slug" placeholder="Enter Slug" value="" maxlength="50" >
-                        </div>
-                        <div class="form-group">
-                            <label for="description">Mô tả</label>
-                            <textarea class="form-control" id="description" name="description" placeholder="Enter Description" ></textarea>
-
-                        </div>
-                        <div class="form-group">
-                            <label for="status">Trạng thái</label>
-                            <input type="checkbox" name="status" id="status">
-
-                            <label for="popular">Phổ biến</label>
-                            <input type="checkbox" name="popular" id="popular">
                         </div>
                         <div class="form-group">
                             <label for="meta_title">Tiêu đề hiển thị</label>
@@ -87,20 +76,31 @@
 
                         </div>
                         <div class="form-group">
-                            <label for="meta_keywords">Từ khóa tìm kiếm</label>
-                            <textarea class="form-control" id="meta_keywords" name="meta_keywords" placeholder="Enter Meta Keywords" ></textarea>
+                            <label for="description">Mô tả</label>
+                            <textarea class="form-control" id="description" name="description" placeholder="Enter Description" ></textarea>
+                        </div>
 
-                        </div>
                         <div class="form-group">
-                            <label for="meta_description">Mô tả chi tiết</label>
-                             <textarea id="meta_description" name="meta_description"  placeholder="Enter Meta Description" class="form-control"></textarea>
+                            <label for="status">Trạng thái</label>
+                            <input type="checkbox" name="status" id="status">
+
+                            <label for="popular">Phổ biến</label>
+                            <input type="checkbox" name="popular" id="popular">
                         </div>
+{{--                        <div class="form-group">--}}
+{{--                            <label for="meta_keywords">Từ khóa tìm kiếm</label>--}}
+{{--                            <textarea class="form-control" id="meta_keywords" name="meta_keywords" placeholder="Enter Meta Keywords" ></textarea>--}}
+{{--                        </div>--}}
+{{--                        <div class="form-group">--}}
+{{--                            <label for="meta_description">Mô tả chi tiết</label>--}}
+{{--                             <textarea id="meta_description" name="meta_description"  placeholder="Enter Meta Description" class="form-control"></textarea>--}}
+{{--                        </div>--}}
 
                         <div>
                             <input id="image" type="file" placeholder="Choose image" name="image" accept="image/*" onchange="readURL(this);">
                             <input type="hidden" name="hidden_image" id="hidden_image">
                         </div>
-                        <img id="modal-preview" src="https://via.placeholder.com/150" alt="Preview" class="form-group hidden mt-1" width="50" height="50">
+                        <img id="modal-preview" src="{{ url('/img/default_category.jpg') }}" alt="Preview" class="form-group hidden mt-1" width="50" height="50">
                         <div class="col-sm-offset-2">
                             <button type="submit" class="btn btn-primary" id="saveBtn" value="create">Lưu lại
                             </button>
@@ -177,7 +177,7 @@
                 $('#category_id').val('');
                 $('#categoryForm').trigger("reset");
                 $('#error').html('<strong id="msg-error"></strong>');
-                $('#modal-preview').attr('src', 'https://via.placeholder.com/150');
+                $('#modal-preview').attr('src', '{{ url('/img/default_category.jpg') }}');
                 $('#modelHeading').html("Thêm thể loại mới");
                 $('#ajaxModel').modal('show');
             });

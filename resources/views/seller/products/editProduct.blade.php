@@ -232,6 +232,7 @@
                             </div>
                         </div>
                         {{--Bảng CRUD product_color--}}
+                        @if(count($product->productColors) > 0)
                         <div class="table-responsive">
                             <div id="check-error"></div>
                             <table class="table table-sm table-bordered">
@@ -268,6 +269,7 @@
                                 </tbody>
                             </table>
                         </div>
+                        @endif
                         {{--Fix chỗ này dùm cho giao diện đẹp--}}
                         {{--2. Mô tả chi tiết--}}
                         <div class="mb-3">
