@@ -49,7 +49,7 @@
                       <label for="password-confirm">Xác nhận mật khẩu</label>
                     </div>
                     <div class="d-grid pt-1 mb-2">
-                      <button class="btn btn-success btn-lg btn-block" type="submit">{{ __('Register') }}</button>
+                      <button class="btn btn-success btn-lg btn-block" type="submit">Đăng ký</button>
                     </div>
                   </form>
                 </div>

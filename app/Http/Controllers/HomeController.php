@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use App\Models\Seller;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -54,6 +55,11 @@ class HomeController extends Controller
         }
         if (Auth::check()){
             $user = Auth::user();
+            // chặn truy cập trái phép
+            if (!Auth::user()->hasVerifiedEmail()) {
+                event(new Registered($user)); // gọi lại hàm send
+                return redirect()->route('verification.notice'); // chạy dc nếu tự ng dùng lỡ quay lại trc
+            }
             $seller = Seller::where('user_id',$user->id)->first();
             return view('home',compact('user','seller', 'product_limit'));
         }

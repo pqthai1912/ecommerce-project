@@ -39,6 +39,7 @@ Route::get('/', function () {
 
 Auth::routes(['verify' => true]);
 
+
 // route user
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 
@@ -46,6 +47,8 @@ Route::get('/home', [HomeController::class, 'index'])->name('home');
 Route::middleware(['auth','user-access:user','verified'])->group(function(){
     Route::get('/register-seller', [RegisterStoreController::class, 'registerForm'])->name('sellerForm');
     Route::post('/register-seller', [RegisterStoreController::class, 'addNewSeller'])->name('sellerFormAdd');
+//    Route::get('/home', [HomeController::class, 'index'])->name('home');
+
 });
 
 // route seller

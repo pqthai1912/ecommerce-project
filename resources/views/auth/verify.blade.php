@@ -11,17 +11,30 @@
                 alt="Avatar login" class="img-fluid" style="border-radius: 1rem 0 0 1rem;" />
             </div>
             <div class="col-md-6 col-lg-7">
-              <div class="card-body p-4 p-lg-5">
+                <div>
+                    <a class="text-black pull-right" style="text-decoration: none; padding: 10px;"
+                       href="{{ route('logout') }}"
+                       onclick="event.preventDefault();
+                       document.getElementById('logout-form').submit();">
+                        <i class="fa fa-sign-out"></i>Đăng xuất
+                    </a>
+                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                        @csrf
+                    </form>
+                </div>
 
+              <div class="card-body p-4 p-lg-5">
 
                   <div class="d-flex mb-3 pb-1">
                     <div class="col-md-12">
                       <i class="fa fa-shopping-bag fa-2x me-1" style="color: #198754;"></i>
                       <span class="h3 fw-normal mb-0">DT ECOMMERCE</span>
                     </div>
+
                   </div>
 
-                  <h4 class="fw-bold text-center mb-3 pb-3" style="letter-spacing: 1px;">{{ __('Verify Your Email Address') }}</h4>
+
+                  <h4 class="fw-bold text-center mb-3 pb-3" style="letter-spacing: 1px;">Xác thực email</h4>
 
                   @if (session('resent'))
                         <div class="alert alert-success" role="alert">

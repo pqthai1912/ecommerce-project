@@ -8,6 +8,7 @@ use App\Providers\RouteServiceProvider;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Foundation\Auth\VerifiesEmails;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class VerificationController extends Controller
 {
@@ -56,6 +57,7 @@ class VerificationController extends Controller
         if ($user->markEmailAsVerified()) {
             event(new Verified($user));
         }
+        Auth::logout();
 
         return redirect($this->redirectPath())->with('verified', true);
     }

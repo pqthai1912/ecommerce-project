@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Providers\RouteServiceProvider;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Auth; // them cai nay
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
@@ -62,6 +63,12 @@ class LoginController extends Controller
 
         if(auth()->attempt(array('email'=>$input['email'],'password'=> $input['password'])))
         {
+            // Kiểm tra người dùng có xác thực chưa, tại vì có thể họ đki nhưng chưa xác thực
+            if (!Auth::user()->hasVerifiedEmail()) {
+                event(new Registered(Auth::user())); // gọi lại hàm send
+                return redirect()->route('verification.notice'); // chạy dc nếu tự nhiên ng dùng lỡ quay lại trc
+            }
+
             // lấy type ra so sánh, nhưng type này đã chuyển từ int thành string
             if(auth()->user()->role == 'admin'){
                 return redirect()->route('dashboard');

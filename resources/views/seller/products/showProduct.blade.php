@@ -191,7 +191,6 @@
 {{--                    </h5>--}}
                     <p>Số lượng sản phẩm: {{$product->qty}}</p>
                     <h5 class="colors">Màu sắc:
-                        <span class="color orange not-available" data-toggle="tooltip" title="Not In store"></span>
                         @forelse($product->productColors as $productColor)
                             <span class="color" style="background: {{$productColor->color->code}};"></span>
                         @empty

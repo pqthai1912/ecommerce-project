@@ -45,10 +45,10 @@
     <div class="sidebar" data-color="blue">
         <div class="logo">
             <a class="simple-text logo-mini">
-                <img class="avatar border-gray rounded-circle" src="{{url('/img/avatar.jpg')}}" alt="avatar">
+                <img class="avatar border-gray" src="{{url('/img/Default_store.png')}}" alt="avatar">
             </a>
             <span class="simple-text logo-normal">
-            <a class="admin-home" href="#"><b title="Trang chủ">SELLER: DI</b></a>&nbsp; &nbsp;
+            <a class="admin-home" href="#"><b title="Trang chủ">{{Auth::user()->profileSeller->name}}</b></a>&nbsp; &nbsp;
                 <a href="{{ route('logout') }}"
                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                 <i class="fa fa-sign-out fa-lg" title="Đăng xuất" data-fa-transform="shrink-8 down-6"></i></a>

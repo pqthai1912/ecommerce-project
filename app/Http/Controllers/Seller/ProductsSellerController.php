@@ -30,7 +30,7 @@ class ProductsSellerController extends Controller
         //
         if ($request->ajax()) {
 
-            $data = Product::latest()->get();
+            $data = Product::where('seller_id', Auth::user()->profileSeller->id)->latest()->get(); // k cần truy vấn lồng, lấy sản phẩm thuộc seller này
 
             return Datatables::of($data)
                 ->addIndexColumn() // đánh số tự động từ 1
