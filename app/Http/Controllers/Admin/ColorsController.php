@@ -3,10 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Color;
+use App\Models\Attribute;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Str;
 use Yajra\DataTables\Facades\DataTables;
 
 class ColorsController extends Controller
@@ -21,27 +20,29 @@ class ColorsController extends Controller
         //
         if ($request->ajax()) {
 
-            $data = Color::latest()->get();
+            $data = Attribute::where('name','color')->latest()->get();
 
             return Datatables::of($data)
                 ->addIndexColumn() // đánh số tự động từ 1
+                ->addColumn('value', function($row){
+                    return '<i class="fa fa-paint-brush" style="font-size:48px;color:'.$row->value.';"></i> ';
+                })
                 ->addColumn('status', function($row){
                     return ($row->status) ? 'Đang mở' : 'Đã tắt';
                 })
                 ->addColumn('action', function($row){
 
-                    $btn = '<a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Edit" class="edit btn btn-primary btn-sm editColor">Sửa</a>'; //dùng id này để sửa
+                    $btn = '<a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Edit" class="edit btn btn-primary btn-sm editAttribute">Sửa</a>'; //dùng id này để sửa
 
-                    $btn = $btn.' <a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Delete" class="btn btn-danger btn-sm deleteColor">Xóa</a>'; //dùng id này để xóa
+                    $btn = $btn.' <a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Delete" class="btn btn-danger btn-sm deleteAttribute">Xóa</a>'; //dùng id này để xóa
 
                     return $btn;
                 })
-                ->rawColumns(['status','action'])
+                ->rawColumns(['value','status','action'])
                 ->make();
         }
 
-        return view('admin.colorProduct');
-
+        return view('admin.attributes.colorProduct');
     }
 
     /**
@@ -62,15 +63,12 @@ class ColorsController extends Controller
      */
     public function store(Request $request)
     {
-        //
         // custom lỗi
         $messages = [
-            'name.required' => 'Tên thể loại không được để trống',
-            'code.required' => 'Tên miền không được để trống',
+            'value.required' => 'Giá trị màu không được để trống',
         ];
         $rules = [
-            'name' => 'required',
-            'code' => 'required', // tên miền
+            'value' => 'required', // tên miền
         ];
 
         // check input
@@ -83,14 +81,14 @@ class ColorsController extends Controller
             ]);
         }
 
-        $details = ['name' => $request->input('name'),
-            'code' => $request->input('code'),
+        $details = ['name' => 'color',
+            'value' => $request->input('value'),
             'status' => $request->input('status') ? '1' : '0',
         ];
 
         // Thêm/sửa thể loại
-        Color::updateOrCreate([
-            'id' => $request->input('color_id')// lấy id từ form
+        Attribute::updateOrCreate([
+            'id' => $request->input('attribute_id')// lấy id từ form
         ], $details);
 
         return response()->json([
@@ -102,10 +100,10 @@ class ColorsController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\Color  $color
+     * @param  \App\Models\Attribute  $attribute
      * @return \Illuminate\Http\Response
      */
-    public function show(Color $color)
+    public function show(Attribute $attribute)
     {
         //
     }
@@ -113,14 +111,13 @@ class ColorsController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\Color  $color
-     * @return \Illuminate\Http\JsonResponse
+     * @param  \App\Models\Attribute  $attribute
+     * @return \Illuminate\Http\Response
      */
     public function edit($id)
     {
-        //
         // tìm id để trả ra phía client nhằm lấy dữ liệu để hiển thị cho việc edit
-        $color = Color::find($id);
+        $color = Attribute::find($id);
         return response()->json($color);
     }
 
@@ -128,10 +125,10 @@ class ColorsController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Color  $color
+     * @param  \App\Models\Attribute  $attribute
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Color $color)
+    public function update(Request $request, Attribute $attribute)
     {
         //
     }
@@ -139,14 +136,13 @@ class ColorsController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\Color  $color
+     * @param  \App\Models\Attribute  $attribute
      * @return \Illuminate\Http\JsonResponse
      */
     public function destroy($id)
     {
         //
-        //
-        Color::where('id',$id)->delete();
+        Attribute::where('id',$id)->delete();
         return response()->json(['success'=>'Đã xóa mã màu này thành công.']);
     }
 }

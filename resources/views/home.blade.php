@@ -15,7 +15,7 @@
                 <div class="section-title">
                     <h3 class="title">SẢN PHẨM MỚI</h3>
                     <ul class="section-tab-nav tab-nav">
-                        <div id="slick-nav-1" class="products-slick-nav"></div>
+                        <li><div id="slick-nav-1" class="products-slick-nav"></div></li>
                     </ul>
                 </div>
             </div>
@@ -274,10 +274,13 @@
                 </div>
             </div>
             <!-- /section title -->
+            <div id="product-more">
 
+
+            </div>
             <!-- Products tab & slick -->
-            <div class="col-md-12">
-                <div class="row" id="product-more">
+{{--            <div class="col-md-12">--}}
+{{--                <div class="row" id="product-more">--}}
 {{--                    @forelse($products->random()->get() as $product)--}}
 {{--                        <!-- product -->--}}
 {{--                        <div class="col-md-2">--}}
@@ -320,8 +323,8 @@
 {{--                    @empty--}}
 {{--                        <div class="product">Không có sản phẩm nào</div>--}}
 {{--                    @endforelse--}}
-                </div>
-            </div>
+{{--                </div>--}}
+{{--            </div>--}}
             <!-- /Products tab & slick -->
         </div>
         <!-- /row -->

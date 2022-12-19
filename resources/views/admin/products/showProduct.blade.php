@@ -7,7 +7,7 @@
 @endpush
 
 @push('javascript')
-        <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+        <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
 @endpush
 
 @section('content')
@@ -65,10 +65,9 @@
 {{--                            <span class="fa fa-star"></span>--}}
 {{--                            <span class="fa fa-star"></span>--}}
 {{--                        </div>--}}
-{{--                        <span class="review-no">41 reviews</span>--}}
 {{--                    </div>--}}
 {{--                    <p class="product-description">Suspendisse quos? Tempus cras iure temporibus? Eu laudantium cubilia sem sem! Repudiandae et! Massa senectus enim minim sociosqu delectus posuere.</p>--}}
-                    <a href="#" class="text-danger">{{$product->category->name}} </a>
+                    <a href="#" class="text-danger mb-3">{{$product->category->name}} </a>
                     <h4 class="price">Giá bán: <span>{{$product->selling_price}} VNĐ</span></h4>
                     <h5 class="price">Giá gốc: {{$product->original_price}} VNĐ</h5>
 {{--                    <p class="vote"><strong>91%</strong> of buyers enjoyed this product! <strong>(87 votes)</strong></p>--}}
@@ -79,18 +78,74 @@
 {{--                        <span class="size" data-toggle="tooltip" title="xtra large">xl</span>--}}
 {{--                    </h5>--}}
                     <p>Số lượng sản phẩm: {{$product->qty}}</p>
-                    <h5 class="colors">Màu sắc:
-{{--                        <span class="color orange not-available" data-toggle="tooltip" title="Not In store"></span>--}}
-                        @forelse($product->productColors as $productColor)
-                            <span class="color" style="background: {{$productColor->color->code}};"></span>
-                        @empty
-                            <span class="color" style="background: #111;"></span>
+                    @if(in_array('color',$attributes_name))
+                        <h5 id="color">Màu sắc:
+                            @forelse($colors as $colorItem)
+                                @if($attributes)
+                                    <span style="display: {{in_array($colorItem->id,$attributes) ? '' : 'none'}};">
+                                        <i class="fa fa-paint-brush" style="font-size:24px;color:{{$colorItem->value}};"></i>
+                                    </span>
+                                @endif
+                            @empty
+                            @endforelse
+                        </h5>
+                    @endif
 
+                    @if(in_array('size',$attributes_name))
+                    <h5 id="size">Kích cỡ:
+                        @forelse($sizes as $sizeItem)
+                            @if($attributes)
+                                <strong style="display: {{in_array($sizeItem->id,$attributes) ? '' : 'none'}};">
+                                    {{$sizeItem->value}}
+                                </strong>
+                            @endif
+                        @empty
                         @endforelse
                     </h5>
+                    @endif
+
+                    @if(in_array('dimension',$attributes_name))
+                    <h5 id="dimension">Kích thước:
+                        @forelse($dimensions as $dimensionItem)
+                            @if($attributes)
+                                <strong style="display: {{in_array($dimensionItem->id,$attributes) ? '' : 'none'}};">
+                                    {{$dimensionItem->value}}
+                                </strong>
+                            @endif
+                        @empty
+                        @endforelse
+                    </h5>
+                    @endif
+
+                    @if(in_array('memory',$attributes_name))
+                    <h5 id="memory">Bộ nhớ:
+                        @forelse($memories as $memoryItem)
+                            @if($attributes)
+                                <strong style="display: {{in_array($memoryItem->id,$attributes) ? '' : 'none'}};">
+                                    {{$memoryItem->value}}
+                                </strong>
+                            @endif
+                        @empty
+                        @endforelse
+                    </h5>
+                    @endif
+
+                    @if(in_array('volume',$attributes_name))
+                    <h5 id="volume">Thể tích/trọng lượng/diện tích :
+                        @forelse($volumes as $volumeItem)
+                            @if($attributes)
+                                <strong style="display: {{in_array($volumeItem->id,$attributes) ? '' : 'none'}};">
+                                    {!! $volumeItem->value !!}
+                                </strong>
+                            @endif
+                        @empty
+                        @endforelse
+                    </h5>
+                    @endif
+
                     <div>
-                        <a href="{{route('product.index')}}/{{$product->id}}/edit" class="add-to-cart btn btn-primary" type="button">Edit</a>
-{{--                        <a class="like btn btn-danger" type="button"><span class="fa fa-trash"></span></a>--}}
+                        <a href="{{route('product.index')}}/{{$product->id}}/edit" class="add-to-cart btn btn-primary" type="button">Cập nhật</a>
+                        {{--                        <a class="like btn btn-danger" type="button"><span class="fa fa-trash"></span></a>--}}
                     </div>
                 </div>
                 <div class="d-block">

@@ -69,10 +69,11 @@ class CategoriesController extends Controller
         $messages = [
             'name.required' => 'Tên thể loại không được để trống',
             'slug.required' => 'Tên miền không được để trống',
+            'slug.unique' => 'Tên miền đã tồn tại',
         ];
         $rules = [
             'name' => 'required',
-            'slug' => 'required', // tên miền
+            'slug' => 'required|unique:categories', // tên miền
             'image' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ];
 

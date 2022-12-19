@@ -29,10 +29,14 @@ class HomeController extends Controller
     {
         // kiểm tra user có hay k
         $product_limit = Product::where('trending','1')->take(10)->get();
-        $products_recommend = Product::inRandomOrder()->paginate(12)->onEachSide(1); // chỉnh ở đây để hiển thị sản phẩm trên 1 trang
+
+//        $list_random = ['trending','create_at','category_id','brand'];
+//        $key = array_rand($list_random);
+//        $value = $list_random[$key];
+        $products_recommend = Product::paginate(6)->onEachSide(1);
 
         if ($request->ajax()) {
-            $html = '';
+            $html = '<div class="col-md-12"><div class="row">';
 
             foreach ($products_recommend as $product) {
                 $html .= '<div class="col-md-2 col-sm-3 col-xs-6"><div class="product"><div class="product-img">';
@@ -50,6 +54,8 @@ class HomeController extends Controller
                 $html .= '<del class="product-old-price">'.number_format($product->original_price, 0, '', '.').'VNĐ</del></h4></div></div>';
                 $html .= '<div class="add-to-cart"><button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> Add to cart</button></div></div></div>';
             }
+
+            $html .= '</div></div>';
 
             return $html;
         }

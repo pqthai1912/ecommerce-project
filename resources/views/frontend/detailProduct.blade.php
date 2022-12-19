@@ -1,169 +1,6 @@
 @extends('layouts.app')
 
 @section('content')
-<!-- HEADER -->
-<header>
-    <!-- TOP HEADER -->
-    <div id="top-header">
-        <div class="container">
-            <!-- <ul class="header-links pull-left">
-                <li><a href="#"><i class="fa fa-phone"></i> +021-95-51-84</a></li>
-                <li><a href="#"><i class="fa fa-envelope-o"></i> email@email.com</a></li>
-                <li><a href="#"><i class="fa fa-map-marker"></i> 1734 Stonecoal Road</a></li>
-            </ul> -->
-            <ul class="header-links pull-right">
-                <li><a href="#"><i class="fa fa-dollar"></i>Trở thành nhà bán hàng</a></li>
-                <li><a href="#"><i class="fa fa-user-o"></i>Message</a></li>
-                <li><a href="#"><i class="fa fa-sign-out"></i>Đăng xuất</a></li>
-            </ul>
-        </div>
-    </div>
-    <!-- /TOP HEADER -->
-
-    <!-- MAIN HEADER -->
-    <div id="header">
-        <!-- container -->
-        <div class="container">
-            <!-- row -->
-            <div class="row">
-                <!-- LOGO -->
-                <div class="col-md-3">
-                    <div class="header-logo">
-                        <a href="#" class="logo">
-                            <img src="./img/logo2.png" alt="">
-                        </a>
-                    </div>
-                </div>
-                <!-- /LOGO -->
-
-                <!-- SEARCH BAR -->
-                <div class="col-md-6">
-                    <div class="header-search">
-                        <form>
-                            <select class="input-select">
-                                <option value="0">Danh mục</option>
-                                <option value="1">Thiết bị</option>
-                                <option value="2">Thời trang </option>
-                                <option value="3">Thời trang </option>
-                                <!-- <option value="4">Nhà cửa</option>
-                                <option value="5">Mẹ và bé</option>
-                                <option value="6">Bách hóa</option>
-                                <option value="7">Sức khỏe</option>
-                                <option value="8">Làm đẹp</option>
-                                <option value="9">Thể thao</option>
-                                <option value="10">Phụ kiện</option>
-                                <option value="11">Sách</option>
-                                <option value="12">Truyện</option>-->
-                            </select>
-                            <input class="input" placeholder="Search here">
-                            <button class="search-btn">Search</button>
-                        </form>
-                    </div>
-                </div>
-                <!-- /SEARCH BAR -->
-
-                <!-- ACCOUNT -->
-                <div class="col-md-3 clearfix">
-                    <div class="header-ctn">
-                        <!-- Wishlist -->
-                        <div>
-                            <a href="#">
-                                <i class="fa fa-users"></i>
-                                <span>My Account</span>
-                                <div class="qty">2</div>
-                            </a>
-                        </div>
-                        <!-- /Wishlist -->
-
-                        <!-- Cart -->
-                        <div class="dropdown">
-                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
-                                <i class="fa fa-shopping-cart"></i>
-                                <span>My Cart</span>
-                                <div class="qty">3</div>
-                            </a>
-                            <!-- <div class="cart-dropdown">
-                                <div class="cart-list">
-                                    <div class="product-widget">
-                                        <div class="product-img">
-                                            <img src="./img/product01.png" alt="">
-                                        </div>
-                                        <div class="product-body">
-                                            <h3 class="product-name"><a href="#">product name goes here</a></h3>
-                                            <h4 class="product-price"><span class="qty">1x</span>$980.00</h4>
-                                        </div>
-                                        <button class="delete"><i class="fa fa-close"></i></button>
-                                    </div>
-
-                                    <div class="product-widget">
-                                        <div class="product-img">
-                                            <img src="./img/product02.png" alt="">
-                                        </div>
-                                        <div class="product-body">
-                                            <h3 class="product-name"><a href="#">product name goes here</a></h3>
-                                            <h4 class="product-price"><span class="qty">3x</span>$980.00</h4>
-                                        </div>
-                                        <button class="delete"><i class="fa fa-close"></i></button>
-                                    </div>
-                                </div>
-                                <div class="cart-summary">
-                                    <small>3 Item(s) selected</small>
-                                    <h5>SUBTOTAL: $2940.00</h5>
-                                </div>
-                                <div class="cart-btns">
-                                    <a href="#">View Cart</a>
-                                    <a href="#">Checkout  <i class="fa fa-arrow-circle-right"></i></a>
-                                </div>
-                            </div> -->
-                        </div>
-                        <!-- /Cart -->
-                    </div>
-                </div>
-                <!-- /ACCOUNT -->
-            </div>
-            <!-- row -->
-        </div>
-        <!-- container -->
-    </div>
-    <!-- /MAIN HEADER -->
-</header>
-<!-- /HEADER -->
-
-<!-- NAVIGATION -->
-<nav id="navigation">
-    <!-- container -->
-    <div class="container">
-        <!-- responsive-nav -->
-        <div id="responsive-nav">
-            <!-- NAV -->
-            <!-- <option value="4">Nhà cửa</option>
-                                <option value="5">Mẹ và bé</option>
-                                <option value="6">Bách hóa</option>
-                                <option value="7">Sức khỏe</option>
-                                <option value="8">Làm đẹp</option>
-                                <option value="9">Thể thao</option>
-                                <option value="10">Phụ kiện</option>
-                                <option value="11">Sách</option>
-                                <option value="12">Truyện</option>-->
-            <ul class="main-nav nav navbar-nav">
-                <li class="active"><a href="#">Home</a></li>
-                <li><a href="#">Hot Deals</a></li>
-                <li><a href="#">Mẹ và bé</a></li>
-                <li><a href="#">Bách hóa</a></li>
-                <li><a href="#">Sức khỏe</a></li>
-                <li><a href="#">Làm đẹp</a></li>
-                <li><a href="#">Thể thao</a></li>
-                <li><a href="#">Phụ kiện</a></li>
-                <li><a href="#">Sách</a></li>
-            </ul>
-            <!-- /NAV -->
-        </div>
-        <!-- /responsive-nav -->
-    </div>
-    <!-- /container -->
-</nav>
-<!-- /NAVIGATION -->
-
 <!-- BREADCRUMB -->
 <div id="breadcrumb" class="section">
     <!-- container -->
@@ -194,21 +31,21 @@
             <!-- Product main img -->
             <div class="col-md-5 col-md-push-2">
                 <div id="product-main-img">
-                    <div class="product-preview">
-                        <img src="./img/product01.png" alt="">
-                    </div>
-
-                    <div class="product-preview">
-                        <img src="./img/product03.png" alt="">
-                    </div>
-
-                    <div class="product-preview">
-                        <img src="./img/product06.png" alt="">
-                    </div>
-
-                    <div class="product-preview">
-                        <img src="./img/product08.png" alt="">
-                    </div>
+                    @if($product->productImages)
+                        @forelse($product->productImages as $image)
+                            <div class="product-preview">
+                                <img src="{{url($image->image)}}" alt="Img"/>
+                            </div>
+                        @empty
+                            <div class="product-preview">
+                                <img src="{{url('img/giftbox.png')}}" alt=""/>
+                            </div>
+                        @endforelse
+                    @else
+                        <div class="product-preview">
+                            <img src="{{url('img/giftbox.png')}}" alt=""/>
+                        </div>
+                    @endif
                 </div>
             </div>
             <!-- /Product main img -->
@@ -216,21 +53,24 @@
             <!-- Product thumb imgs -->
             <div class="col-md-2  col-md-pull-5">
                 <div id="product-imgs">
-                    <div class="product-preview">
-                        <img src="./img/product01.png" alt="">
-                    </div>
-
-                    <div class="product-preview">
-                        <img src="./img/product03.png" alt="">
-                    </div>
-
-                    <div class="product-preview">
-                        <img src="./img/product06.png" alt="">
-                    </div>
-
-                    <div class="product-preview">
-                        <img src="./img/product08.png" alt="">
-                    </div>
+{{--                    <div class="product-preview">--}}
+{{--                        <img src="{{url('img/img.png')}}" alt="">--}}
+{{--                    </div>--}}
+                    @if($product->productImages)
+                        @forelse($product->productImages as $image)
+                            <div class="product-preview">
+                                <img src="{{url($image->image)}}" alt="Img"/>
+                            </div>
+                        @empty
+                            <div class="product-preview">
+                                <img src="{{url('img/giftbox.png')}}" alt=""/>
+                            </div>
+                        @endforelse
+                    @else
+                        <div class="product-preview">
+                            <img src="{{url('img/giftbox.png')}}" alt=""/>
+                        </div>
+                    @endif
                 </div>
             </div>
             <!-- /Product thumb imgs -->
@@ -238,7 +78,7 @@
             <!-- Product details -->
             <div class="col-md-5">
                 <div class="product-details">
-                    <h2 class="product-name">product name goes here</h2>
+                    <h2 class="product-name">{{$product->name}}</h2>
                     <div>
                         <div class="product-rating">
                             <i class="fa fa-star"></i>
@@ -250,53 +90,66 @@
                         <a class="review-link" href="#">10 Đánh giá</a>
                     </div>
                     <div>
-                        <h3 class="product-price">$980.00 <del class="product-old-price">$990.00</del></h3>
+                        <h3 class="product-price">{{number_format($product->selling_price, 0, '', '.')}}VNĐ <del class="product-old-price">{{number_format($product->original_price, 0, '', '.')}}VNĐ</del></h3>
                     </div>
 
                     <div class="product-options">
+                    {{--Nữa sửa, Mỗi kích thước cách nhau bởi dấu "," ở seller r gọi array ở đây--}}
                         <label>
-                            Size
+                            Kích thước
                             <select class="input-select">
                                 <option value="0">X</option>
                             </select>
                         </label>
                         <label>
-                            Color
-                            <select class="input-select">
-                                <option value="0">Red</option>
+                            Màu
+                            <select name="colors[]" class="input-select">
+{{--                                @forelse($colors as $colorItem)--}}
+{{--                                    <option value="{{ $colorItem->id }}">{{ $colorItem->name }}--}}
+{{--                                        <span style="background: {{$productColor->color->code}};"></span>--}}
+{{--                                    </option>--}}
+{{--                                @empty--}}
+{{--                                    <option value="-1">Black</option>--}}
+{{--                                @endforelse--}}
+{{--                                lat sua cai nay lai--}}
+                                <svg width="400" height="180">
+                                    <rect x="50" y="20" width="150" height="150" style="fill:#1111;stroke:pink;stroke-width:5;fill-opacity:0.1;stroke-opacity:0.9" />
+                                    Sorry, your browser does not support inline SVG.
+                                </svg>
                             </select>
+
                         </label>
                     </div>
 
                     <div class="add-to-cart">
                         <div class="qty-label">
-                            Qty
+                            Số lượng
                             <div class="input-number">
-                                <input type="number" value="1">
+                                <input name="qty" type="number" value="{{$product->qty}}"/>
                                 <span class="qty-up">+</span>
                                 <span class="qty-down">-</span>
                             </div>
                         </div>
                     </div>
                     <div class="add-to-cart">
-                        <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
+                        <button name="addCart" class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> Thêm vào giỏ</button>
                     </div>
 
                     <ul class="product-links add-to-cart">
-                        <li>Category:</li>
-                        <li><a href="#">Headphones</a></li>
-                        <li><a href="#">Accessories</a></li>
+                        <li>Thể loại:</li>
+                        <li><a href="#">{{$product->category->name}}</a></li>
                     </ul>
 
+                    {{--Cua hang--}}
                     <div class="row">
                         <div class="d-flex col-md-2-handmade col-xs-1">
-                            <a href="#"><img src="./img/hotdeal.png" alt="" style="height:50px; width:50px; border-radius: 50%;"></a>
+                            <a href="#"><img src="{{url($product->seller->logo ?? 'img/giftbox.png')}}" alt="" style="height:50px; width:50px; border-radius: 50%;"></a>
                         </div>
                         <div class="d-flex col-md-10 col-xs-11">
-                            <a href="#"><p style="margin-bottom: 5px;">Shop mây xanh</p></a>
+                            <a href="#"><p style="margin-bottom: 5px;">{{$product->seller->store_name}}</p></a>
                             <button style="height:30px; width:100px; background-color: aquamarine; position: relative; border-radius:20px; transition: 0.2s all; border: 2px solid transparent"><i class="fa fa-shopping-cart" style="margin-right:5px;"></i>Nhắn tin</button>
                         </div>
-                            
+
                     </div>
 
                 </div>
@@ -549,7 +402,7 @@
                     <div class="product-body">
                         <p class="product-category">Category</p>
                         <h3 class="product-name"><a href="#">product name goes here</a></h3>
-                        
+
                         <div class="product-rating">
                             <i class="fa fa-star"></i>
                             <i class="fa fa-star"></i>
@@ -580,7 +433,7 @@
                     <div class="product-body">
                         <p class="product-category">Category</p>
                         <h3 class="product-name"><a href="#">product name goes here</a></h3>
-                        
+
                         <div class="product-rating">
                             <i class="fa fa-star"></i>
                             <i class="fa fa-star"></i>
@@ -611,7 +464,7 @@
                     <div class="product-body">
                         <p class="product-category">Category</p>
                         <h3 class="product-name"><a href="#">product name goes here</a></h3>
-                        
+
                         <div class="product-rating">
                             <i class="fa fa-star"></i>
                             <i class="fa fa-star"></i>
@@ -642,7 +495,7 @@
                     <div class="product-body">
                         <p class="product-category">Category</p>
                         <h3 class="product-name"><a href="#">product name goes here</a></h3>
-                        
+
                         <div class="product-rating">
                             <i class="fa fa-star"></i>
                             <i class="fa fa-star"></i>
@@ -672,7 +525,7 @@
                     <div class="product-body">
                         <p class="product-category">Category</p>
                         <h3 class="product-name"><a href="#">product name goes here</a></h3>
-                        
+
                         <div class="product-rating">
                             <i class="fa fa-star"></i>
                             <i class="fa fa-star"></i>
@@ -701,7 +554,7 @@
                     <div class="product-body">
                         <p class="product-category">Category</p>
                         <h3 class="product-name"><a href="#">product name goes here</a></h3>
-                        
+
                         <div class="product-rating">
                             <i class="fa fa-star"></i>
                             <i class="fa fa-star"></i>
@@ -723,7 +576,7 @@
         </div>
         <!-- /row -->
     </div>
-    
+
     <!-- /container -->
 </div>
 <!-- /Section -->
@@ -751,7 +604,7 @@
                     <div class="product-body">
                         <p class="product-category">Category</p>
                         <h3 class="product-name"><a href="#">product name goes here</a></h3>
-                        
+
                         <div class="product-rating">
                             <i class="fa fa-star"></i>
                             <i class="fa fa-star"></i>
@@ -782,7 +635,7 @@
                     <div class="product-body">
                         <p class="product-category">Category</p>
                         <h3 class="product-name"><a href="#">product name goes here</a></h3>
-                        
+
                         <div class="product-rating">
                             <i class="fa fa-star"></i>
                             <i class="fa fa-star"></i>
@@ -813,7 +666,7 @@
                     <div class="product-body">
                         <p class="product-category">Category</p>
                         <h3 class="product-name"><a href="#">product name goes here</a></h3>
-                        
+
                         <div class="product-rating">
                             <i class="fa fa-star"></i>
                             <i class="fa fa-star"></i>
@@ -844,7 +697,7 @@
                     <div class="product-body">
                         <p class="product-category">Category</p>
                         <h3 class="product-name"><a href="#">product name goes here</a></h3>
-                        
+
                         <div class="product-rating">
                             <i class="fa fa-star"></i>
                             <i class="fa fa-star"></i>
@@ -874,7 +727,7 @@
                     <div class="product-body">
                         <p class="product-category">Category</p>
                         <h3 class="product-name"><a href="#">product name goes here</a></h3>
-                        
+
                         <div class="product-rating">
                             <i class="fa fa-star"></i>
                             <i class="fa fa-star"></i>
@@ -903,7 +756,7 @@
                     <div class="product-body">
                         <p class="product-category">Category</p>
                         <h3 class="product-name"><a href="#">product name goes here</a></h3>
-                        
+
                         <div class="product-rating">
                             <i class="fa fa-star"></i>
                             <i class="fa fa-star"></i>
@@ -929,9 +782,9 @@
             <div class="hot-deal">
                 <a class="primary-btn cta-btn" href="#">Xem thêm</a>
             </div>
-        </div>	
+        </div>
     </div>
-    
+
     <!-- /container -->
 </div>
 <!-- /Section -->

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Attribute;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Color;
@@ -82,7 +83,20 @@ class ProductsController extends Controller
     public function show(Product $product)
     {
         //
-        return view('admin.products.showProduct',compact('product'));
+        $attributes = json_decode($product->attributes ?? '');
+
+        $attributes_name = [];
+        foreach ($attributes as $attr){
+            $attributes_filter = Attribute::where(['id'=>$attr,'status' => '1'])->get();
+            if($attributes_filter){
+                $attributes_name[] = $attributes_filter[0]->name;
+            }
+//            dd($attributes_filter[0]->name);
+        }
+
+
+
+        return view('admin.products.showProduct',compact('product', 'attributes','attributes_name'));
     }
 
     /**
@@ -94,14 +108,8 @@ class ProductsController extends Controller
     public function edit(int $product_id)
     {
         // get data from db
-        $categories = Category::all();
-        $brands = Brand::all();
-//        $colors = Color::where('status','1')->get(); // chỉ lấy những màu đang mở
         $product = Product::findOrFail($product_id);
-
-        $product_color = $product->productColors->pluck('color_id')->toArray(); //Phương pluck thức truy xuất tất cả các giá trị cho một khóa
-        $colors = Color::whereNotIn('id', $product_color)->get(); // bỏ đi các màu đã được chọn ra khỏi hàng thêm màu vào sản phẩm
-        return view('admin.products.editProduct',compact('categories','brands','colors','product'));
+        return view('admin.products.editProduct',compact('product'));
     }
 
     /**
@@ -119,9 +127,9 @@ class ProductsController extends Controller
             $product->update([
                 'category_id'=> $request->input('category_id'), // phải giống vs select?
                 'name' => $request->input('name'),
-//                'slug' => Str::slug($request->input('slug')),
                 'brand' => $request->input('brand'),
                 'qty'=> $request->input('qty'),
+                'attributes' => json_encode($request->attribute), // dua ve json
                 'description' => Purifier::clean($request->input('description'),'youtube'), // chống xss
                 'original_price'=> $request->input('original_price'),
                 'selling_price'=> $request->input('selling_price'),
@@ -149,15 +157,9 @@ class ProductsController extends Controller
                     ]);
                 }
             }
-            if($request->input('colors')){
-                foreach ($request->input('colors')as $key => $color){
-                    $product->productColors()->create([
-                        'product_id' => $product->id,
-                        'color_id' => $color,
-                        'qty' => $request->input('colorquantity')[$key] ?? 0, // mac dinh la 0
-                    ]);
-                }
-            }
+
+
+            // lầm cách nào để click vào thì cập nhật ngay???, à nhớ r có cái thuộc tính hỗ trợ ajax
             return redirect()->back()->with('success', 'Cập nhật sản phẩm thành công!');
 
         }else{

@@ -2,8 +2,8 @@
 
 @push('javascript')
 
-{{--    <script src="https://cdn.tiny.cloud/1/4r7wne3vt2vooka291s9beziyj4dij9bxso4ftvmg81k1t6t/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>--}}
-    <script src="https://cdn.tiny.cloud/1/my8zhyguk47rqiux3lrs487f3mjf3rcp3met27x2qaw266b9/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <script src="https://cdn.tiny.cloud/1/jzl3ftydhpeg420wbxqrrqozvsh4d68wf3y8kddcdcqhzwbx/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+{{--    <script src="https://cdn.tiny.cloud/1/my8zhyguk47rqiux3lrs487f3mjf3rcp3met27x2qaw266b9/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>--}}
     <script>
         tinymce.init({
             selector: 'textarea',
@@ -95,16 +95,26 @@
                                 </div>
                             </div>
                         </div>
+                        @php
+                            $attributes = json_decode($product->attributes ?? '');
+                            //dd($attributes);
+                        @endphp
                         <div class="form-group">
                             {{--Thêm cái button show hide here--}}
-                            <label><b>Màu sắc (Nếu bạn không chọn, mặc định sẽ là màu đen)</b></label>
+                            <label><b>Màu sắc <span style="font-style: italic; color: red;">(* Nếu có)</span></b></label>
                             <div class="row">
                                 @forelse($colors as $colorItem)
                                     <div class="col-md-3">
                                         <div class="p-2 border mb-3">
-                                            Màu: <input type="checkbox" name="colors[{{ $colorItem->id }}]" value="{{ $colorItem->id }}"/>
-                                            {{ $colorItem->name }}<br>
-                                            SL: <input type="number" name="colorquantity[{{ $colorItem->id }}]" style="border: 1px solid; width: 70px;"/>
+                                            <label>
+                                                @if($attributes)
+                                                    <input type="checkbox" name="attribute[]" value="{{ $colorItem->id }}" {{in_array($colorItem->id,$attributes) ? 'checked' : ''}}/>
+                                                    <i class="fa fa-paint-brush" style="font-size:24px;color:{{$colorItem->value}};"></i>
+                                                @else
+                                                    <input type="checkbox" name="attribute[]" value="{{ $colorItem->id }}"/>
+                                                    <i class="fa fa-paint-brush" style="font-size:24px;color:{{$colorItem->value}};"></i>
+                                                @endif
+                                            </label>
                                         </div>
                                     </div>
                                 @empty
@@ -114,45 +124,109 @@
                                 @endforelse
                             </div>
                         </div>
-                        {{--Bảng CRUD product_color--}}
-                        @if(count($product->productColors) > 0)
-                            <div class="table-responsive">
-                                <div id="check-error"></div>
-                                <table class="table table-sm table-bordered">
-                                    <thead>
-                                        <tr>
-                                            <th>Tên mã màu</th>
-                                            <th>Số lượng</th>
-                                            <th>Hành động</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach($product->productColors as $productColor)
-                                        <tr class="prod-color-tr">
-                                            <td>
-                                                @if($productColor->color)
-                                                    {{$productColor->color->name}}
+                        <div class="form-group">
+                            {{--Thêm cái button show hide here--}}
+                            <label><b>Kích cỡ <span style="font-style: italic; color: red;">(* Nếu có)</span> </b></label>
+                            <div class="row">
+                                @forelse($sizes as $sizeItem)
+                                    <div class="col-md-3">
+                                        <div class="p-2 border mb-3">
+                                            <label>
+                                                @if($attributes)
+                                                    <input type="checkbox" name="attribute[]" value="{{ $sizeItem->id }}"
+                                                        {{in_array($sizeItem->id,$attributes) ? 'checked' : ''}}
+                                                    />
+                                                    {{$sizeItem->value}}
                                                 @else
-                                                    Không tìm thấy màu nào.
+                                                    <input type="checkbox" name="attribute[]" value="{{ $sizeItem->id }}"
+                                                    />
+                                                    {{$sizeItem->value}}
                                                 @endif
-
-                                            </td>
-                                            <td>{{ $productColor->color->name }}</td>
-                                            <td>
-                                                <div class="input-group mb-3" style="width: 150px;">
-                                                    <input  type="text" value="{{ $productColor->qty }}" class="productColorQuantity form-control form-control=sm"/>
-                                                    <button type="button" value="{{ $productColor->id }}" class="updateProductColorBtn btn btn-primary btn-sm text-white">Sửa</button>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <button type="button" value="{{ $productColor->id }}" class="deleteProductColorBtn btn btn-danger btn-sm text-white">Xóa</button>
-                                            </td>
-                                        </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
+                                            </label>
+                                        </div>
+                                    </div>
+                                @empty
+                                    <div class="col-md-12">
+                                        <p>Không có kích cỡ nào.</p>
+                                    </div>
+                                @endforelse
                             </div>
-                        @endif
+                        </div>
+                        <div class="form-group">
+                            <label><b>Kích thước <span style="font-style: italic; color: red;">(* Nếu có)</span> </b></label>
+                            <div class="row">
+                                @forelse($dimensions as $dimensionItem)
+                                    <div class="col-md-3">
+                                        <div class="p-2 border mb-3">
+                                            <label>
+                                                @if($attributes)
+                                                    <input type="checkbox" name="attribute[]" value="{{ $dimensionItem->id }}"
+                                                        {{in_array($dimensionItem->id,$attributes) ? 'checked' : ''}}
+                                                    /> {{$dimensionItem->value}}
+                                                @else
+                                                    <input type="checkbox" name="attribute[]" value="{{ $dimensionItem->id }}"/>
+                                                    {{$dimensionItem->value}}
+                                                @endif
+                                            </label>
+                                        </div>
+                                    </div>
+                                @empty
+                                    <div class="col-md-12">
+                                        <p>Không có kích thước nào.</p>
+                                    </div>
+                                @endforelse
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label><b>Bộ nhớ <span style="font-style: italic; color: red;">(* Nếu có)</span> </b></label>
+                            <div class="row">
+                                @forelse($memories as $memoryItem)
+                                    <div class="col-md-3">
+                                        <div class="p-2 border mb-3">
+                                            <label>
+                                                @if($attributes)
+                                                    <input type="checkbox" name="attribute[]" value="{{ $memoryItem->id }}"
+                                                        {{in_array($memoryItem->id,$attributes) ? 'checked' : ''}}
+                                                    /> {{$memoryItem->value}}
+                                                @else
+                                                    <input type="checkbox" name="attribute[]" value="{{ $memoryItem->id }}"
+                                                    /> {{$memoryItem->value}}
+                                                @endif
+                                            </label>
+                                        </div>
+                                    </div>
+                                @empty
+                                    <div class="col-md-12">
+                                        <p>Không có bộ nhớ nào.</p>
+                                    </div>
+                                @endforelse
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label><b>Thể tích/trọng lượng/diện tích <span style="font-style: italic; color: red;">(* Nếu có)</span></b></label>
+                            <div class="row">
+                                @forelse($volumes as $volumeItem)
+                                    <div class="col-md-3">
+                                        <div class="p-2 border mb-3">
+                                            <label>
+                                                @if($attributes)
+                                                    <input type="checkbox" name="attribute[]" value="{{ $volumeItem->id }}"
+                                                        {{in_array($volumeItem->id,$attributes) ? 'checked' : ''}}
+                                                    /> {!! $volumeItem->value  !!}
+                                                @else
+                                                    <input type="checkbox" name="attribute[]" value="{{ $volumeItem->id }}"
+                                                    /> {!! $volumeItem->value  !!}
+                                                @endif
+                                            </label>
+                                        </div>
+                                    </div>
+                                @empty
+                                    <div class="col-md-12">
+                                        <p>Không có giá trị nào.</p>
+                                    </div>
+                                @endforelse
+                            </div>
+                        </div>
                         {{--Fix chỗ này dùm cho giao diện đẹp--}}
                         {{--2. Mô tả chi tiết--}}
                         <div class="mb-3">
@@ -190,94 +264,4 @@
             </div>
         </div>
     </div>
-
-    <script type="text/javascript">
-        $(document).ready(function () {
-            $.ajaxSetup({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                }
-            });
-            $(document).on('click', '.updateProductColorBtn', function () {
-                var product_id = {{$product->id}};
-                var prod_color_id = $(this).val();
-                var qty_color = $(this).closest('.prod-color-tr').find('.productColorQuantity').val();
-                // alert(prod_color_id);
-
-                if(qty_color <= 0){
-                    alert("Số lượng không được để trống");
-                    return false;
-                }else if(!$.isNumeric(qty_color)){
-                    alert("Số lượng không đúng định dạng");
-                    return false;
-                }
-
-                var data = {
-                    'product_id': product_id,
-                    'prod_color_id': prod_color_id,
-                    'qty': qty_color
-                }// chua phai json format
-
-                var url = "{{route('productColorEdit', ':prod_color_id')}}";
-                url = url.replace(':prod_color_id', prod_color_id);
-                {{--    "{{ route('product.index') }}"+"/product-color/"+prod_color_id--}}
-                $.ajax({
-                    type: "POST",
-                    url: url,
-                    contentType: 'application/json; charset=utf-8',
-                    data: JSON.stringify(data), // đưa về đúng format
-                    processData: false,
-                    success: function (response) {
-                        // alert("Số lượng màu này của sản phẩm đã đươc cập nhật!");
-                        // console.log('Đã xóa');
-                        if(response.status === 200){
-                            html = `<div class="alert alert-success alert-block">`;
-                            html +=  `<span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>`;
-                            html += `<strong>`+response.message+`</strong></div>`;
-                            $('#check-error').html(html);
-                        }else{
-                            html = `<div class="alert alert-danger alert-block">`;
-                            html +=  `<span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>`;
-                            html += `<strong>`+'Đã có lỗi xảy ra. Vui lòng thử lại.'+`</strong></div>`;
-                            $('#check-error').html(html);
-                        }
-                        var fade_out = function() {
-                            $("#check-error").html('');
-
-                        };
-                        setTimeout(fade_out, 10000);
-
-                    },
-                    error: function (response) {
-                        console.log('Error:', response);
-                    }
-                })
-            });
-
-            $(document).on('click', '.deleteProductColorBtn', function () {
-                var prod_color_id = $(this).val();
-                var thisClick = $(this);
-                var result = confirm("Bạn thật sự muốn xóa?");
-                if (!result) {
-                    return false;
-                }
-                var url = "{{route('productColorDel', ':prod_color_id')}} ";
-                url = url.replace(':prod_color_id', prod_color_id);
-                {{--"{{ route('product.index') }}"+"/product-color/"+prod_color_id+"/delete"--}}
-
-                $.ajax({
-                    type: "GET",
-                    url: url,
-                    success: function (response) {
-                        // alert(response.message);
-                        thisClick.closest('.prod-color-tr').remove();
-                    },error: function (response) {
-                        console.log('Error:', response);
-                    }
-                })
-            });
-
-
-        })
-    </script>
 @endsection

@@ -19,18 +19,17 @@
           <div class="col-md-12">
             <div class="card">
               <div class="card-body">
-                <h4 class="card-title text-success text-uppercase"> <b>Danh sách mã màu</b></h4>
+                <h4 class="card-title text-success text-uppercase"> <b>Danh sách kích thước</b></h4>
                 <div class="row">
                   <div class="col-md-4">
-                      <a class="btn btn-success" href="javascript:void(0)" id="createNewColor"><i class="fa fa-plus-circle fa-lg" aria-hidden="true"></i><span style="font-size: 1.2rem;">&nbsp;Tạo mã màu mới</span></a>
+                      <a class="btn btn-success" href="javascript:void(0)" id="createNewDimension"><i class="fa fa-plus-circle fa-lg" aria-hidden="true"></i><span style="font-size: 1.2rem;">&nbsp;Tạo kích thước mới</span></a>
                   </div>
                 </div>
                 <div class="table-responsive">
                   <table class="table table-bordered data-table" width="99%">
                     <thead class="text-success">
                       <th><b>STT</b></th>
-                      <th><b>Tên màu</b></th>
-                      <th><b>Mã màu</b></th>
+                      <th><b>Kích thước</b></th>
                       <th><b>Trạng thái</b></th>
                       <th><b>Thao tác</b></th>
                     </thead>
@@ -55,20 +54,14 @@
                     <h4 class="modal-title" id="modelHeading"></h4>
                 </div>
                 <div class="modal-body">
-                    <form id="colorForm" name="colorForm" class="form-horizontal">
+                    <form id="dimensionForm" name="dimensionForm" class="form-horizontal">
                         <div id="error" class="alert alert-danger alert-block d-none">
                         </div>
                         {{--Dùng cái này vì nó tương ứng id trên csdl--}}
-                        <input type="hidden" name="color_id" id="color_id">
+                        <input type="hidden" name="attribute_id" id="attribute_id">
                         <div class="form-group">
-                            <label for="name">Tên màu</label>
-                            <input type="text" class="form-control" id="name" name="name" placeholder="Enter Name" value="" maxlength="50" >
-                        </div>
-                        <div class="form-group">
-                            <label for="color">Mã màu</label><br>
-                            {{--Thêm cái span ví dụ /electronics--}}
-                            <input type="color" class="getColor" id="code" name="code"  value="#ff0000" >
-                            <p class="output">Mã màu hiện tại là <b>#ff0000</b></p>
+                            <label for="dimension">Kích thước (vd: 12cm, 3m, 3x12m,...)</label><br>
+                            <input class="form-control" type="text" id="value" name="value" value="">
                         </div>
                         <div class="form-group">
                             <label for="status">Trạng thái</label>
@@ -121,19 +114,18 @@
                         'next': 'Sau'
                     },
                     lengthMenu: 'Hiển thị <select>'+
-                        '<option value="10">10</option>'+
-                                '<option value="20">20</option>'+
+                            '<option value="10">10</option>'+
+                            '<option value="20">20</option>'+
                             '<option value="30">30</option>'+
                             '<option value="-1">Tất cả</option>'+
                             '</select> mục'
                 },
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('color.index') }}",
+                ajax: "{{ route('dimension.index') }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex'},
-                    {data: 'name', name: 'name'},
-                    {data: 'code', name: 'code'},
+                    {data: 'value', name: 'value'},
                     {data: 'status', name: 'status', orderable: false},
                     {data: 'action', name: 'action', orderable: false, searchable: false},
                 ],
@@ -145,13 +137,13 @@
             Click to Add Button
             --------------------------------------------
             --------------------------------------------*/
-            $('#createNewColor').click(function () {
-                $('#saveBtn').val("create-color");
+            $('#createNewDimension').click(function () {
+                $('#saveBtn').val("create-dimension");
                 $('#status').attr('checked',true); // jQuery 1.5.x and below
-                $('#color_id').val('');
-                $('#colorForm').trigger("reset");
+                $('#attribute_id').val('');
+                $('#dimensionForm').trigger("reset");
                 $('#error').html('<strong id="msg-error"></strong>');
-                $('#modelHeading').html("Thêm mã màu mới");
+                $('#modelHeading').html("Thêm kích thước mới");
                 $('#ajaxModel').modal('show');
             });
             /*------------------------------------------
@@ -159,17 +151,16 @@
             Click to Edit Button
             --------------------------------------------
             --------------------------------------------*/
-            $('body').on('click', '.editColor', function () {
-                var color_id = $(this).data('id'); // id này có thể khác id cột, vì nó phụ thuộc vào csdl
+            $('body').on('click', '.editAttribute', function () {
+                var attribute_id = $(this).data('id'); // id này có thể khác id cột, vì nó phụ thuộc vào csdl
 
                 // url này hướng tới hàm edit trong admin
-                $.get("{{ route('color.index') }}" +'/' + color_id +'/edit', function (data) {
-                    $('#modelHeading').html("Cập nhật mã màu");
-                    $('#saveBtn').val("edit-color");
+                $.get("{{ route('dimension.index') }}" +'/' + attribute_id +'/edit', function (data) {
+                    $('#modelHeading').html("Cập nhật kích thước");
+                    $('#saveBtn').val("edit-dimension");
                     $('#ajaxModel').modal('show');
-                    $('#color_id').val(data.id);
-                    $('#name').val(data.name);
-                    $('#code').val(data.code);
+                    $('#attribute_id').val(data.id);
+                    $('#value').val(data.value);
 
                     if (data.status === 1)
                         $('#status').attr("checked", true);
@@ -180,18 +171,18 @@
 
             /*------------------------------------------
             --------------------------------------------
-            Create Color Code
+            Create Dimension value
             --------------------------------------------
             --------------------------------------------*/
-            $('body').on('submit', '#colorForm', function (e) {
+            $('body').on('submit', '#dimensionForm', function (e) {
                 e.preventDefault();
                 var actionType = $('#saveBtn').val();
                 $('#saveBtn').html('Đang gửi...');
-                var formData = new FormData($('#colorForm')[0]); // get form not button(this), use [0]
+                var formData = new FormData($('#dimensionForm')[0]); // get form not button(this), use [0]
                 $.ajax({
-                    // data: $('#colorForm').serialize(),
+                    // data: $('#dimensionForm').serialize(),
                     type: "POST",
-                    url: "{{ route('color.store') }}",
+                    url: "{{ route('dimension.store') }}",
                     data: formData,
                     contentType: false,
                     processData: false,
@@ -205,12 +196,12 @@
                             $('#error').html('<strong id="msg-error">'+response.error+'</strong>');
                             // $('#msg-error').text(response.error);
                         }else if(response.status == 200){
-                            $('#colorForm').trigger("reset");
+                            $('#dimensionForm').trigger("reset");
                             $('#ajaxModel').modal('hide');
                             table.draw();
-                            alert(response.message);
+                                // alert(response.message);
                         }else{
-                            $('#colorForm').trigger("reset");
+                            $('#dimensionForm').trigger("reset");
                             $('#ajaxModel').modal('hide');
                         }
 
@@ -224,19 +215,19 @@
 
             /*------------------------------------------
             --------------------------------------------
-            Delete Color Code
+            Delete Dimension value
             --------------------------------------------
             --------------------------------------------*/
-            $('body').on('click', '.deleteColor', function () {
+            $('body').on('click', '.deleteAttribute', function () {
 
-                var color_id = $(this).data("id");
+                var attribute_id = $(this).data("id");
                 if(!confirm("Bạn thật sự muốn xóa!")){
                     return false;
                 } // để ngăn việc delete nếu ấn cancel
 
                 $.ajax({
                     type: "DELETE",
-                    url: "{{ route('color.store') }}"+'/'+color_id,
+                    url: "{{ route('dimension.store') }}"+'/'+attribute_id,
                     success: function (response) {
                         table.draw();
                     },
@@ -248,15 +239,6 @@
 
             // clear error when focus input
             $('.form-control').focus(function() { $('#error').addClass('d-none'); });
-
-            $(".tab").removeClass("active");
-            $("#tab-8").addClass("active");
-
-            $(".getColor").on("change", function() {
-                //Get Color
-                var color = $(".getColor").val();
-                $(".output").html("Mã màu lựa chọn là <b>"+color+"</b>");
-            })
         });
     </script>
 @endsection

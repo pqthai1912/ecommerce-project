@@ -98,10 +98,10 @@
                         <p>Quản lý thương hiệu</p>
                     </a>
                 </li>
-                <li class="{{Request::is('admin/color') ? 'active' : ''}}">
-                    <a href="{{ route('color.index') }}">
-                        <i class="tim-icons icon-palette"></i>
-                        <p>Quản lý mã màu</p>
+                <li class="{{Request::is('admin/attribute','admin/attribute/color','admin/attribute/size','admin/attribute/dimension','admin/attribute/volume','admin/attribute/memory') ? 'active' : ''}}">
+                    <a href="{{ route('attribute') }}">
+                        <i class="tim-icons icon-vector"></i>
+                        <p>Quản lý thuộc tính</p>
                     </a>
                 </li>
 

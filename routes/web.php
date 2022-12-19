@@ -1,13 +1,19 @@
 <?php
 
+use App\Http\Controllers\Admin\AttributeController;
 use App\Http\Controllers\Admin\BrandsController;
 use App\Http\Controllers\Admin\CategoriesController;
 use App\Http\Controllers\Admin\ColorsController;
+use App\Http\Controllers\Admin\DimensionController;
+use App\Http\Controllers\Admin\MemoryController;
 use App\Http\Controllers\Admin\ProductColorController;
 use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\ProductsController;
 use App\Http\Controllers\Admin\SellersController;
+use App\Http\Controllers\Admin\SizeController;
 use App\Http\Controllers\Admin\UsersController;
+use App\Http\Controllers\Admin\VolumeController;
+use App\Http\Controllers\Frontend\FrontendController;
 use App\Http\Controllers\Seller\ProductColorSellerController;
 use App\Http\Controllers\Seller\ProductImageSellerController;
 use App\Http\Controllers\Seller\ProductsSellerController;
@@ -37,11 +43,12 @@ Route::get('/', function () {
     return redirect()->route('home');
 });
 
-Auth::routes(['verify' => true]);
-
-
 // route user
 Route::get('/home', [HomeController::class, 'index'])->name('home');
+Route::get('/category/{cate_slug}/{prod_slug}',[FrontendController::class, 'productView']);
+
+
+Auth::routes(['verify' => true]);
 
 // user nhưng chỉ client vào dc
 Route::middleware(['auth','user-access:user','verified'])->group(function(){
@@ -88,13 +95,20 @@ Route::group(['prefix' => 'admin'], function() {
         // https://localhost/ecommerce/public/admin/product
         Route::resource('product', ProductsController::class);
         Route::get('product-image/{product_image_id}/delete',[ProductImageController::class, 'destroyImage'])->name('productImageDel');
-        Route::post('product/product-color/{prod_color_id}',[ProductColorController::class, 'updateProdColorQty'])->name('productColorEdit');
-        Route::get('product/product-color/{prod_color_id}/delete',[ProductColorController::class, 'deleteProdColor'])->name('productColorDel');
+//        Route::post('product/product-color/{prod_color_id}',[ProductColorController::class, 'updateProdColorQty'])->name('productColorEdit');
+//        Route::get('product/product-color/{prod_color_id}/delete',[ProductColorController::class, 'deleteProdColor'])->name('productColorDel');
 
 
         // "admin::admin.area.index"
-        // https://localhost/ecommerce/public/admin/color
-        Route::resource('color', ColorsController::class);
+        // https://localhost/ecommerce/public/admin/attribute
+        Route::group(['prefix' => 'attribute'], function() {
+            Route::get('/',[AttributeController::class, 'index'])->name('attribute');
+            Route::resource('color', ColorsController::class); // màu sắc
+            Route::resource('dimension', DimensionController::class); // kích thước đồ đạc
+            Route::resource('size', SizeController::class); // kích cỡ quần áo
+            Route::resource('memory', MemoryController::class); // bộ nhớ
+            Route::resource('volume', VolumeController::class); // thể tích, khối lượng, trọng lượng, dung lượng, diện tích
+        });
 
         // "admin::admin.area.index"
         // https://localhost/ecommerce/public/admin/user

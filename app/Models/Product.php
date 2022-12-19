@@ -18,6 +18,7 @@ class Product extends Model
         'original_price',
         'selling_price',
         'qty',
+        'attributes',
         'status',
         'trending',
         'meta_title',
@@ -34,12 +35,6 @@ class Product extends Model
     public function productImages()
     {
         return $this->hasMany(ProductImage::class, 'product_id', 'id');
-    }
-
-    // 1 product co rat nhiu mau
-    public function ProductColors()
-    {
-        return $this->hasMany(ProductColor::class, 'product_id', 'id');
     }
 
     public function seller(){
