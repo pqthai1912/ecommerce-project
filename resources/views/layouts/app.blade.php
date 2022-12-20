@@ -27,6 +27,7 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script> --}}
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <!-- Bootstrap -->
+    @stack('styles')
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
     <!-- Font Awesome Icon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -57,7 +58,7 @@
                         <div class="col-md-3">
                             <div class="header-logo">
                                 <a class="logo" href="{{ url('/') }}">
-                                    <img src="./img/logo2.png" alt="">
+                                    <img src="{{asset('./img/logo2.png')}}" alt="">
                                 </a>
                             </div>
                         </div>
@@ -69,9 +70,9 @@
                                 <form>
                                     <select class="input-select">
                                         <option value="0">Danh mục</option>
-                                        <option value="1">Thiết bị</option>
-                                        <option value="2">Thời trang </option>
-                                        <option value="3">Thời trang </option>
+                                        @foreach($categories as $category)
+                                            <option value="{{$category->id}}">{{$category->name}}</option>
+                                        @endforeach
                                         <!-- <option value="4">Nhà cửa</option>
                                         <option value="5">Mẹ và bé</option>
                                         <option value="6">Bách hóa</option>
@@ -187,15 +188,18 @@
                                         <option value="11">Sách</option>
                                         <option value="12">Truyện</option>-->
                     <ul class="main-nav nav navbar-nav">
-                        <li class="active"><a href="#">Home</a></li>
+                        <li class="active"><a href="{{route('home')}}">Trang chủ</a></li>
                         <li><a href="#">Hot Deals</a></li>
-                        <li><a href="#">Mẹ và bé</a></li>
-                        <li><a href="#">Bách hóa</a></li>
-                        <li><a href="#">Sức khỏe</a></li>
-                        <li><a href="#">Làm đẹp</a></li>
-                        <li><a href="#">Thể thao</a></li>
-                        <li><a href="#">Phụ kiện</a></li>
-                        <li><a href="#">Sách</a></li>
+                        @foreach($categories as $category)
+                            <li><a href="#">{{$category->name}}</a></li>
+                        @endforeach
+{{--                        <li><a href="#">Mẹ và bé</a></li>--}}
+{{--                        <li><a href="#">Bách hóa</a></li>--}}
+{{--                        <li><a href="#">Sức khỏe</a></li>--}}
+{{--                        <li><a href="#">Làm đẹp</a></li>--}}
+{{--                        <li><a href="#">Thể thao</a></li>--}}
+{{--                        <li><a href="#">Phụ kiện</a></li>--}}
+{{--                        <li><a href="#">Sách</a></li>--}}
                     </ul>
                     <!-- /NAV -->
                 </div>

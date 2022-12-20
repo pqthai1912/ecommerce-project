@@ -1,5 +1,14 @@
 @extends('layouts.app')
 
+@push('styles')
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+    <style>
+        select{
+            font-family: fontAwesome
+        }
+    </style>
+@endpush
+
 @section('content')
 <!-- BREADCRUMB -->
 <div id="breadcrumb" class="section">
@@ -9,10 +18,10 @@
         <div class="row">
             <div class="col-md-12">
                 <ul class="breadcrumb-tree">
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#">All Categories</a></li>
-                    <li><a href="#">Thiết bị điên tử</a></li>
-                    <li class="active">Laptop Asus 999</li>
+                    <li><a href="{{route('home')}}">Trang chủ</a></li>
+                    <li><a href="#">Tất cả danh mục</a></li>
+                    <li><a href="#">{{$product->category->name}}</a></li>
+                    <li class="active">{{$product->name}}</li>
                 </ul>
             </div>
         </div>
@@ -94,31 +103,85 @@
                     </div>
 
                     <div class="product-options">
-                    {{--Nữa sửa, Mỗi kích thước cách nhau bởi dấu "," ở seller r gọi array ở đây--}}
-                        <label>
-                            Kích thước
-                            <select class="input-select">
-                                <option value="0">X</option>
-                            </select>
-                        </label>
-                        <label>
-                            Màu
-                            <select name="colors[]" class="input-select">
-{{--                                @forelse($colors as $colorItem)--}}
-{{--                                    <option value="{{ $colorItem->id }}">{{ $colorItem->name }}--}}
-{{--                                        <span style="background: {{$productColor->color->code}};"></span>--}}
-{{--                                    </option>--}}
-{{--                                @empty--}}
-{{--                                    <option value="-1">Black</option>--}}
-{{--                                @endforelse--}}
-{{--                                lat sua cai nay lai--}}
-                                <svg width="400" height="180">
-                                    <rect x="50" y="20" width="150" height="150" style="fill:#1111;stroke:pink;stroke-width:5;fill-opacity:0.1;stroke-opacity:0.9" />
-                                    Sorry, your browser does not support inline SVG.
-                                </svg>
-                            </select>
+                    {{--Mốt check lại cái name xem có nhận được giá trị hay k @@--}}
+                        @if(in_array('color',$attributes_name))
+                            <label >Màu sắc</label>
+                                @forelse($colors as $colorItem)
+                                    @if($attributes and in_array($colorItem->id,$attributes))
+                                        <div class="radio-inline" >
+                                            <input type="radio" name="id_attribute[]" value="{{$colorItem->id}}" ><i class='fa fa-paint-brush' style='font-size:16px;color:{{$colorItem->value}};' aria-hidden='true'></i>
+                                        </div>
+{{--                                        <div class="form-check form-check-inline">--}}
+{{--                                            <input name="id_attribute[]" class="form-check-input" type="checkbox" id="inlineCheckbox1" value="{{$colorItem->id}}">--}}
+{{--                                            <label class="form-check-label" for="inlineCheckbox1">--}}
+{{--                                                <i class='fa fa-paint-brush' style='font-size:16px;color:{{$colorItem->value}};' aria-hidden='true'></i>--}}
+{{--                                            </label>--}}
+{{--                                        </div>--}}
+                                    @endif
+                                @empty
+                                @endforelse
+                            <br>
+                        @endif
 
-                        </label>
+                        @if(in_array('size',$attributes_name))
+                            <label>Kích cỡ
+                                <select name="id_attribute[]" class="input-select">
+                                    @forelse($sizes as $sizeItem)
+                                        @if($attributes and in_array($sizeItem->id,$attributes))
+                                            <option value="{{$sizeItem->id}}">
+                                                    {{$sizeItem->value}}
+                                            </option>
+                                        @endif
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </label>
+                        @endif
+
+                        @if(in_array('dimension',$attributes_name))
+                            <label>Kích thước
+                                <select name="id_attribute[]" class="input-select">
+                                    @forelse($dimensions as $dimensionItem)
+                                        @if($attributes and in_array($dimensionItem->id,$attributes))
+                                            <option value="{{$dimensionItem->id}}">
+                                                {{$dimensionItem->value}}
+                                            </option>
+                                        @endif
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </label>
+                        @endif
+
+                        @if(in_array('memory',$attributes_name))
+                            <label>Bộ nhớ
+                                <select name="id_attribute[]" class="input-select">
+                                    @forelse($memories as $memoryItem)
+                                        @if($attributes and in_array($memoryItem->id,$attributes))
+                                            <option value="{{$memoryItem->id}}">
+                                                {{$memoryItem->value}}
+                                            </option>
+                                        @endif
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </label>
+                        @endif
+
+                        @if(in_array('volume',$attributes_name))
+                            <label>Thể tích/trọng lượng/diện tích
+                                <select name="id_attribute[]" class="input-select">
+                                    @forelse($volumes as $volumeItem)
+                                        @if($attributes and in_array($volumeItem->id,$attributes))
+                                            <option value="{{$volumeItem->id}}">
+                                                {!! $volumeItem->value!!}
+                                            </option>
+                                        @endif
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </label>
+                        @endif
                     </div>
 
                     <div class="add-to-cart">
@@ -161,7 +224,7 @@
                 <div id="product-tab">
                     <!-- product tab nav -->
                     <ul class="tab-nav">
-                        <li class="active"><a data-toggle="tab" href="#tab1">Description</a></li>
+                        <li class="active"><a data-toggle="tab" href="#tab1">Thông tin chi tiết</a></li>
                         <!-- <li><a data-toggle="tab" href="#tab2">Details</a></li> -->
                         <li><a data-toggle="tab" href="#tab3">Reviews (3)</a></li>
                     </ul>
@@ -173,21 +236,21 @@
                         <div id="tab1" class="tab-pane fade in active">
                             <div class="row">
                                 <div class="col-md-12">
-                                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                                    {!! $product->description !!}
                                 </div>
                             </div>
                         </div>
                         <!-- /tab1  -->
 
-                        <!-- tab2  -->
-                        <div id="tab2" class="tab-pane fade in">
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- /tab2  -->
+{{--                        <!-- tab2  -->--}}
+{{--                        <div id="tab2" class="tab-pane fade in">--}}
+{{--                            <div class="row">--}}
+{{--                                <div class="col-md-12">--}}
+{{--                                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                        <!-- /tab2  -->--}}
 
                         <!-- tab3  -->
                         <div id="tab3" class="tab-pane fade in">
@@ -788,101 +851,4 @@
     <!-- /container -->
 </div>
 <!-- /Section -->
-<!-- ========================================================== -->
-<!-- NEWSLETTER -->
-
-<!-- /NEWSLETTER -->
-
-<!-- FOOTER -->
-<footer id="footer">
-    <!-- top footer -->
-    <div class="section">
-        <!-- container -->
-        <div class="container">
-            <!-- row -->
-            <div class="row">
-                <div class="col-md-3 col-xs-6">
-                    <div class="footer">
-                        <h3 class="footer-title">About Us</h3>
-                        <p>Dự án CNTT2 của nhóm 2 sinh viên năm 4 HK1 2022</p>
-                        <ul class="footer-links">
-                            <li><a href="#"><i class="fa fa-map-marker"></i>TDTU</a></li>
-                            <li><a href="#"><i class="fa fa-phone"></i>51900053-51900214</a></li>
-                            <li><a href="#"><i class="fa fa-envelope-o"></i>admin@gmail.com</a></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="col-md-3 col-xs-6">
-                    <div class="footer">
-                        <h3 class="footer-title">Categories</h3>
-                        <ul class="footer-links">
-                            <li><a href="#">Hot deals</a></li>
-                            <li><a href="#">Thiết bị điện tử</a></li>
-                            <li><a href="#">Làm đẹp</a></li>
-                            <li><a href="#">Thời trang</a></li>
-                            <li><a href="#">Sức khỏe</a></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="clearfix visible-xs"></div>
-
-                <div class="col-md-3 col-xs-6">
-                    <div class="footer">
-                        <h3 class="footer-title">Information</h3>
-                        <ul class="footer-links">
-                            <li><a href="#">About Us</a></li>
-                            <li><a href="#">Contact Us</a></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="col-md-3 col-xs-6">
-                    <div class="footer">
-                        <h3 class="footer-title">Service</h3>
-                        <ul class="footer-links">
-                            <li><a href="#">My Account</a></li>
-                            <li><a href="#">View Cart</a></li>
-                            <li><a href="#">Message</a></li>
-                            <li><a href="#">History</a></li>
-                            <li><a href="#">Help</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <!-- /row -->
-        </div>
-        <!-- /container -->
-    </div>
-    <!-- /top footer -->
-
-    <!-- bottom footer -->
-    <div id="bottom-footer" class="section">
-        <div class="container">
-            <!-- row -->
-            <div class="row">
-                <div class="col-md-12 text-center">
-                    <ul class="footer-payments">
-                        <li><a href="#"><i class="fa fa-cc-visa"></i></a></li>
-                        <li><a href="#"><i class="fa fa-credit-card"></i></a></li>
-                        <li><a href="#"><i class="fa fa-cc-paypal"></i></a></li>
-                        <li><a href="#"><i class="fa fa-cc-mastercard"></i></a></li>
-                        <li><a href="#"><i class="fa fa-cc-discover"></i></a></li>
-                        <li><a href="#"><i class="fa fa-cc-amex"></i></a></li>
-                    </ul>
-                    <span class="copyright">
-                        <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-                        Copyright &copy;<script>document.write(new Date().getFullYear());</script>
-                    <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-                    </span>
-                </div>
-            </div>
-                <!-- /row -->
-        </div>
-        <!-- /container -->
-    </div>
-    <!-- /bottom footer -->
-</footer>
-<!-- /FOOTER -->
 @endsection
