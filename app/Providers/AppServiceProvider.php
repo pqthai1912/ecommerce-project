@@ -4,9 +4,11 @@ namespace App\Providers;
 
 use App\Models\Attribute;
 use App\Models\Brand;
+use App\Models\Cart;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\Seller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -45,6 +47,7 @@ class AppServiceProvider extends ServiceProvider
             $view->with('dimensions', Attribute::where(['name'=> 'dimension','status' => '1'])->get());
             $view->with('volumes', Attribute::where(['name'=> 'volume','status' => '1'])->get());
             $view->with('memories', Attribute::where(['name'=> 'memory','status' => '1'])->get());
+
         });
     }
 }

@@ -57,7 +57,7 @@ class CartController extends Controller
                         if(count($different_attr) === 0){
                             // Không có sự khác biệt với giỏ hàng
                             $cart->update(['qty'=>($cart->qty + $product_qty)]);
-                            return response()->json(['status'=> $prod_check->name. " được thêm vào giỏ hàng lần nữa"]);
+                            return response()->json(['code' => 2,'status'=> $prod_check->name. " được thêm vào giỏ hàng lần nữa"]);
                         }
                     }
 
@@ -72,7 +72,9 @@ class CartController extends Controller
                     'chosen_attribute' => json_encode($chosen_attribute),
                 ]);
 
-                return response()->json(['status'=> $prod_check->name. " đã thêm vào giỏ hàng"]);
+                $count_cart = Cart::where('user_id', Auth::user()->id)->count();
+
+                return response()->json(['code' => 3,'status'=> $prod_check->name. " đã thêm vào giỏ hàng",'count'=>$count_cart]);
             }
         }
         else{

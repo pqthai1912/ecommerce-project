@@ -598,6 +598,9 @@
                 contentType: 'application/json; charset=utf-8',
                 data: JSON.stringify(data), // đưa về đúng format
                 success: (response)=>{
+                    if(response.code === 3){
+                        $('#qty-cart').html(response.count);
+                    }
                     alert(response.status);
                 },
                 error: (jqXHR, textStatus)=> {
