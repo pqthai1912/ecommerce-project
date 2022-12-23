@@ -34,6 +34,7 @@
     <!-- Styles -->
     {{-- <link href="{{ asset('css/app.css') }}" rel="stylesheet"> --}}
     <link href="{{ asset('css/home.css') }}" rel="stylesheet">
+    @stack('javascript')
 </head>
 <body>
     <div id="app">
@@ -130,7 +131,11 @@
                                         <li class="nav-item dropdown">
                                             <span style="color: white; font-size: 1.25em;">Xin chào,</span> <br>
                                             <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                                                <b style="color: white; font-size: 1.25em;">{{ Auth::user()->name }}</b>
+                                                <b style="color: white; font-size: 1.25em;">
+                                                    {{(count(explode(' ', Auth::user()->name)) > 1) ?
+                                                         explode(' ', Auth::user()->name)[0] .' '. last(explode(' ', Auth::user()->name))
+                                                        : explode(' ', Auth::user()->name)[0]}}
+                                                </b>
                                             </a>
 
                                             <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown" style="background-color: #00cca4;">

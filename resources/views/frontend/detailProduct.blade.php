@@ -2,11 +2,9 @@
 
 @push('styles')
     <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
-    <style>
-        select{
-            font-family: fontAwesome
-        }
-    </style>
+@endpush
+@push('javascript')
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
 @endpush
 
 @section('content')
@@ -101,26 +99,36 @@
                     <div>
                         <h3 class="product-price">{{number_format($product->selling_price, 0, '', '.')}}VNĐ <del class="product-old-price">{{number_format($product->original_price, 0, '', '.')}}VNĐ</del></h3>
                     </div>
-
+                    <div>
+                        <p>
+                            (Còn <strong>{{$product->qty}}</strong> sản phẩm)
+                        </p>
+                    </div>
                     <div class="product-options">
                     {{--Mốt check lại cái name xem có nhận được giá trị hay k @@--}}
                         @if(in_array('color',$attributes_name))
-                            <label >Màu sắc</label>
-                                @forelse($colors as $colorItem)
-                                    @if($attributes and in_array($colorItem->id,$attributes))
-                                        <div class="radio-inline" >
-                                            <input type="radio" name="id_attribute[]" value="{{$colorItem->id}}" ><i class='fa fa-paint-brush' style='font-size:16px;color:{{$colorItem->value}};' aria-hidden='true'></i>
-                                        </div>
-{{--                                        <div class="form-check form-check-inline">--}}
-{{--                                            <input name="id_attribute[]" class="form-check-input" type="checkbox" id="inlineCheckbox1" value="{{$colorItem->id}}">--}}
-{{--                                            <label class="form-check-label" for="inlineCheckbox1">--}}
-{{--                                                <i class='fa fa-paint-brush' style='font-size:16px;color:{{$colorItem->value}};' aria-hidden='true'></i>--}}
-{{--                                            </label>--}}
-{{--                                        </div>--}}
-                                    @endif
-                                @empty
-                                @endforelse
-                            <br>
+                            <label >Màu sắc
+                                <select name="id_attribute[]" class="input-select">
+                                    @forelse($colors as $colorItem)
+                                        @if($attributes and in_array($colorItem->id,$attributes))
+    {{--                                        <div class="radio-inline" >--}}
+    {{--                                            <input type="radio" name="id_attribute[]" value="{{$colorItem->id}}" ><i class='fa fa-paint-brush' style='font-size:16px;color:{{$colorItem->value}};' aria-hidden='true'></i>--}}
+    {{--                                        </div>--}}
+    {{--                                        <div class="form-check form-check-inline">--}}
+    {{--                                            <input name="id_attribute[]" class="form-check-input" type="checkbox" id="inlineCheckbox1" value="{{$colorItem->id}}">--}}
+    {{--                                            <label class="form-check-label" for="inlineCheckbox1">--}}
+    {{--                                                <i class='fa fa-paint-brush' style='font-size:16px;color:{{$colorItem->value}};' aria-hidden='true'></i>--}}
+    {{--                                            </label>--}}
+    {{--                                        </div>--}}
+                                            <option value="{{$colorItem->id}}">
+                                                {{$colorItem->value}}
+                                            </option>
+                                        @endif
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </label>
+{{--                            <br>--}}
                         @endif
 
                         @if(in_array('size',$attributes_name))
@@ -184,11 +192,17 @@
                         @endif
                     </div>
 
-                    <div class="add-to-cart">
+                    <div class="add-to-cart product_data">
+                        <input type="hidden" value="{{$product->id}}" class="prod_id">
                         <div class="qty-label">
                             Số lượng
+{{--                            <div class="input-group text-cent mb-3" style="width:130px;">--}}
+{{--                                <span class="input-group-text decrement-btn">-</span>--}}
+{{--                                <input name="qty" type="text" class="form-control qty-input text-center" value="1"/>--}}
+{{--                                <span class="input-group-text increment-btn">+</span>--}}
+{{--                            </div>--}}
                             <div class="input-number">
-                                <input name="qty" type="number" value="{{$product->qty}}"/>
+                                <input class="qty-input" name="qty" type="number" value="1"/>
                                 <span class="qty-up">+</span>
                                 <span class="qty-down">-</span>
                             </div>
@@ -440,7 +454,7 @@
 </div>
 <!-- /SECTION -->
 
-<!-- Section -->
+<!-- Section san pham lien quan -->
 <div class="section">
     <!-- container -->
     <div class="container">
@@ -484,165 +498,13 @@
             </div>
             <!-- /product -->
 
-            <!-- product -->
-            <div class="col-md-2 col-xs-4">
-                <div class="product">
-                    <div class="product-img">
-                        <img src="./img/product02.png" alt="">
-                        <div class="product-label">
-                            <span class="new">NEW</span>
-                        </div>
-                    </div>
-                    <div class="product-body">
-                        <p class="product-category">Category</p>
-                        <h3 class="product-name"><a href="#">product name goes here</a></h3>
-
-                        <div class="product-rating">
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                        </div>
-                        <div class="product-btns">
-                            <h4 class="product-price">$980.00 <del class="product-old-price">$990.00</del></h4>
-                        </div>
-                    </div>
-                    <div class="add-to-cart">
-                        <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-                    </div>
-                </div>
-            </div>
-            <!-- /product -->
-
-            <!-- product -->
-            <div class="col-md-2 col-xs-4">
-                <div class="product">
-                    <div class="product-img">
-                        <img src="./img/product02.png" alt="">
-                        <div class="product-label">
-                            <span class="new">NEW</span>
-                        </div>
-                    </div>
-                    <div class="product-body">
-                        <p class="product-category">Category</p>
-                        <h3 class="product-name"><a href="#">product name goes here</a></h3>
-
-                        <div class="product-rating">
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                        </div>
-                        <div class="product-btns">
-                            <h4 class="product-price">$980.00 <del class="product-old-price">$990.00</del></h4>
-                        </div>
-                    </div>
-                    <div class="add-to-cart">
-                        <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-                    </div>
-                </div>
-            </div>
-            <!-- /product -->
-
-            <!-- product -->
-            <div class="col-md-2 col-xs-4">
-                <div class="product">
-                    <div class="product-img">
-                        <img src="./img/product02.png" alt="">
-                        <div class="product-label">
-                            <span class="new">NEW</span>
-                        </div>
-                    </div>
-                    <div class="product-body">
-                        <p class="product-category">Category</p>
-                        <h3 class="product-name"><a href="#">product name goes here</a></h3>
-
-                        <div class="product-rating">
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                        </div>
-                        <div class="product-btns">
-                            <h4 class="product-price">$980.00 <del class="product-old-price">$990.00</del></h4>
-                        </div>
-                    </div>
-                    <div class="add-to-cart">
-                        <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-                    </div>
-                </div>
-            </div>
-            <!-- /product -->
-            <!-- product -->
-            <div class="col-md-2 col-xs-4">
-                <div class="product">
-                    <div class="product-img">
-                        <img src="./img/product02.png" alt="">
-                        <div class="product-label">
-                            <span class="new">NEW</span>
-                        </div>
-                    </div>
-                    <div class="product-body">
-                        <p class="product-category">Category</p>
-                        <h3 class="product-name"><a href="#">product name goes here</a></h3>
-
-                        <div class="product-rating">
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                        </div>
-                        <div class="product-btns">
-                            <h4 class="product-price">$980.00 <del class="product-old-price">$990.00</del></h4>
-                        </div>
-                    </div>
-                    <div class="add-to-cart">
-                        <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-                    </div>
-                </div>
-            </div>
-            <!-- /product -->
-            <div class="col-md-2 col-xs-4">
-                <div class="product">
-                    <div class="product-img">
-                        <img src="./img/product02.png" alt="">
-                        <div class="product-label">
-                            <span class="new">NEW</span>
-                        </div>
-                    </div>
-                    <div class="product-body">
-                        <p class="product-category">Category</p>
-                        <h3 class="product-name"><a href="#">product name goes here</a></h3>
-
-                        <div class="product-rating">
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                        </div>
-                        <div class="product-btns">
-                            <h4 class="product-price">$980.00 <del class="product-old-price">$990.00</del></h4>
-                        </div>
-                    </div>
-                    <div class="add-to-cart">
-                        <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-                    </div>
-                </div>
-            </div>
-            <!-- /product -->
-
         </div>
         <!-- /row -->
     </div>
 
     <!-- /container -->
 </div>
-<!-- /Section -->
+<!-- /Section san pham khac -->
 <div class="section">
     <!-- container -->
     <div class="container">
@@ -686,158 +548,6 @@
             </div>
             <!-- /product -->
 
-            <!-- product -->
-            <div class="col-md-2 col-xs-4">
-                <div class="product">
-                    <div class="product-img">
-                        <img src="./img/product02.png" alt="">
-                        <div class="product-label">
-                            <span class="new">NEW</span>
-                        </div>
-                    </div>
-                    <div class="product-body">
-                        <p class="product-category">Category</p>
-                        <h3 class="product-name"><a href="#">product name goes here</a></h3>
-
-                        <div class="product-rating">
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                        </div>
-                        <div class="product-btns">
-                            <h4 class="product-price">$980.00 <del class="product-old-price">$990.00</del></h4>
-                        </div>
-                    </div>
-                    <div class="add-to-cart">
-                        <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-                    </div>
-                </div>
-            </div>
-            <!-- /product -->
-
-            <!-- product -->
-            <div class="col-md-2 col-xs-4">
-                <div class="product">
-                    <div class="product-img">
-                        <img src="./img/product02.png" alt="">
-                        <div class="product-label">
-                            <span class="new">NEW</span>
-                        </div>
-                    </div>
-                    <div class="product-body">
-                        <p class="product-category">Category</p>
-                        <h3 class="product-name"><a href="#">product name goes here</a></h3>
-
-                        <div class="product-rating">
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                        </div>
-                        <div class="product-btns">
-                            <h4 class="product-price">$980.00 <del class="product-old-price">$990.00</del></h4>
-                        </div>
-                    </div>
-                    <div class="add-to-cart">
-                        <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-                    </div>
-                </div>
-            </div>
-            <!-- /product -->
-
-            <!-- product -->
-            <div class="col-md-2 col-xs-4">
-                <div class="product">
-                    <div class="product-img">
-                        <img src="./img/product02.png" alt="">
-                        <div class="product-label">
-                            <span class="new">NEW</span>
-                        </div>
-                    </div>
-                    <div class="product-body">
-                        <p class="product-category">Category</p>
-                        <h3 class="product-name"><a href="#">product name goes here</a></h3>
-
-                        <div class="product-rating">
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                        </div>
-                        <div class="product-btns">
-                            <h4 class="product-price">$980.00 <del class="product-old-price">$990.00</del></h4>
-                        </div>
-                    </div>
-                    <div class="add-to-cart">
-                        <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-                    </div>
-                </div>
-            </div>
-            <!-- /product -->
-            <!-- product -->
-            <div class="col-md-2 col-xs-4">
-                <div class="product">
-                    <div class="product-img">
-                        <img src="./img/product02.png" alt="">
-                        <div class="product-label">
-                            <span class="new">NEW</span>
-                        </div>
-                    </div>
-                    <div class="product-body">
-                        <p class="product-category">Category</p>
-                        <h3 class="product-name"><a href="#">product name goes here</a></h3>
-
-                        <div class="product-rating">
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                        </div>
-                        <div class="product-btns">
-                            <h4 class="product-price">$980.00 <del class="product-old-price">$990.00</del></h4>
-                        </div>
-                    </div>
-                    <div class="add-to-cart">
-                        <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-                    </div>
-                </div>
-            </div>
-            <!-- /product -->
-            <div class="col-md-2 col-xs-4">
-                <div class="product">
-                    <div class="product-img">
-                        <img src="./img/product02.png" alt="">
-                        <div class="product-label">
-                            <span class="new">NEW</span>
-                        </div>
-                    </div>
-                    <div class="product-body">
-                        <p class="product-category">Category</p>
-                        <h3 class="product-name"><a href="#">product name goes here</a></h3>
-
-                        <div class="product-rating">
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                        </div>
-                        <div class="product-btns">
-                            <h4 class="product-price">$980.00 <del class="product-old-price">$990.00</del></h4>
-                        </div>
-                    </div>
-                    <div class="add-to-cart">
-                        <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-                    </div>
-                </div>
-            </div>
-            <!-- /product -->
-
         </div>
         <!-- /row -->
 
@@ -847,8 +557,81 @@
             </div>
         </div>
     </div>
-
     <!-- /container -->
 </div>
+<script>
+    // Insert and Update Record with Dependent Dropdown
+    $(function () {
+        /*------------------------------------------
+         --------------------------------------------
+         Pass Header Token
+         --------------------------------------------
+         --------------------------------------------*/
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+        $('.add-to-cart-btn').click((e)=>{
+            e.preventDefault();
+            let product_id = $('.prod_id').val();
+            let product_qty = $('.qty-input').val();
+            let selected_value = [];
+            $("label .input-select option:selected").each(function()
+            {
+                // Add $(this).val() to your list
+                selected_value.push($(this).val());
+
+            });
+            // console.log(selected_value);
+            // alert(product_id);
+            // alert(product_qty);
+            let data = {
+                'product_id': product_id,
+                'product_qty': product_qty,
+                'chosen_attribute': selected_value,
+            }// chua phai json format
+
+            $.ajax({
+                method: "POST",
+                url: '{{route('cart.store')}}',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify(data), // đưa về đúng format
+                success: (response)=>{
+                    alert(response.status);
+                },
+                error: (jqXHR, textStatus)=> {
+                    // alert( "Request failed: " + textStatus );
+                    // dùng cái dưới nếu xảy ra lỗi
+                    alert( "Request failed: " + jqXHR.responseText );
+                }
+            })
+        });
+        // $('.qty-up').click((e)=>{
+        //     e.preventDefault();
+        //
+        //     var inc_val = $('.qty-input').val();
+        //     var value = parseInt(inc_val, 10);
+        //     value = isNaN(value) ? 0 : value;
+        //     if(value < 10)
+        //     {
+        //         value++;
+        //         $('.qty-input').val(value);
+        //     }
+        // });
+        // $('.qty-down').click((e)=>{
+        //     e.preventDefault();
+        //
+        //     var inc_val = $('.qty-input').val();
+        //     var value = parseInt(inc_val, 10);
+        //     value = isNaN(value) ? 0 : value;
+        //     if(value > 1)
+        //     {
+        //         value--;
+        //         $('.qty-input').val(value);
+        //     }
+        // });
+    });
+</script>
 <!-- /Section -->
 @endsection

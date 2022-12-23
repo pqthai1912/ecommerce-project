@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\SellersController;
 use App\Http\Controllers\Admin\SizeController;
 use App\Http\Controllers\Admin\UsersController;
 use App\Http\Controllers\Admin\VolumeController;
+use App\Http\Controllers\Frontend\CartController;
 use App\Http\Controllers\Frontend\FrontendController;
 use App\Http\Controllers\Seller\ProductColorSellerController;
 use App\Http\Controllers\Seller\ProductImageSellerController;
@@ -47,13 +48,15 @@ Route::get('/', function () {
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 Route::get('/category/{cate_slug}/{prod_slug}',[FrontendController::class, 'productView']);
 
+// https://localhost/ecommerce/public/cart
+Route::resource('cart',CartController::class);
 
 Auth::routes(['verify' => true]);
 
 // user nhưng chỉ client vào dc
 Route::middleware(['auth','user-access:user','verified'])->group(function(){
-    Route::get('/register-seller', [RegisterStoreController::class, 'registerForm'])->name('sellerForm');
-    Route::post('/register-seller', [RegisterStoreController::class, 'addNewSeller'])->name('sellerFormAdd');
+    Route::get('register-seller', [RegisterStoreController::class, 'registerForm'])->name('sellerForm');
+    Route::post('register-seller', [RegisterStoreController::class, 'addNewSeller'])->name('sellerFormAdd');
 //    Route::get('/home', [HomeController::class, 'index'])->name('home');
 
 });
