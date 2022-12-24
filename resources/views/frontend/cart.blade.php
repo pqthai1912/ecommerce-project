@@ -21,120 +21,136 @@
                         <section class="summary-cart">
                             <div class="container">
                                 <div class="row">
-                                    <aside class="col-lg-9 col-sm-8 no-padding">
+                                    @if(count($carts) > 0)
+                                        <aside class="col-lg-9 col-sm-8 no-padding">
+                                                <div class="card">
+                                                    <div class="table-responsive">
 
-                                        <div class="card">
-                                            <div class="table-responsive">
-                                                <table class="table table-borderless table-shopping-cart cart-title">
-                                                    <thead class="text-muted">
-                                                    <tr class="text-uppercase cart-title-product">
-                                                        <th scope="col">Sản phẩm</th>
-                                                        <th scope="col" width="100">Số lượng</th>
-                                                        <th scope="col" width="120">Giá</th>
-                                                        <th scope="col" class="text-right d-none d-md-block" width="200">Thao tác</th>
-                                                    </tr>
-                                                    </thead>
-                                                    @foreach($carts as $cart)
-                                                        <tbody>
-                                                        <tr data-id="{{$cart->id}}">
-                                                            <td>
-                                                                <figure class="itemside align-items-center">
-                                                                    <div class="aside">
-                                                                        <input name="is_checked[]" type="checkbox" value="">
+                                                        <table class="table table-borderless table-shopping-cart cart-title">
+                                                            <thead class="text-muted">
+                                                            <tr class="text-uppercase cart-title-product">
+                                                                <th><input type="checkbox" class="check_all" onClick="check_uncheck_checkbox(this.checked);"/></th>
+                                                                <th scope="col">Sản phẩm</th>
+                                                                <th scope="col" width="100">Số lượng</th>
+                                                                <th scope="col" >Giá</th>
+                                                                <th scope="col" class="text-right d-none d-md-block" width="200">Thao tác</th>
+                                                            </tr>
+                                                            </thead>
+                                                            @php
+                                                                $total = 0;
+                                                            @endphp
+                                                            @foreach($carts as $cart)
+                                                                <tbody>
+                                                                <tr data-id="{{$cart->id}}">
+                                                                    <td>
+                                                                        <input class="is_checked" name="is_checked" type="checkbox" value="" data-price="{{$cart->products->selling_price}}">
                                                                         <input  type="hidden" name="id_cart" value="{{$cart->id}}">
-                                                                        @if($cart->products->productImages->count() > 0)
-                                                                            <img src="{{url(($cart->products->productImages[0]->image != null) ?
-                                                                                    $cart->products->productImages[0]->image : '/img/giftbox.png')}}" class="img-sm">
-                                                                        @else
-                                                                            <img src="{{url('/img/giftbox.png')}}" class="img-sm">
-                                                                        @endif
-                                                                    </div>
-                                                                    <figcaption class="info">
-                                                                        <a href="#" class="title text-dark">
-                                                                            @php
-                                                                                $hidden_str = strlen(strip_tags($cart->products->name)) > 30 ? '...' : '';
-                                                                                print_r(substr(strip_tags($cart->products->name),0, 30) . $hidden_str);
-                                                                            @endphp
-                                                                        </a>
-                                                                        <p class="text-muted small">
-                                                                            @if($attributes_all and json_decode($cart->chosen_attribute))
-                                                                                @foreach($attributes_all as $attribute)
+                                                                    </td>
+                                                                    <td>
+                                                                        <figure class="itemside align-items-center">
+                                                                            <div class="aside">
+                                                                                @if($cart->products->productImages->count() > 0)
+                                                                                    <img src="{{url(($cart->products->productImages[0]->image != null) ?
+                                                                                            $cart->products->productImages[0]->image : '/img/giftbox.png')}}" class="img-sm">
+                                                                                @else
+                                                                                    <img src="{{url('/img/giftbox.png')}}" class="img-sm">
+                                                                                @endif
+                                                                            </div>
+                                                                            <figcaption class="info">
+                                                                                <a href="{{url('/category/'.$cart->products->category->slug.'/'.$cart->products->id)}}" class="title text-dark">
                                                                                     @php
-                                                                                        $chosen_attr = json_decode($cart->chosen_attribute);
+                                                                                        $hidden_str = strlen(strip_tags($cart->products->name)) > 30 ? '...' : '';
+                                                                                        print_r(substr(strip_tags($cart->products->name),0, 30) . $hidden_str);
                                                                                     @endphp
-                                                                                    @if(in_array($attribute->id,$chosen_attr))
-                                                                                        @if($attribute->name === 'color')
-                                                                                            <i class='fa fa-paint-brush' style='font-size:12px;color:{{$attribute->value}};' aria-hidden='true'></i> /
-                                                                                        @else
-                                                                                            <span>
-                                                                                                {!! $attribute->value !!} /
-                                                                                            </span>
-                                                                                        @endif
+                                                                                </a>
+                                                                                <p class="text-muted small">
+                                                                                    @if($attributes_all and json_decode($cart->chosen_attribute))
+                                                                                        @foreach($attributes_all as $attribute)
+                                                                                            @php
+                                                                                                $chosen_attr = json_decode($cart->chosen_attribute);
+                                                                                            @endphp
+                                                                                            @if(in_array($attribute->id,$chosen_attr))
+                                                                                                @if($attribute->name === 'color')
+                                                                                                    <i class='fa fa-paint-brush' style='font-size:12px;color:{{$attribute->value}};' aria-hidden='true'></i> /
+                                                                                                @else
+                                                                                                    <span>
+                                                                                                        {!! $attribute->value !!} /
+                                                                                                    </span>
+                                                                                                @endif
+                                                                                            @endif
+                                                                                        @endforeach
+                                                                                        <br>
                                                                                     @endif
-                                                                                @endforeach
-                                                                                <br>
-                                                                            @endif
-                                                                            Thương hiệu: {{$cart->products->brand}}</p> <br>
-                                                                        <a href="#" class="text-success"><i class="icon text-success fa fa-shopping-basket"></i> {{$cart->products->seller->store_name}}</a> <br> <br>
-                                                                        <span class="mess-shop-cart"><i class="icon fa fa-commenting" style="margin-right: 3px"></i>Trò chuyện</span>
-                                                                    </figcaption>
-                                                                </figure>
-                                                            </td>
-                                                            <td>
-                                                                {{--Nho check neu san pham trong kho da het hang--}}
-                                                                <input name="qty[]" type="number" class="form-control text-center product_qty" value="{{$cart->qty}}">
-                                                            </td>
-                                                            <td>
-                                                                <div class="price-wrap">
-                                                                    <var class="price cart-price">{{number_format($cart->products->selling_price, 0, '', '.')}}VNĐ</var>
-                                                                    <del class="text-muted">{{number_format($cart->products->original_price, 0, '', '.')}} VNĐ</del>
-                                                                </div> <!-- price-wrap .// -->
-                                                            </td>
-                                                            <td class="text-right d-none d-md-block">
-                                                                <a type="button" href="" class="btn btn-light btn-delete"><i class="fa fa-trash" style="margin-right: 5px;"></i>Xóa</a>
-                                                            </td>
-                                                        </tr>
-                                                        </tbody>
-                                                    @endforeach
-                                                </table>
-                                            </div> <!-- table-responsive.// -->
+                                                                                    Thương hiệu: {{$cart->products->brand}}</p> <br>
+                                                                                <a href="#" class="text-success"><i class="icon text-success fa fa-shopping-basket"></i> {{$cart->products->seller->store_name}}</a> <br> <br>
+                                                                                <span class="mess-shop-cart"><i class="icon fa fa-commenting" style="margin-right: 3px"></i>Trò chuyện</span>
+                                                                            </figcaption>
+                                                                        </figure>
+                                                                    </td>
+                                                                    <td>
+                                                                        {{--Nho check neu san pham trong kho da het hang--}}
+                                                                        <input name="qty" type="number" class="form-control text-center product_qty" value="{{$cart->qty}}">
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="price-wrap">
+                                                                            <var class="price cart-price" >{{number_format($cart->products->selling_price, 0, '', '.')}} VNĐ</var> <br>
+                                                                            <del class="text-muted">{{number_format($cart->products->original_price, 0, '', '.')}} VNĐ</del>
+                                                                        </div> <!-- price-wrap .// -->
+                                                                    </td>
+                                                                    <td class="text-right d-none d-md-block">
+                                                                        <a type="button" href="" class="btn btn-light btn-delete"><i class="fa fa-trash" style="margin-right: 5px;"></i>Xóa</a>
+                                                                    </td>
+                                                                </tr>
+                                                                </tbody>
+                                                                @php
+                                                                    $total += $cart->qty * $cart->products->selling_price;
+                                                                @endphp
+                                                            @endforeach
+                                                        </table>
+                                                    </div>
+                                                </div> <!-- card.// -->
+                                        </aside> <!-- col.// -->
+                                                <aside class="col-lg-3 col-sm-4 bill-cart">
+                                                    <div class="card mb-3">
+                                                        <div class="card-body">
+                                                            <h3>Bill</h3>
+                                                        </div> <!-- card-body.// -->
+                                                    </div> <!-- card.// -->
+                                                    <div class="card">
+                                                        <div class="card-body">
+                                                            <dl class="dlist-align">
+                                                                <dt>Tổng cộng:</dt>
+{{--                                                                {{number_format($total, 0, '', '.')}}--}}
+                                                                <dd class="text-right sum-price" data-original="0">0 VNĐ</dd>
+                                                            </dl>
+                                                            <dl class="dlist-align">
+                                                                <dt>Giảm giá:</dt>
+                                                                <dd class="text-right text-sale">- 10.00</dd>
+                                                            </dl>
+                                                            <hr style="background-color: rgb(196, 195, 195); height: 1px; border: none;">
+                                                            <dl class="dlist-align">
+                                                                <dt>Tổng tiền:</dt>
+                                                                <dd class="text-right text-dark b"><strong>$59.97</strong></dd>
+                                                            </dl>
+                                                            <p class="text-center mb-3">
+                                                                <img src="{{url('/img/payments.png')}}" height="26">
+                                                            </p>
+                                                            <a href="#" class="btn btn-success btn-block">Xác nhận</a>
+                                                        </div> <!-- card-body.// -->
+                                                    </div> <!-- card.// -->
+                                                </aside> <!-- col.// -->
+                                            <!-- table-responsive.// -->
 
-{{--                                            <div class="shop-cart text-right">--}}
-{{--                                                <a href="#" class="text-success"><i class="icon text-success fa fa-shopping-basket"></i> Tên Shop</a>--}}
-{{--                                                <span class="mess-shop-cart"><i class="icon fa fa-commenting" style="margin-right: 3px"></i>Chat</span>--}}
-{{--                                            </div> <!-- card-body.// -->--}}
-                                        </div> <!-- card.// -->
+                                            {{--<div class="shop-cart text-right">--}}
+                                            {{--<a href="#" class="text-success"><i class="icon text-success fa fa-shopping-basket"></i> Tên Shop</a>--}}
+                                            {{--<span class="mess-shop-cart"><i class="icon fa fa-commenting" style="margin-right: 3px"></i>Chat</span>--}}
+                                            {{--</div> <!-- card-body.// -->--}}
 
-                                    </aside> <!-- col.// -->
-
-                                    <aside class="col-lg-3 col-sm-4 bill-cart">
-                                        <div class="card mb-3">
-                                            <div class="card-body">
-                                                <h3>Bill</h3>
-                                            </div> <!-- card-body.// -->
-                                        </div> <!-- card.// -->
-                                        <div class="card">
-                                            <div class="card-body">
-                                                <dl class="dlist-align">
-                                                    <dt>Tổng cộng:</dt>
-                                                    <dd class="text-right">$69.97</dd>
-                                                </dl>
-                                                <dl class="dlist-align">
-                                                    <dt>Giảm giá:</dt>
-                                                    <dd class="text-right text-sale">- 10.00</dd>
-                                                </dl>
-                                                <hr style="background-color: rgb(196, 195, 195); height: 1px; border: none;">
-                                                <dl class="dlist-align">
-                                                    <dt>Tổng tiền:</dt>
-                                                    <dd class="text-right text-dark b"><strong>$59.97</strong></dd>
-                                                </dl>
-                                                <p class="text-center mb-3">
-                                                    <img src="{{url('/img/payments.png')}}" height="26">
-                                                </p>
-                                                <a href="#" class="btn btn-success btn-block">Xác nhận</a>
-                                            </div> <!-- card-body.// -->
-                                        </div> <!-- card.// -->
-                                    </aside> <!-- col.// -->
+                                @else
+                                    <div class="table-responsive text-center">
+                                        <div style="margin-top: 20px;"><strong>Không có sản phẩm nào trong giỏ hàng.</strong></div>
+                                    </div>
+                                @endif
                                 </div> <!-- row.// -->
                             </div>
                         </section>
@@ -637,7 +653,69 @@
     </div>
 
     <script>
+        var start_price = parseInt($('.sum-price').attr('data-original')); // giá ban đầu của tổng tiền
+
         // Insert and Update Record with Dependent Dropdown
+        function deleteProductAwayCart(cart_id){
+            let url = '{{route('cart.destroy', ':id')}}';
+            url = url.replace(':id', cart_id);
+            // console.log(url);
+            $.ajax({
+                method: "DELETE",
+                url: url,
+                success: (response)=>{
+                    if(response.code === 3){
+                        window.location.reload();
+                        // Swal.fire(
+                        //     '',
+                        //     response.status,
+                        //     'success'
+                        // );
+
+                        // $('#qty-cart').html(response.count);
+                        // $(e.target).closest('tr').attr('data-id').remove();
+                    }
+                    alert(response.status);
+                },
+                error: (jqXHR, textStatus)=> {
+                    alert( "Request failed: " + textStatus );
+                    // dùng cái dưới nếu xảy ra lỗi
+                    // alert( "Request failed: " + jqXHR.responseText );
+                }
+            })
+        }
+
+        function check_uncheck_checkbox(isChecked) {
+            if(isChecked) {
+                $('input[name="is_checked"]').each(function() {
+                    this.checked = true;
+                });
+            } else {
+                $('input[name="is_checked"]').each(function() {
+                    this.checked = false;
+                });
+            }
+            calculatePriceByCheckbox();
+        }
+
+        function calculatePriceByCheckbox(){
+            var amountToAdd = 0; //reset value
+            // check each button to see if it has a clicked state.
+            $("input[name='is_checked']").each(function() {
+                if($(this).is(":checked")){
+                    // cần tìm số lượng
+                    var qty = $(this).closest('tr').find("input[name='qty']").val();
+                    // console.log(qty);
+                    amountToAdd += parseInt($(this).attr('data-price')) * parseInt(qty); // cộng dồn value
+                }
+            });
+
+            var x = parseInt(amountToAdd+start_price);
+            x = x.toLocaleString('it-IT', {style : 'currency', currency : 'VND'}); // convert to VND
+
+            $('.sum-price').text(x.replace('VND','VNĐ'));
+        }
+
         $(function () {
             /*------------------------------------------
              --------------------------------------------
@@ -659,33 +737,100 @@
                 //     'cart_id': cart_id,
                 //     'product_qty': product_qty,
                 // }// chua phai json format
-                let url = '{{route('cart.destroy', ':id')}}';
-                url = url.replace(':id', cart_id);
-                console.log(url);
-                $.ajax({
-                    method: "DELETE",
-                    url: url,
-                    success: (response)=>{
-                        if(response.code === 3){
-                            window.location.reload();
-                            // Swal.fire(
-                            //     '',
-                            //     response.status,
-                            //     'success'
-                            // );
+                if(!confirm("Bạn có muốn xóa sản phẩm đang chọn?")){
+                    return false;
+                } // để ngăn việc delete nếu ấn cancel
 
-                            // $('#qty-cart').html(response.count);
-                            // $(e.target).closest('tr').attr('data-id').remove();
-                        }
-                        alert(response.status);
-                    },
-                    error: (jqXHR, textStatus)=> {
-                        // alert( "Request failed: " + textStatus );
-                        // dùng cái dưới nếu xảy ra lỗi
-                        alert( "Request failed: " + jqXHR.responseText );
-                    }
-                })
+                deleteProductAwayCart(cart_id);
             });
+
+            // cập nhật số lượng
+            $('.product_qty').on('change', (e) => {
+                let cart_id = $(e.target).closest('tr').attr('data-id');
+                let qty = $(e.target).val(); // phair dung e.target
+                // if input value is changed, run the ajax call here
+                // console.log(qty); //lay dc
+                // console.log(cart_id);
+                let url = '{{route('cart.update', ':id')}}';
+                url = url.replace(':id', cart_id);
+                let data = {
+                    'product_qty': qty,
+                }// chua phai json format
+
+                if(qty <= 0){
+                    if(!confirm("Bạn có muốn xóa sản phẩm đang chọn?")){
+                        window.location.reload();
+                        return false;
+                    } // để ngăn việc delete nếu ấn cancel
+                    deleteProductAwayCart(cart_id);
+                }else{
+                    $.ajax({
+                        method: "PUT",
+                        url: url,
+                        data: {
+                            'product_qty': qty,
+                        },
+                        success: function (response) {
+                            // then on ajax success, display the results from your backend
+                            if(response.code === 1){
+                                $(e.target).val(response.qty); // cập nhật lại giá trị
+
+                                // thay đổi lại giá tổng
+                                calculatePriceByCheckbox(); // thành công
+                            }else{
+                                alert(response.status);
+                            }
+                        },
+                        error: (jqXHR, textStatus)=> {
+                            // alert( "Request failed: " + textStatus );
+                            // dùng cái dưới nếu xảy ra lỗi
+                            alert( "Request failed: " + jqXHR.responseText );
+                        }
+                    })
+                }
+            })
+
+            // change price
+            // var start_price = parseInt($('.sum-price').attr('data-original'));
+
+            $("input[name='is_checked']").click(function(){
+                calculatePriceByCheckbox();
+            });
+
+            // var originalPrice = +$('.sum-price').html();
+            // $("input[name='is_checked']").click(function() {
+            //     var priceTotal = 0;
+            //     $("input[name='is_checked']:checked").each(()=> {
+            //         var price = $(this).closest('tr').find('var').html(); // get value price
+            //         price = price.replace(/\./g,'').replace(' VNĐ', '');
+            //         priceTotal += parseInt(price);
+            //
+            //         console.log(priceTotal);
+            //     });
+            //     $('.sum-price').html(priceTotal);
+            // });
+
+            // click all and clear checkbox
+            // $(".check_all").on("click", function(){
+            //     if ($(this).prop('checked')) {
+            //         $(".is_checked").each(function(){
+            //             $(this).attr("checked", true);
+            //         });
+            //     } else {
+            //         $(".is_checked").each(function(){
+            //             $(this).attr("checked", false);
+            //         });
+            //     }
+            // });
+
+            // $(".is_checked").each(function(){
+            //     if($(this).is(":checked") === true){
+            //         $('check_all').attr("checked", true);
+            //     }
+            // });
+
+            // Mai bổ sung cái giảm tiền vận chuyển tăng theo trên dưới 100k tăng giảm là ok cái giỏ hàng r
+
         });
     </script>
 

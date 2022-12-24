@@ -33,11 +33,11 @@ class HomeController extends Controller
 //        $list_random = ['trending','create_at','category_id','brand'];
 //        $key = array_rand($list_random);
 //        $value = $list_random[$key];
-        $products_recommend = Product::paginate(6)->onEachSide(1);
+        $products_recommend = Product::paginate(6)->onEachSide(1); // khi chạy vòng for khi gọi 1 lần sẽ giảm 1 lenghth xuống
 
         if ($request->ajax()) {
+//            $html = '';
             $html = '<div class="col-md-12"><div class="row">';
-
             foreach ($products_recommend as $product) {
                 $html .= '<div class="col-md-2 col-sm-3 col-xs-6"><div class="product"><div class="product-img">';
                 if($product->productImages->count() > 0)
@@ -47,17 +47,18 @@ class HomeController extends Controller
 
                 $html .= '<div class="product-label"><span class="new">NEW</span></div></div><div class="product-body">';
                 $html .= '<p class="product-category">'.$product->category->name.'</p>';
-                $html .= '<h3 class="product-name"><a href="#">'.$product->name.'</a></h3>';
+                $html .= '<h3 class="product-name"><a href="'.url('/category/'.$product->category->slug.'/'.$product->id).'">'.$product->name.'</a></h3>';
                 $html .= '<div class="product-rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>';
                 $html .= '<div class="product-btns">';
                 $html .= '<h4 class="product-price">'.number_format($product->selling_price, 0, '', '.').'VNĐ<br>';
                 $html .= '<del class="product-old-price">'.number_format($product->original_price, 0, '', '.').'VNĐ</del></h4></div></div>';
-                $html .= '<div class="add-to-cart"><button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> Add to cart</button></div></div></div>';
+//                $html .= '<div class="add-to-cart"><button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> Add to cart</button></div></div></div>';
+                $html .= '</div></div>';
             }
 
             $html .= '</div></div>';
 
-            return $html;
+            return response()->json(['data'=>$html, 'count_data'=> count($products_recommend)]);
         }
         if (Auth::check()){
             $user = Auth::user();
@@ -66,7 +67,7 @@ class HomeController extends Controller
                 event(new Registered($user)); // gọi lại hàm send
                 return redirect()->route('verification.notice'); // chạy dc nếu tự dưng ng dùng lỡ quay lại trc
             }
-            
+
             $seller = Seller::where('user_id',$user->id)->first();
             return view('home',compact('user','seller', 'product_limit'));
         }

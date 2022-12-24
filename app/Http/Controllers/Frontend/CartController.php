@@ -112,11 +112,19 @@ class CartController extends Controller
      *
      * @param  \Illuminate\Http\Request  $request
      * @param  \App\Models\Cart  $cart
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function update(Request $request, Cart $cart)
+    public function update(Request $request, $id)
     {
         //
+        $product_qty = $request->input('product_qty');
+        $cart =  Cart::where(['id'=> $id]);
+        if($cart){
+            $cart->update(['qty'=>$product_qty]); // override lun
+            return response()->json(['code' => 1, 'status'=> "Giỏ hàng đã cập nhật", 'qty'=>$product_qty]);
+        }
+
+        return response()->json(['status'=>'Sản phẩm trong kho đã hết']);
     }
 
     /**
@@ -131,7 +139,7 @@ class CartController extends Controller
         $cart = Cart::where('id',$id)->first();
         Cart::where('id',$id)->delete();
 
-//        $count_cart = Cart::where('user_id', Auth::user()->id)->count();
+        // $count_cart = Cart::where('user_id', Auth::user()->id)->count();
         return response()->json(['code' => 3,'status'=>'Đã xóa '. $cart->products->name .' khỏi giỏ hàng']);
 
     }

@@ -59,9 +59,9 @@
                                                 </h4>
                                             </div>
                                         </div>
-                                        <div class="add-to-cart">
-                                            <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> Add to cart</button>
-                                        </div>
+{{--                                        <div class="add-to-cart">--}}
+{{--                                            <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> Add to cart</button>--}}
+{{--                                        </div>--}}
                                     </div>
                                      <!-- /product -->
                                 @empty
@@ -161,7 +161,7 @@
                                         </div>
                                         <div class="product-body">
                                             <p class="product-category">{{$product->category->name}}</p>
-                                            <h3 class="product-name"><a href="#">{{$product->name}}</a></h3>
+                                            <h3 class="product-name"><a href="{{url('/category/'.$product->category->slug.'/'.$product->id)}}">{{$product->name}}</a></h3>
 
                                             <div class="product-rating">
                                                 <i class="fa fa-star"></i>
@@ -176,9 +176,9 @@
                                                 </h4>
                                             </div>
                                         </div>
-                                        <div class="add-to-cart">
-                                            <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> Add to cart</button>
-                                        </div>
+{{--                                        <div class="add-to-cart">--}}
+{{--                                            <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> Add to cart</button>--}}
+{{--                                        </div>--}}
                                     </div>
                                     <!-- /product -->
                                 @empty
@@ -259,8 +259,7 @@
 
 <!-- SECTION Gợi ý hôm nay -->
 <div class="section">
-
-    <!-- container -->
+    <!-- container  -->
     <div class="container">
         <!-- row -->
         <div class="row">
@@ -274,60 +273,15 @@
                 </div>
             </div>
             <!-- /section title -->
-            <div id="product-more">
 
-
-            </div>
             <!-- Products tab & slick -->
-            <div class="col-md-12">
-                <div class="row" id="product-more">
-                    @forelse($products->random()->get() as $product)
-                        <!-- product -->
-                        <div class="col-md-2">
-                            <div class="product">
-                                <div class="product-img">
-                                    @if($product->productImages->count() > 0)
-                                        <img src="{{url(($product->productImages[0]->image != null) ? $product->productImages[0]->image : '/img/giftbox.png')}}" alt="">
-                                    @else
-                                        <img src="{{url('/img/giftbox.png')}}" alt="">
-                                    @endif
-                                    <div class="product-label">
-                                        <span class="sale">-30%</span>
-                                        <span class="new">NEW</span>
-                                    </div>
-                                </div>
-                                <div class="product-body">
-                                    <p class="product-category">{{$product->category->name}}</p>
-                                    <h3 class="product-name"><a href="#">{{$product->name}}</a></h3>
-
-                                    <div class="product-rating">
-                                        <i class="fa fa-star"></i>
-                                        <i class="fa fa-star"></i>
-                                        <i class="fa fa-star"></i>
-                                        <i class="fa fa-star"></i>
-                                        <i class="fa fa-star"></i>
-                                    </div>
-                                    <div class="product-btns">
-                                        <h4 class="product-price">{{number_format($product->selling_price, 0, '', '.')}} VNĐ <br>
-                                            <del class="product-old-price">{{number_format($product->original_price, 0, '', '.')}} VNĐ</del>
-                                        </h4>
-                                    </div>
-                                </div>
-                                <div class="add-to-cart">
-                                    <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> Add to cart</button>
-                                </div>
-                            </div>
-                        </div>
-
-                    <!-- /product -->
-                    @empty
-                        <div class="product">Không có sản phẩm nào</div>
-                    @endforelse
-                </div>
+            <div id="product-more">
+                <!-- Ajax here -->
             </div>
             <!-- /Products tab & slick -->
         </div>
         <!-- /row -->
+
         <div class="col-md-12">
             <div class="hot-deal">
 {{--                <a type="button" class="primary-btn cta-btn" href="#">Xem thêm</a>--}}
@@ -359,14 +313,14 @@
                 $('#load-more').text('Đang tải...');
             }
         })
-            .done(function(data) {
-                if(data.length == 0) {
+            .done(function(response) {
+                if(response.count_data === 0) {
                     $('.invisible').removeClass('invisible');
                     $('#load-more').hide();
                     return;
                 } else {
                     $('#load-more').text('Xem thêm...');
-                    $('#product-more').append(data);
+                    $('#product-more').append(response.data);
                 }
             })
             .fail(function(jqXHR, ajaxOptions, thrownError) {
