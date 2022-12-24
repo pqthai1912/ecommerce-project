@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Models\Attribute;
 use App\Models\Cart;
 use App\Models\Product;
 use Illuminate\Http\Request;
@@ -13,11 +14,13 @@ class CartController extends Controller
     /**
      * Display a listing of the resource.
      *
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
      */
     public function index()
     {
-        //
+        $carts = Cart::where('user_id',Auth::user()->id)->get();
+
+        return view('frontend.cart', compact('carts'));
     }
 
     /**
@@ -74,7 +77,7 @@ class CartController extends Controller
 
                 $count_cart = Cart::where('user_id', Auth::user()->id)->count();
 
-                return response()->json(['code' => 3,'status'=> $prod_check->name. " đã thêm vào giỏ hàng",'count'=>$count_cart]);
+                return response()->json(['code' => 3, 'status'=> $prod_check->name. " đã thêm vào giỏ hàng", 'count'=>$count_cart]);
             }
         }
         else{
@@ -120,10 +123,16 @@ class CartController extends Controller
      * Remove the specified resource from storage.
      *
      * @param  \App\Models\Cart  $cart
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function destroy(Cart $cart)
+    public function destroy($id)
     {
         //
+        $cart = Cart::where('id',$id)->first();
+        Cart::where('id',$id)->delete();
+
+//        $count_cart = Cart::where('user_id', Auth::user()->id)->count();
+        return response()->json(['code' => 3,'status'=>'Đã xóa '. $cart->products->name .' khỏi giỏ hàng']);
+
     }
 }

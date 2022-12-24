@@ -21,10 +21,10 @@ class Cart extends Model
         return $this->belongsTo(User::class, 'user_id', 'id');
     }
 
-    // 1 gio hang co nhiu sp
-//    public function products()
-//    {
-//        return $this->hasMany(Product::class, 'product_id', 'id');
-//    }
+    // gio hang thuộc sản phẩm
+    public function products()
+    {
+        return $this->belongsTo(Product::class, 'product_id', 'id');
+    }
 
 }

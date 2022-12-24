@@ -26,6 +26,7 @@
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script> --}}
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <!-- Bootstrap -->
     @stack('styles')
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
@@ -121,7 +122,7 @@
                                     </ul>
                                 @else
                                     <div>
-                                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
+                                        <a href="{{route('cart.index')}}">
                                             <i class="fa fa-shopping-cart"></i>
                                             <span>Giỏ hàng</span>
                                             <div id="qty-cart" class="qty">{{App\Models\Cart::where('user_id', Auth::user()->id)->count()}}</div>

@@ -49,7 +49,8 @@ Route::get('/home', [HomeController::class, 'index'])->name('home');
 Route::get('/category/{cate_slug}/{prod_slug}',[FrontendController::class, 'productView']);
 
 // https://localhost/ecommerce/public/cart
-Route::resource('cart',CartController::class);
+//Route::resource('cart',CartController::class);
+Route::post('cart', [CartController::class, 'store'])->name('cart.store');
 
 Auth::routes(['verify' => true]);
 
@@ -59,6 +60,10 @@ Route::middleware(['auth','user-access:user','verified'])->group(function(){
     Route::post('register-seller', [RegisterStoreController::class, 'addNewSeller'])->name('sellerFormAdd');
 //    Route::get('/home', [HomeController::class, 'index'])->name('home');
 
+    // https://localhost/ecommerce/public/cart
+    Route::get('cart', [CartController::class, 'index'])->name('cart.index');
+    Route::put('cart/{cart}', [CartController::class, 'update'])->name('cart.update');
+    Route::delete('cart/{cart}', [CartController::class, 'destroy'])->name('cart.destroy');
 });
 
 // route seller
@@ -72,9 +77,9 @@ Route::group(['prefix' => 'seller'], function() {
         // https://localhost/ecommerce/public/seller/productSeller
         Route::resource('productSeller', ProductsSellerController::class);
 
-        Route::get('product-image/{product_image_id}/delete',[ProductImageSellerController::class, 'destroyImage'])->name('productSellerImageDel');
-        Route::post('product/product-color/{prod_color_id}',[ProductColorSellerController::class, 'updateProdColorQty'])->name('productSellerColorEdit');
-        Route::get('product/product-color/{prod_color_id}/delete',[ProductColorSellerController::class, 'deleteProdColor'])->name('productSellerColorDel');
+//        Route::get('product-image/{product_image_id}/delete',[ProductImageSellerController::class, 'destroyImage'])->name('productSellerImageDel');
+//        Route::post('product/product-color/{prod_color_id}',[ProductColorSellerController::class, 'updateProdColorQty'])->name('productSellerColorEdit');
+//        Route::get('product/product-color/{prod_color_id}/delete',[ProductColorSellerController::class, 'deleteProdColor'])->name('productSellerColorDel');
     });
 });
 

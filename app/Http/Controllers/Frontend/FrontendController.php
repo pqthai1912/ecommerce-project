@@ -18,13 +18,15 @@ class FrontendController extends Controller
             if(Product::where('id', $prod_id)->exists()){
                 $product = Product::where('id', $prod_id)->first();
 
+                $attributes_name = [];
                 $attributes = json_decode($product->attributes ?? ''); // lấy thuộc tính của sản phẩm này
 
-                $attributes_name = [];
-                foreach ($attributes as $attr){
-                    $attributes_filter = Attribute::where(['id'=>$attr,'status' => '1'])->get();
-                    if($attributes_filter){
-                        $attributes_name[] = $attributes_filter[0]->name;
+                if($attributes != ''){
+                    foreach ($attributes as $attr){
+                        $attributes_filter = Attribute::where(['id'=>$attr,'status' => '1'])->get();
+                        if($attributes_filter){
+                            $attributes_name[] = $attributes_filter[0]->name;
+                        }
                     }
                 }
                 return view('frontend.detailProduct',compact('product','attributes_name','attributes'));

@@ -86,15 +86,16 @@ class ProductsController extends Controller
         $attributes = json_decode($product->attributes ?? '');
 
         $attributes_name = [];
-        foreach ($attributes as $attr){
-            $attributes_filter = Attribute::where(['id'=>$attr,'status' => '1'])->get();
-            if($attributes_filter){
-                $attributes_name[] = $attributes_filter[0]->name;
-            }
+
+        if($attributes != ''){
+            foreach ($attributes as $attr){
+                $attributes_filter = Attribute::where(['id'=>$attr,'status' => '1'])->get();
+                if($attributes_filter){
+                    $attributes_name[] = $attributes_filter[0]->name;
+                }
 //            dd($attributes_filter[0]->name);
+            }
         }
-
-
 
         return view('admin.products.showProduct',compact('product', 'attributes','attributes_name'));
     }
