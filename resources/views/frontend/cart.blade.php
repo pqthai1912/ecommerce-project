@@ -113,29 +113,31 @@
                                                 <aside class="col-lg-3 col-sm-4 bill-cart">
                                                     <div class="card mb-3">
                                                         <div class="card-body">
-                                                            <h3>Bill</h3>
+                                                            <h3></h3>
                                                         </div> <!-- card-body.// -->
                                                     </div> <!-- card.// -->
                                                     <div class="card">
                                                         <div class="card-body">
                                                             <dl class="dlist-align">
-                                                                <dt>Tổng cộng:</dt>
+                                                                <dt class="text-secondary">Tạm tính:</dt>
 {{--                                                                {{number_format($total, 0, '', '.')}}--}}
                                                                 <dd class="text-right sum-price" data-original="0">0 VNĐ</dd>
                                                             </dl>
-                                                            <dl class="dlist-align">
-                                                                <dt>Giảm giá:</dt>
-                                                                <dd class="text-right text-sale">- 10.00</dd>
-                                                            </dl>
+{{--                                                            <dl class="dlist-align">--}}
+{{--                                                                <dt>Giảm giá:</dt>--}}
+{{--                                                                <dd class="text-right text-sale">- 10.00</dd>--}}
+{{--                                                            </dl>--}}
                                                             <hr style="background-color: rgb(196, 195, 195); height: 1px; border: none;">
                                                             <dl class="dlist-align">
-                                                                <dt>Tổng tiền:</dt>
-                                                                <dd class="text-right text-dark b"><strong>$59.97</strong></dd>
+                                                                <dt class="text-secondary">Tổng tiền:</dt>
+                                                                <dd class="text-right text-dark b sum-price" data-original="0" style="font-weight: bold;">0 VNĐ</dd>
                                                             </dl>
-                                                            <p class="text-center mb-3">
-                                                                <img src="{{url('/img/payments.png')}}" height="26">
-                                                            </p>
-                                                            <a href="#" class="btn btn-success btn-block">Xác nhận</a>
+{{--                                                            <p class="text-center mb-3">--}}
+{{--                                                                <img src="{{url('/img/payments.png')}}" height="26">--}}
+{{--                                                            </p>--}}
+                                                            @if($carts->count() > 0)
+                                                                <a href="#" class="btn btn-danger btn-block disabled" id="payment">Đi tới thanh toán</a>
+                                                            @endif
                                                         </div> <!-- card-body.// -->
                                                     </div> <!-- card.// -->
                                                 </aside> <!-- col.// -->
@@ -689,10 +691,12 @@
             if(isChecked) {
                 $('input[name="is_checked"]').each(function() {
                     this.checked = true;
+                    $('#payment').addClass('disabled');
                 });
             } else {
                 $('input[name="is_checked"]').each(function() {
                     this.checked = false;
+                    $('#payment').removeClass('disabled');
                 });
             }
             calculatePriceByCheckbox();
@@ -701,14 +705,21 @@
         function calculatePriceByCheckbox(){
             var amountToAdd = 0; //reset value
             // check each button to see if it has a clicked state.
+            var checked = false;
             $("input[name='is_checked']").each(function() {
                 if($(this).is(":checked")){
                     // cần tìm số lượng
                     var qty = $(this).closest('tr').find("input[name='qty']").val();
                     // console.log(qty);
                     amountToAdd += parseInt($(this).attr('data-price')) * parseInt(qty); // cộng dồn value
+                    $('#payment').removeClass('disabled');
+                    checked = true;
                 }
             });
+
+            if(!checked){
+                $('#payment').addClass('disabled');
+            }
 
             var x = parseInt(amountToAdd+start_price);
             x = x.toLocaleString('it-IT', {style : 'currency', currency : 'VND'}); // convert to VND
@@ -797,40 +808,26 @@
                 calculatePriceByCheckbox();
             });
 
-            // var originalPrice = +$('.sum-price').html();
-            // $("input[name='is_checked']").click(function() {
-            //     var priceTotal = 0;
-            //     $("input[name='is_checked']:checked").each(()=> {
-            //         var price = $(this).closest('tr').find('var').html(); // get value price
-            //         price = price.replace(/\./g,'').replace(' VNĐ', '');
-            //         priceTotal += parseInt(price);
             //
-            //         console.log(priceTotal);
-            //     });
-            //     $('.sum-price').html(priceTotal);
-            // });
-
-            // click all and clear checkbox
-            // $(".check_all").on("click", function(){
-            //     if ($(this).prop('checked')) {
-            //         $(".is_checked").each(function(){
-            //             $(this).attr("checked", true);
-            //         });
-            //     } else {
-            //         $(".is_checked").each(function(){
-            //             $(this).attr("checked", false);
-            //         });
-            //     }
-            // });
-
-            // $(".is_checked").each(function(){
-            //     if($(this).is(":checked") === true){
-            //         $('check_all').attr("checked", true);
-            //     }
-            // });
-
-            // Mai bổ sung cái giảm tiền vận chuyển tăng theo trên dưới 100k tăng giảm là ok cái giỏ hàng r
-
+            $('#payment').on('click', (e)=>{
+                e.preventDefault();
+                var prod_checked = [];
+                $("input[name='is_checked']").each(function() {
+                    if($(this).is(":checked")){
+                       prod_checked.push($(this).closest('tr').attr('data-id')); // lay id of tr
+                    }
+                });
+                // console.log(prod_checked)
+                // neu checkbox dc click it nhat 1 sp
+                if(prod_checked.length > 0){
+                    var prod_checked_enc =encodeURIComponent(JSON.stringify(prod_checked));
+                    var url = '{{route('checkout.index', ':cart')}}';
+                    url = url.replace(':cart', prod_checked_enc);
+                    window.location.href = url;
+                    // console.log(prod_checked_enc)
+                    // console.log(url)
+                }
+            })
         });
     </script>
 

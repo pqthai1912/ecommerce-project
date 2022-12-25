@@ -14,9 +14,8 @@ use App\Http\Controllers\Admin\SizeController;
 use App\Http\Controllers\Admin\UsersController;
 use App\Http\Controllers\Admin\VolumeController;
 use App\Http\Controllers\Frontend\CartController;
+use App\Http\Controllers\Frontend\CheckoutController;
 use App\Http\Controllers\Frontend\FrontendController;
-use App\Http\Controllers\Seller\ProductColorSellerController;
-use App\Http\Controllers\Seller\ProductImageSellerController;
 use App\Http\Controllers\Seller\ProductsSellerController;
 use App\Http\Controllers\ChangePasswordController;
 use App\Http\Controllers\FacebookController;
@@ -46,7 +45,7 @@ Route::get('/', function () {
 
 // route user
 Route::get('/home', [HomeController::class, 'index'])->name('home');
-Route::get('/category/{cate_slug}/{prod_slug}',[FrontendController::class, 'productView']);
+Route::get('/category/{cate_slug}/{prod_slug}', [FrontendController::class, 'productView']);
 
 // https://localhost/ecommerce/public/cart
 //Route::resource('cart',CartController::class);
@@ -55,7 +54,7 @@ Route::post('cart', [CartController::class, 'store'])->name('cart.store');
 Auth::routes(['verify' => true]);
 
 // user nhưng chỉ client vào dc
-Route::middleware(['auth','user-access:user','verified'])->group(function(){
+Route::middleware(['auth', 'user-access:user', 'verified'])->group(function () {
     Route::get('register-seller', [RegisterStoreController::class, 'registerForm'])->name('sellerForm');
     Route::post('register-seller', [RegisterStoreController::class, 'addNewSeller'])->name('sellerFormAdd');
 //    Route::get('/home', [HomeController::class, 'index'])->name('home');
@@ -64,11 +63,15 @@ Route::middleware(['auth','user-access:user','verified'])->group(function(){
     Route::get('cart', [CartController::class, 'index'])->name('cart.index');
     Route::put('cart/{cart}', [CartController::class, 'update'])->name('cart.update');
     Route::delete('cart/{cart}', [CartController::class, 'destroy'])->name('cart.destroy');
+
+    // https://localhost/ecommerce/public/checkout
+    Route::get('checkout/{cart}', [CheckoutController::class, 'index'])->name('checkout.index');
+
 });
 
 // route seller
-Route::group(['prefix' => 'seller'], function() {
-    Route::middleware(['auth','user-access:seller', 'seller-access','verified'])->group(function(){
+Route::group(['prefix' => 'seller'], function () {
+    Route::middleware(['auth', 'user-access:seller', 'seller-access', 'verified'])->group(function () {
         Route::get('{name?}', [HomeController::class, 'sellerHome'])
             ->where('name', 'dashboard')
             ->name('sellerHome'); // default seller URL
@@ -84,8 +87,8 @@ Route::group(['prefix' => 'seller'], function() {
 });
 
 // route admin
-Route::group(['prefix' => 'admin'], function() {
-    Route::middleware(['auth','user-access:admin','verified'])->group(function(){
+Route::group(['prefix' => 'admin'], function () {
+    Route::middleware(['auth', 'user-access:admin', 'verified'])->group(function () {
         Route::get('{name?}', [HomeController::class, 'adminHome'])
             ->where('name', 'dashboard')
             ->name('dashboard'); // default admin URL
@@ -102,15 +105,15 @@ Route::group(['prefix' => 'admin'], function() {
         // "admin::admin.area.index"
         // https://localhost/ecommerce/public/admin/product
         Route::resource('product', ProductsController::class);
-        Route::get('product-image/{product_image_id}/delete',[ProductImageController::class, 'destroyImage'])->name('productImageDel');
+        Route::get('product-image/{product_image_id}/delete', [ProductImageController::class, 'destroyImage'])->name('productImageDel');
 //        Route::post('product/product-color/{prod_color_id}',[ProductColorController::class, 'updateProdColorQty'])->name('productColorEdit');
 //        Route::get('product/product-color/{prod_color_id}/delete',[ProductColorController::class, 'deleteProdColor'])->name('productColorDel');
 
 
         // "admin::admin.area.index"
         // https://localhost/ecommerce/public/admin/attribute
-        Route::group(['prefix' => 'attribute'], function() {
-            Route::get('/',[AttributeController::class, 'index'])->name('attribute');
+        Route::group(['prefix' => 'attribute'], function () {
+            Route::get('/', [AttributeController::class, 'index'])->name('attribute');
             Route::resource('color', ColorsController::class); // màu sắc
             Route::resource('dimension', DimensionController::class); // kích thước đồ đạc
             Route::resource('size', SizeController::class); // kích cỡ quần áo
@@ -128,23 +131,23 @@ Route::group(['prefix' => 'admin'], function() {
 
         // "admin::admin.area.index"
         // https://localhost/ecommerce/public/admin/profile
-        Route::get('profile',[ProfileController::class, 'index'])->name('profileAdmin');
-        Route::post('profile',[ProfileController::class, 'updateAdminDetail'])->name('profileAdminEdit');
+        Route::get('profile', [ProfileController::class, 'index'])->name('profileAdmin');
+        Route::post('profile', [ProfileController::class, 'updateAdminDetail'])->name('profileAdminEdit');
 
         // "admin::admin.area.index"
         // https://localhost/ecommerce/public/admin/change-password
-        Route::get('change-password',[ChangePasswordController::class, 'changePassword'])->name('changePwdAdmin');
-        Route::post('change-password',[ChangePasswordController::class, 'updatePassword'])->name('changePwdAdminEdit');
+        Route::get('change-password', [ChangePasswordController::class, 'changePassword'])->name('changePwdAdmin');
+        Route::post('change-password', [ChangePasswordController::class, 'updatePassword'])->name('changePwdAdminEdit');
     });
 
 });
 
-Route::controller(FacebookController::class)->group(function(){
+Route::controller(FacebookController::class)->group(function () {
     Route::get('auth/facebook', 'redirectToFacebook')->name('auth.facebook');
     Route::get('auth/facebook/callback', 'handleFacebookCallback');
 });
 
-Route::controller(GoogleController::class)->group(function(){
+Route::controller(GoogleController::class)->group(function () {
     Route::get('auth/google', 'redirectToGoogle')->name('auth.google');
     Route::get('auth/google/callback', 'handleGoogleCallback');
 });
