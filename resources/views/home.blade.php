@@ -54,8 +54,8 @@
                                                 <i class="fa fa-star"></i>
                                             </div>
                                             <div class="product-btns">
-                                                <h4 class="product-price">{{number_format($product->selling_price, 0, '', '.')}} VNĐ <br>
-                                                    <del class="product-old-price">{{number_format($product->original_price, 0, '', '.')}} VNĐ</del>
+                                                <h4 class="product-price">{{number_format($product->selling_price, 0, '', '.')}}đ <br>
+                                                    <del class="product-old-price">{{number_format($product->original_price, 0, '', '.')}}đ</del>
                                                 </h4>
                                             </div>
                                         </div>
@@ -171,8 +171,8 @@
                                                 <i class="fa fa-star"></i>
                                             </div>
                                             <div class="product-btns">
-                                                <h4 class="product-price">{{number_format($product->selling_price, 0, '', '.')}} VNĐ <br>
-                                                    <del class="product-old-price">{{number_format($product->original_price, 0, '', '.')}} VNĐ</del>
+                                                <h4 class="product-price">{{number_format($product->selling_price, 0, '', '.')}}đ <br>
+                                                    <del class="product-old-price">{{number_format($product->original_price, 0, '', '.')}}đ</del>
                                                 </h4>
                                             </div>
                                         </div>

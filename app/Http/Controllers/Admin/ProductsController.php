@@ -31,6 +31,9 @@ class ProductsController extends Controller
 
             return Datatables::of($data)
                 ->addIndexColumn() // đánh số tự động từ 1
+                ->addColumn('selling_price', function($row){
+                    return number_format($row->selling_price, 0, '', '.').'đ';
+                })
                 ->addColumn('category_id', function($row){
                     return $row->category->name;
                 })
@@ -45,7 +48,7 @@ class ProductsController extends Controller
                     return $btn.'<a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Delete" class="btn btn-danger btn-sm deleteProduct">Xóa</a>'; //dùng id này để xóa
 
                 })
-                ->rawColumns(['category_id','seller_id','action'])
+                ->rawColumns(['selling_price','category_id','seller_id','action'])
                 ->make();
         }
         return view('admin.products.index');
@@ -159,8 +162,6 @@ class ProductsController extends Controller
                 }
             }
 
-
-            // lầm cách nào để click vào thì cập nhật ngay???, à nhớ r có cái thuộc tính hỗ trợ ajax
             return redirect()->back()->with('success', 'Cập nhật sản phẩm thành công!');
 
         }else{

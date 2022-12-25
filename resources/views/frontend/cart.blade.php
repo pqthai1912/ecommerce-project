@@ -7,7 +7,7 @@
         <div class="container">
             <ul class="nav nav-tabs">
                 <li class="active"><a class="cart-menu" data-toggle="tab" href="#cart">Giỏ hàng <span>
-                            ({{App\Models\Cart::where('user_id', Auth::user()->id)->count()}})
+                            ({{App\Models\Cart::where(['user_id'=>Auth::user()->id, 'is_ordered'=> 0])->count()}})
                         </span></a></li>
                 <li class="pending"><a data-toggle="tab" href="#pending">Chờ xác nhận <span>(1)</span></a></li>
                 <li><a data-toggle="tab" href="#approved">Đã xác nhận <span>(9)</span></a></li>
@@ -70,11 +70,12 @@
                                                                                                 $chosen_attr = json_decode($cart->chosen_attribute);
                                                                                             @endphp
                                                                                             @if(in_array($attribute->id,$chosen_attr))
+                                                                                                {{ $loop->first ? '' : '/' }}
                                                                                                 @if($attribute->name === 'color')
-                                                                                                    <i class='fa fa-paint-brush' style='font-size:12px;color:{{$attribute->value}};' aria-hidden='true'></i> /
+                                                                                                    <i class='fa fa-paint-brush' style='font-size:12px;color:{{$attribute->value}};' aria-hidden='true'></i>
                                                                                                 @else
                                                                                                     <span>
-                                                                                                        {!! $attribute->value !!} /
+                                                                                                        {!! $attribute->value !!}
                                                                                                     </span>
                                                                                                 @endif
                                                                                             @endif
@@ -93,8 +94,8 @@
                                                                     </td>
                                                                     <td>
                                                                         <div class="price-wrap">
-                                                                            <var class="price cart-price" >{{number_format($cart->products->selling_price, 0, '', '.')}} VNĐ</var> <br>
-                                                                            <del class="text-muted">{{number_format($cart->products->original_price, 0, '', '.')}} VNĐ</del>
+                                                                            <var class="price cart-price" >{{number_format($cart->products->selling_price, 0, '', '.')}}đ</var> <br>
+                                                                            <del class="text-muted">{{number_format($cart->products->original_price, 0, '', '.')}}đ</del>
                                                                         </div> <!-- price-wrap .// -->
                                                                     </td>
                                                                     <td class="text-right d-none d-md-block">
@@ -121,7 +122,7 @@
                                                             <dl class="dlist-align">
                                                                 <dt class="text-secondary">Tạm tính:</dt>
 {{--                                                                {{number_format($total, 0, '', '.')}}--}}
-                                                                <dd class="text-right sum-price" data-original="0">0 VNĐ</dd>
+                                                                <dd class="text-right sum-price" data-original="0">0đ</dd>
                                                             </dl>
 {{--                                                            <dl class="dlist-align">--}}
 {{--                                                                <dt>Giảm giá:</dt>--}}
@@ -130,7 +131,7 @@
                                                             <hr style="background-color: rgb(196, 195, 195); height: 1px; border: none;">
                                                             <dl class="dlist-align">
                                                                 <dt class="text-secondary">Tổng tiền:</dt>
-                                                                <dd class="text-right text-dark b sum-price" data-original="0" style="font-weight: bold;">0 VNĐ</dd>
+                                                                <dd class="text-right text-dark b sum-price" data-original="0" style="font-weight: bold;">0đ</dd>
                                                             </dl>
 {{--                                                            <p class="text-center mb-3">--}}
 {{--                                                                <img src="{{url('/img/payments.png')}}" height="26">--}}
@@ -724,7 +725,7 @@
             var x = parseInt(amountToAdd+start_price);
             x = x.toLocaleString('it-IT', {style : 'currency', currency : 'VND'}); // convert to VND
 
-            $('.sum-price').text(x.replace('VND','VNĐ'));
+            $('.sum-price').text(x.replace('VND','đ').replace(/\u00a0/g, ""));
         }
 
         $(function () {

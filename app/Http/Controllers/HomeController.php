@@ -50,8 +50,8 @@ class HomeController extends Controller
                 $html .= '<h3 class="product-name"><a href="'.url('/category/'.$product->category->slug.'/'.$product->id).'">'.$product->name.'</a></h3>';
                 $html .= '<div class="product-rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>';
                 $html .= '<div class="product-btns">';
-                $html .= '<h4 class="product-price">'.number_format($product->selling_price, 0, '', '.').'VNĐ<br>';
-                $html .= '<del class="product-old-price">'.number_format($product->original_price, 0, '', '.').'VNĐ</del></h4></div></div>';
+                $html .= '<h4 class="product-price">'.number_format($product->selling_price, 0, '', '.').'đ<br>';
+                $html .= '<del class="product-old-price">'.number_format($product->original_price, 0, '', '.').'đ</del></h4></div></div>';
 //                $html .= '<div class="add-to-cart"><button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> Add to cart</button></div></div></div>';
                 $html .= '</div></div>';
             }

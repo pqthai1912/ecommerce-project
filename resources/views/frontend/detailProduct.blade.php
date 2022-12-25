@@ -97,7 +97,7 @@
                         <a class="review-link" href="#">10 Đánh giá</a>
                     </div>
                     <div>
-                        <h3 class="product-price">{{number_format($product->selling_price, 0, '', '.')}} VNĐ <del class="product-old-price">{{number_format($product->original_price, 0, '', '.')}} VNĐ</del></h3>
+                        <h3 class="product-price">{{number_format($product->selling_price, 0, '', '.')}}đ <del class="product-old-price">{{number_format($product->original_price, 0, '', '.')}}đ</del></h3>
                     </div>
                     <div>
                         <p>

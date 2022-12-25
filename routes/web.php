@@ -66,6 +66,7 @@ Route::middleware(['auth', 'user-access:user', 'verified'])->group(function () {
 
     // https://localhost/ecommerce/public/checkout
     Route::get('checkout/{cart}', [CheckoutController::class, 'index'])->name('checkout.index');
+    Route::post('checkout/{cart}', [CheckoutController::class, 'store'])->name('checkout.store');
 
 });
 

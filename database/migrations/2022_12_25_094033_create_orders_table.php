@@ -16,8 +16,7 @@ return new class extends Migration
 //        Schema::dropIfExists('orders');
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('user_id');
-            $table->unsignedBigInteger('product_id');
+            $table->json('carts');
             $table->string('name');
             $table->string('email');
             $table->string('phone');
@@ -28,8 +27,7 @@ return new class extends Migration
             $table->bigInteger('price');
             $table->timestamps();
 
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
-            $table->foreign('product_id')->references('id')->on('products')->onDelete('cascade');
+//            $table->foreign('card_id')->references('id')->on('carts')->onDelete('cascade');
         });
     }
 

@@ -68,8 +68,10 @@
 {{--                    </div>--}}
 {{--                    <p class="product-description">Suspendisse quos? Tempus cras iure temporibus? Eu laudantium cubilia sem sem! Repudiandae et! Massa senectus enim minim sociosqu delectus posuere.</p>--}}
                     <a href="#" class="text-danger mb-3">{{$product->category->name}} </a>
-                    <h4 class="price">Giá bán: <span>{{$product->selling_price}} VNĐ</span></h4>
-                    <h5 class="price">Giá gốc: {{$product->original_price}} VNĐ</h5>
+                    <h4 class="">
+                        Giá bán: <strong style="color: #DA4FD1;">{{number_format($product->selling_price, 0, '', '.'). 'đ'}}</strong>&nbsp;&nbsp;&nbsp;
+                        <del style="color: #6c757d;">{{number_format($product->original_price, 0, '', '.'). 'đ'}}</del>
+                    </h4>
 {{--                    <p class="vote"><strong>91%</strong> of buyers enjoyed this product! <strong>(87 votes)</strong></p>--}}
 {{--                    <h5 class="sizes">sizes:--}}
 {{--                        <span class="size" data-toggle="tooltip" title="small">s</span>--}}
