@@ -42,6 +42,7 @@ class FrontendController extends Controller
         }
     }
 
+    // hiển thị thông báo đặt hàng thành công
     public function order_submitted()
     {
         if($order_id = Session::get('order_id')){

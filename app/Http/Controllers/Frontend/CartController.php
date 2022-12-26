@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\Attribute;
 use App\Models\Cart;
+use App\Models\Order;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -20,7 +21,9 @@ class CartController extends Controller
     {
         $carts = Cart::where(['user_id'=>Auth::user()->id])->get();
 
-        return view('frontend.cart', compact('carts'));
+        $orders_wait = Order::where(['user_id'=>Auth::user()->id, 'status'=>'0'])->get();
+
+        return view('frontend.cart', compact('carts','orders_wait'));
     }
 
     /**

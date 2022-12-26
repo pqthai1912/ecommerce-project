@@ -18,7 +18,7 @@ class OrderItem extends Model
 
 
     // Item thuộc sản phẩm
-    public function product()
+    public function products()
     {
         return $this->belongsTo(Product::class, 'product_id', 'id');
     }
