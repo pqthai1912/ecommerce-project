@@ -18,7 +18,7 @@ class CartController extends Controller
      */
     public function index()
     {
-        $carts = Cart::where(['user_id'=>Auth::user()->id, 'is_ordered'=> 0])->get();
+        $carts = Cart::where(['user_id'=>Auth::user()->id])->get();
 
         return view('frontend.cart', compact('carts'));
     }

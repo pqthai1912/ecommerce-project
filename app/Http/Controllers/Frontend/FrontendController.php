@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\Attribute;
 use App\Models\Category;
+use App\Models\Order;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Session;
 
 class FrontendController extends Controller
 {
@@ -39,6 +41,23 @@ class FrontendController extends Controller
             return redirect()->route('home')->with('error','Loại sản phẩm này không tồn tại');
         }
     }
+
+    public function order_submitted()
+    {
+        if($order_id = Session::get('order_id')){
+            $order = Order::where('id', $order_id)->first();
+            return view('frontend.orderSubmitted', compact('order'));
+        }
+        // kiểm tra xem thanh toán = pth j, nếu có tham số trả về thì là do vnpay kích hoạt
+        if($_GET['vnp_TxnRef']){
+            // lưu lại giá trị here???
+            $order2 = Order::where('bill_id', $_GET['vnp_TxnRef']);
+            $order2->update(['payed'=>'1']); // cập nhật lại là đã thanh toán r
+            $order_payed = $order2->first();
+            return view('frontend.orderSubmitted', compact('order_payed'));
+        }
+        return redirect()->route('home');
+    }
 }
 
-// mai bổ sung thông tin lên chi tiết sản phẩm
+

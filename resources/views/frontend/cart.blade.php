@@ -7,7 +7,7 @@
         <div class="container">
             <ul class="nav nav-tabs">
                 <li class="active"><a class="cart-menu" data-toggle="tab" href="#cart">Giỏ hàng <span>
-                            ({{App\Models\Cart::where(['user_id'=>Auth::user()->id, 'is_ordered'=> 0])->count()}})
+                            ({{App\Models\Cart::where(['user_id'=>Auth::user()->id])->count()}})
                         </span></a></li>
                 <li class="pending"><a data-toggle="tab" href="#pending">Chờ xác nhận <span>(1)</span></a></li>
                 <li><a data-toggle="tab" href="#approved">Đã xác nhận <span>(9)</span></a></li>

@@ -125,7 +125,7 @@
                                         <a href="{{route('cart.index')}}">
                                             <i class="fa fa-shopping-cart"></i>
                                             <span>Giỏ hàng</span>
-                                            <div id="qty-cart" class="qty">{{App\Models\Cart::where(['user_id'=>Auth::user()->id, 'is_ordered'=> 0])->count()}}</div>
+                                            <div id="qty-cart" class="qty">{{App\Models\Cart::where(['user_id'=>Auth::user()->id])->count()}}</div>
                                         </a>
                                     </div>
                                     <ul class="header-links pull-right">

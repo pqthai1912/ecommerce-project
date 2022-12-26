@@ -19,7 +19,7 @@ return new class extends Migration
             $table->unsignedBigInteger('product_id');
             $table->integer('qty');
             $table->json('chosen_attribute');
-            $table->tinyInteger('is_ordered')->default('0');
+//            $table->tinyInteger('is_ordered')->default('0');
             $table->timestamps();
 
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');

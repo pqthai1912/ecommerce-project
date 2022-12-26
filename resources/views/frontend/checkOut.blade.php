@@ -158,40 +158,67 @@
                             <input type="radio" name="payment" id="payment-2" value="2">
                             <label for="payment-2">
                                 <span></span>
-                                Chuyển khoản
+                                Thanh toán online
                             </label>
                             <div class="caption">
-                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                                <div class="form-group">
+                                    <label for="bank_code">Ngân hàng</label>
+                                    <select name="bank_code" id="bank_code" class="form-control">
+                                        <option value="">Không chọn</option>
+                                        <option value="NCB"> Ngân hàng NCB</option>
+                                        <option value="AGRIBANK"> Ngân hàng Agribank</option>
+                                        <option value="SCB"> Ngân hàng SCB</option>
+                                        <option value="SACOMBANK">Ngân hàng SacomBank</option>
+                                        <option value="EXIMBANK"> Ngân hàng EximBank</option>
+                                        <option value="MSBANK"> Ngân hàng MSBANK</option>
+                                        <option value="NAMABANK"> Ngân hàng NamABank</option>
+                                        <option value="VNMART"> Vi dien tu VnMart</option>
+                                        <option value="VIETINBANK">Ngân hàng Vietinbank</option>
+                                        <option value="VIETCOMBANK"> Ngân hàng VCB</option>
+                                        <option value="HDBANK">Ngân hàng HDBank</option>
+                                        <option value="DONGABANK"> Ngân hàng Dong A</option>
+                                        <option value="TPBANK"> Ngân hàng TPBank</option>
+                                        <option value="OJB"> Ngân hàng OceanBank</option>
+                                        <option value="BIDV"> Ngân hàng BIDV</option>
+                                        <option value="TECHCOMBANK"> Ngân hàng Techcombank</option>
+                                        <option value="VPBANK"> Ngân hàng VPBank</option>
+                                        <option value="MBBANK"> Ngân hàng MBBank</option>
+                                        <option value="ACB"> Ngân hàng ACB</option>
+                                        <option value="OCB"> Ngân hàng OCB</option>
+                                        <option value="IVB"> Ngân hàng IVB</option>
+                                        <option value="VISA"> Thanh toan qua VISA/MASTER</option>
+                                    </select>
+                                </div>
                             </div>
                         </div>
-                        <div class="input-radio">
-                            <input type="radio" name="payment" id="payment-3" value="3">
-                            <label for="payment-3">
-                                <span></span>
-                                Ví Paypal
-                            </label>
-                            <div class="caption">
-                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-                            </div>
-                        </div>
+{{--                        <div class="input-radio">--}}
+{{--                            <input type="radio" name="payment" id="payment-3" value="3">--}}
+{{--                            <label for="payment-3">--}}
+{{--                                <span></span>--}}
+{{--                                Ví Paypal--}}
+{{--                            </label>--}}
+{{--                            <div class="caption">--}}
+{{--                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
                     </div>
                     <input type="checkbox" id="terms" required/>
                     <label for="terms">
                         <span></span>
                         Tôi đã đọc và chấp nhận <a href="#">các điều khoản</a>
                     </label>
-{{--                    <div class="input-checkbox">--}}
-{{--                        <label for="terms">--}}
-{{--                            <span></span>--}}
-{{--                            Cái này gây lỗi --}}
-{{--                        </label>--}}
-
-{{--                    </div>--}}
-                    <button id="order-product" type="submit" class="primary-btn" style="width: 100%;" >Đặt hàng</button>
+                    <button id="order-product" type="submit" class="primary-btn" style="width: 100%;" name="redirect">Đặt hàng</button>
                 </div>
                 <!-- /Order Details -->
 
             </form>
+
+{{--            <form action="{{url('/checkout/vnpay-payment')}}" method="post">--}}
+{{--                @csrf--}}
+{{--                <div>--}}
+{{--                    <button type="submit" class="primary-btn" style="width: 100%;" name="redirect">Thanh toán VNPAY</button>--}}
+{{--                </div>--}}
+{{--            </form>--}}
         </div>
         <!-- /row -->
     </div>
@@ -209,22 +236,20 @@
             }
         })
         $('input.billing_address_2').attr('value', address_2)
-        // reset bộ nhớ
-        localStorage.removeItem('address_2_saved', address_2);
     }
-    // if (district = localStorage.getItem('district')) {
-    //     $('select[name="calc_shipping_district"]').html(district)
-    //     $('select[name="calc_shipping_district"]').on('change', function() {
-    //         var target = $(this).children('option:selected')
-    //         target.attr('selected', '')
-    //         $('select[name="calc_shipping_district"] option').not(target).removeAttr('selected')
-    //         address_2 = target.text()
-    //         $('input.billing_address_2').attr('value', address_2)
-    //         district = $('select[name="calc_shipping_district"]').html()
-    //         localStorage.setItem('district', district)
-    //         localStorage.setItem('address_2_saved', address_2)
-    //     })
-    // }
+    if (district = localStorage.getItem('district')) {
+        $('select[name="calc_shipping_district"]').html(district)
+        $('select[name="calc_shipping_district"]').on('change', function() {
+            var target = $(this).children('option:selected')
+            target.attr('selected', '')
+            $('select[name="calc_shipping_district"] option').not(target).removeAttr('selected')
+            address_2 = target.text()
+            $('input.billing_address_2').attr('value', address_2)
+            district = $('select[name="calc_shipping_district"]').html()
+            localStorage.setItem('district', district)
+            localStorage.setItem('address_2_saved', address_2)
+        })
+    }
     $('select[name="calc_shipping_provinces"]').each(function() {
         var $this = $(this),
             stc = ''
@@ -239,9 +264,6 @@
                     }
                 })
                 $('input.billing_address_1').attr('value', address_1)
-
-                // reset bộ nhớ
-                localStorage.removeItem('address_1_saved', address_1);
             }
             $this.on('change', function(i) {
                 i = $this.children('option:selected').index() - 1

@@ -68,6 +68,8 @@ Route::middleware(['auth', 'user-access:user', 'verified'])->group(function () {
     Route::get('checkout/{cart}', [CheckoutController::class, 'index'])->name('checkout.index');
     Route::post('checkout/{cart}', [CheckoutController::class, 'store'])->name('checkout.store');
 
+
+    Route::get('order-submitted', [FrontendController::class, 'order_submitted'])->name('submitted');
 });
 
 // route seller
