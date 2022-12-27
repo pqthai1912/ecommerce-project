@@ -35,6 +35,7 @@
     <!-- Styles -->
     {{-- <link href="{{ asset('css/app.css') }}" rel="stylesheet"> --}}
     <link href="{{ asset('css/home.css') }}" rel="stylesheet">
+
     @stack('javascript')
 </head>
 <body>
@@ -322,6 +323,7 @@
 
         };
         setTimeout(fade_out, 10000);
+        
     </script>
 </body>
 </html>
