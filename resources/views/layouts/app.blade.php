@@ -94,7 +94,7 @@
                         <!-- /SEARCH BAR -->
 
                         <!-- ACCOUNT -->
-                        <div class="col-md-3 clearfix">
+                        <div class="col-md-3" style="padding-left: 0px; padding-right: 0px;">
                             <div class="header-ctn" style="padding-top: 20px;">
                                 <!-- Wishlist -->
 {{--                                <div>--}}
@@ -106,7 +106,7 @@
 {{--                                </div>--}}
                                 <!-- /Wishlist -->
                                 @guest
-                                    <ul class="header-links pull-right">
+                                    <ul class="header-links pull-left">
                                     <!-- Authentication Links -->
 
                                         @if (Route::has('login'))
@@ -122,6 +122,13 @@
                                         @endif
                                     </ul>
                                 @else
+                                    <div>
+                                        <a href="#">
+                                            <i class="fa fa-comments-o" aria-hidden="true"></i>
+                                            <span>Tin nhắn</span>
+                                            <div id="qty-cart" class="qty">2</div>
+                                        </a>
+                                    </div>
                                     <div>
                                         <a href="{{route('cart.index')}}">
                                             <i class="fa fa-shopping-cart"></i>

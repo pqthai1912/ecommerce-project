@@ -1629,6 +1629,7 @@ textarea.input {
 \*----------------------------*/
 
 .header-search {
+    text-align: center;
     padding: 15px 0px;
 }
 
@@ -1661,7 +1662,7 @@ textarea.input {
 \*----------------------------*/
 
 .header-ctn {
-    float: right;
+    float: left;
     padding: 15px 0px;
 }
 
@@ -1669,9 +1670,9 @@ textarea.input {
     display: inline-block;
 }
 
-.header-ctn>div+div {
+/* .header-ctn>div+div {
     margin-left: 15px;
-}
+} */
 
 .header-ctn>div>a {
     display: block;
