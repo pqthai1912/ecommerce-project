@@ -86,7 +86,7 @@
                                         <option value="11">Sách</option>
                                         <option value="12">Truyện</option>-->
                                     </select>
-                                    <input class="input" placeholder="Search here">
+                                    <input class="input" id="input-search" placeholder="Search here">
                                     <button class="search-btn">Search</button>
                                 </form>
                             </div>

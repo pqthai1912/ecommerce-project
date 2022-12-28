@@ -1354,6 +1354,7 @@ textarea.input {
     background: #FFF;
     border: 1px solid #E4E7ED;
     height: 40px;
+    width: 130px;
 }
 
 /*-- checkbox & radio input --*/
@@ -3361,4 +3362,11 @@ textarea.input {
         float: none;
         margin-top: 10px;
     }
+}
+.input-select:focus-visible{
+    border-color: #1bb163;
+}
+#input-search:focus-visible {
+    border-color: #1bb163;
+    color:rgb(99, 39, 120);
 }
