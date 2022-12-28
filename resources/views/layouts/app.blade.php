@@ -126,7 +126,7 @@
                                         <a href="#">
                                             <i class="fa fa-comments-o" aria-hidden="true"></i>
                                             <span>Tin nhắn</span>
-                                            <div id="qty-cart" class="qty">2</div>
+                                            <div class="qty">2</div>
                                         </a>
                                     </div>
                                     <div>
