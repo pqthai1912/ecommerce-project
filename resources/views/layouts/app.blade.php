@@ -94,7 +94,7 @@
                         <!-- /SEARCH BAR -->
 
                         <!-- ACCOUNT -->
-                        <div class="col-md-3" style="padding-left: 0px; padding-right: 0px;">
+                        <div class="col-md-12 col-lg-3" style="padding-left: 0px; padding-right: 0px;">
                             <div class="header-ctn" style="padding-top: 20px;">
                                 <!-- Wishlist -->
 {{--                                <div>--}}
@@ -110,28 +110,29 @@
                                     <!-- Authentication Links -->
 
                                         @if (Route::has('login'))
-                                            <li class="nav-item">
-                                                <a class="nav-link" href="{{ route('login') }}" style="color: white; font-size: 1.25em;" >Đăng nhập</a>
+                                            <li class="nav-item" style="margin-top: 5px;">
+                                                
+                                                <a class="nav-link" href="{{ route('login') }}" style="color: white; font-size: 1.25em;"> <i class="fa fa-user" aria-hidden="true" style="font-size: 24px; color: white;"></i>Đăng nhập</a>
                                             </li>
                                         @endif
 
                                         @if (Route::has('register'))
-                                            <li class="nav-item">
-                                                <a class="nav-link" href="{{ route('register') }}" style="color: white; font-size: 1.25em;">Đăng ký</a>
+                                            <li class="nav-item" style="margin-top: 5px;">
+                                                <a class="nav-link" href="{{ route('register') }}" style="color: white; font-size: 1.25em;"><i class="fa fa-user-plus" aria-hidden="true" style="font-size: 24px; color: white;"></i>Đăng ký</a>
                                             </li>
                                         @endif
                                     </ul>
                                 @else
                                     <div>
                                         <a href="#">
-                                            <i class="fa fa-comments-o" aria-hidden="true"></i>
+                                            <i class="fa fa-comments-o" aria-hidden="true" style="font-size: 22px;"></i>
                                             <span>Tin nhắn</span>
                                             <div class="qty">2</div>
                                         </a>
                                     </div>
                                     <div>
                                         <a href="{{route('cart.index')}}">
-                                            <i class="fa fa-shopping-cart"></i>
+                                            <i class="fa fa-shopping-cart" style="font-size: 22px;"></i>
                                             <span>Giỏ hàng</span>
                                             <div id="qty-cart" class="qty">{{App\Models\Cart::where(['user_id'=>Auth::user()->id])->count()}}</div>
                                         </a>
