@@ -2,6 +2,12 @@
 
 @section('content')
 
+    @if($message = Session::get('message'))
+        <script lang="javascript">
+            alert('{{$message}}');
+        </script>
+    @endif
+
     <div id="breadcrumb" class="section">
         <!-- container -->
         <div class="container">
@@ -88,9 +94,12 @@
                                                                             </figcaption>
                                                                         </figure>
                                                                     </td>
-                                                                    <td>
-                                                                        {{--Nho check neu san pham trong kho da het hang--}}
-                                                                        <input name="qty" type="number" class="form-control text-center product_qty" value="{{$cart->qty}}">
+                                                                    <td data-qty = "{{$cart->products->qty}}">
+                                                                        @if($cart->qty <= $cart->products->qty)
+                                                                            <input name="qty" type="number" class="form-control text-center product_qty" value="{{$cart->qty}}">
+                                                                        @else
+                                                                            <p style="color: red;">Đã hết hàng</p>
+                                                                        @endif
                                                                     </td>
                                                                     <td>
                                                                         <div class="price-wrap">
@@ -766,6 +775,7 @@
             $('.product_qty').on('change', (e) => {
                 let cart_id = $(e.target).closest('tr').attr('data-id');
                 let qty = $(e.target).val(); // phair dung e.target
+                let product_qty = $(e.target).closest('td').attr('data-qty');
                 // if input value is changed, run the ajax call here
                 // console.log(qty); //lay dc
                 // console.log(cart_id);
@@ -781,7 +791,8 @@
                         return false;
                     } // để ngăn việc delete nếu ấn cancel
                     deleteProductAwayCart(cart_id);
-                }else{
+                }
+                else if(qty <= product_qty){
                     $.ajax({
                         method: "PUT",
                         url: url,
@@ -792,7 +803,6 @@
                             // then on ajax success, display the results from your backend
                             if(response.code === 1){
                                 $(e.target).val(response.qty); // cập nhật lại giá trị
-
                                 // thay đổi lại giá tổng
                                 calculatePriceByCheckbox(); // thành công
                             }else{
@@ -805,6 +815,12 @@
                             alert( "Request failed: " + jqXHR.responseText );
                         }
                     })
+                }
+                else{
+                    // $(e.target).val(product_qty);
+                    alert('Sản phẩm trong kho không đủ');
+                    window.location.reload();
+                    return false;
                 }
             })
 

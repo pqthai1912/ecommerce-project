@@ -29,6 +29,8 @@ class CheckoutController extends Controller
     public function store(Request $request, $prod_checked)
     {
         // thuc hien luu thong tin len don dat hang
+        $product_checked = json_decode(urldecode($prod_checked));
+        $unique_id = time() . mt_rand() . Auth::user()->id;
 
         // custom lỗi
         $messages = [
@@ -62,8 +64,19 @@ class CheckoutController extends Controller
             ); // withInput() để lấy lại các trường đã nhập trc đó kết hợp vs old('name') bên kia
         }
 
-        $unique_id = time() . mt_rand() . Auth::user()->id;
-        $product_checked = json_decode(urldecode($prod_checked));
+        // kiểm tra số lượng hàng 1 lần nữa vì có thể 2+ đang mua cùng lúc
+        foreach ($product_checked as $cart_id){
+            $cart = Cart::where('id',$cart_id)->first();
+            // sl sản phẩm trong giỏ hàng của 1 sp lớn hơn sl sản phẩm trong kho
+            if($cart->qty > $cart->products->qty)
+            {
+                // cập nhật lại số lượng <= số lượng trong kho
+                $cart->update(['qty' => $cart->products->qty]); // set lại số lượng = số lượng còn lại trong kho,
+                // còn nếu cùng 1 sản phẩm nhưng khác thuộc tính thì seller sẽ kiểm tra vào xác nhận lại hàng
+                return redirect()->route('cart.index')->with('message', 'Số lượng '.$cart->products->name.' trong kho không đủ để thực hiện');
+            }
+        }
+
         $details = [
             //  'carts' => json_encode($product_checked),
             'bill_id' => $unique_id,
@@ -81,22 +94,8 @@ class CheckoutController extends Controller
         ];
         // vs COD
         if($request->input(['payment']) == 1){
-            $order = Order::create($details);
 
-            foreach ($product_checked as $cart_id){
-                $cart = Cart::where('id',$cart_id)->first();
-                // tạo các vật phẩm cần thanh toán
-                $order->order_items()->create([
-                    'product_id'=>$cart->product_id,
-                    'qty' => $cart->qty,
-                    'chosen_attribute' => $cart->chosen_attribute,
-                ]);
-//                dd($cart);
-            }
-
-            // xóa giỏ hang lun
-            $cart_del = Cart::whereIn('id',$product_checked);
-            $cart_del->delete();
+            $order = $this->handle_order($details,$product_checked);
 
             return redirect()->route('submitted')->with('order_id', $order->id);
 
@@ -108,26 +107,35 @@ class CheckoutController extends Controller
                 ); // withInput() để lấy lại các trường đã nhập trc đó kết hợp vs old('name') bên kia
             }
 
-            $order = Order::create($details);
-            foreach ($product_checked as $cart_id){
-                $cart = Cart::where('id',$cart_id)->first();
-                // tạo các vật phẩm cần thanh toán
-                $order->order_items()->create([
-                    'product_id'=>$cart->product_id,
-                    'qty' => $cart->qty,
-                    'chosen_attribute' => $cart->chosen_attribute,
-                ]);
-//                dd($cart);
-            }
-
-            // xóa giỏ hang lun
-            $cart_del = Cart::whereIn('id',$product_checked);
-            $cart_del->delete();
+            $this->handle_order($details,$product_checked);
 
             $this->vnpay_payment($unique_id);
         }
 
         return redirect()->route('home')->with('error', 'Đã có lỗi xảy ra, không thể thanh toán được');
+    }
+
+    private function handle_order($details, $product_checked){
+        $order = Order::create($details);
+
+        foreach ($product_checked as $cart_id){
+            $cart = Cart::where('id',$cart_id)->first();
+            // tạo các vật phẩm cần thanh toán
+            $order->order_items()->create([
+                'product_id'=>$cart->product_id,
+                'qty' => $cart->qty,
+                'chosen_attribute' => $cart->chosen_attribute,
+            ]);
+            $qty_product = $cart->products->qty;
+            // giảm số lượng sản phẩm xuống
+            $cart->products()->update(['qty' => $qty_product  - $cart->qty]);
+        }
+
+        // xóa giỏ hang lun
+        $cart_del = Cart::whereIn('id',$product_checked);
+        $cart_del->delete();
+
+        return $order;
     }
 
     private function vnpay_payment($unique_id){
