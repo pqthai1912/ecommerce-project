@@ -147,17 +147,17 @@
                                                 </b>
                                             </a>
 
-                                            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown" style="background-color: #00cca4;">
+                                            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown" style="background-color: #27986e; border-radius: 10px;">
                                                 @if(Auth::user()->role === 'seller')
                                                     {{--La seller--}}
                                                     <a href="{{route('sellerHome')}}"><i class="fa fa-dollar"></i>Vào Cửa hàng</a>
                                                 @else
                                                     {{--Dang cho duyet hoac bi tat chuc nang ban hang tro thanh khach hang--}}
-                                                    <a href="{{route('sellerForm')}}"><i class="fa fa-dollar"></i>Đăng ký bán hàng</a>
+                                                    <a href="{{route('sellerForm')}}"><i class="fa fa-dollar" style="padding: 10px 0 10px 3px; margin-bottom: 10px;"></i>Đăng ký bán hàng</a>
                                                 @endif
                                                 <br>
 
-                                                <a class="dropdown-item text-black" href="{{ route('logout') }}"
+                                                <a href="{{ route('logout') }}" style="padding: 10px 0 10px 0; margin-bottom: 15px;"
                                                    onclick="event.preventDefault();
                                                      document.getElementById('logout-form').submit();">
                                                     <i class="fa fa-sign-out"></i>Đăng xuất
