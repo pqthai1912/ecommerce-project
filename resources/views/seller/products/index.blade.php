@@ -144,7 +144,7 @@
                                   <th><b>Tên sản phẩm</b></th>
                                   <th><b>Loại sản phẩm</b></th>
                                   <th><b>Giá bán</b></th>
-                                  <th class="text-right"><b>Thao tác</b></th>
+                                  <th><b>Thao tác</b></th>
                                   </thead>
                                   <tbody>
 

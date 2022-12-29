@@ -1023,10 +1023,10 @@ fieldset[disabled] .navbar .navbar-nav>a.btn.active {
 .show>.btn-primary.dropdown-toggle,
 .show>.btn-primary.dropdown-toggle:focus,
 .show>.btn-primary.dropdown-toggle:hover {
-  background-color: #04AA6D;
+  background-color: #1eaed6;
   color: #FFFFFF;
   box-shadow: none;
-  border-color: #04AA6D;
+  border-color: #1eaed6;
 }
 
 .btn-primary:not([data-action]):not([class*="btn-outline-"]):hover {
@@ -1142,7 +1142,7 @@ fieldset[disabled] .btn-success.active {
 }
 
 .btn-info {
-  background-color: #228B22;
+  background-color: #15b369;
   color: #FFFFFF;
 }
 
@@ -1157,10 +1157,10 @@ fieldset[disabled] .btn-success.active {
 .show>.btn-info.dropdown-toggle,
 .show>.btn-info.dropdown-toggle:focus,
 .show>.btn-info.dropdown-toggle:hover {
-  background-color: #4bb5ff;
+  background-color: #4bff8d;
   color: #FFFFFF;
   box-shadow: none;
-  border-color: #4bb5ff;
+  border-color: #4bff8d;
 }
 
 .btn-info:not([data-action]):not([class*="btn-outline-"]):hover {
@@ -1291,10 +1291,10 @@ fieldset[disabled] .btn-warning.active {
 .show>.btn-danger.dropdown-toggle,
 .show>.btn-danger.dropdown-toggle:focus,
 .show>.btn-danger.dropdown-toggle:hover {
-  background-color: #ff5555;
+  background-color: #f95573;
   color: #FFFFFF;
   box-shadow: none;
-  border-color: #ff5555;
+  border-color: #f95573;
 }
 
 .btn-danger:not([data-action]):not([class*="btn-outline-"]):hover {

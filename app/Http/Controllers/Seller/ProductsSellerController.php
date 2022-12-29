@@ -41,11 +41,11 @@ class ProductsSellerController extends Controller
                     return $row->selling_price;
                 })
                 ->addColumn('action', function($row){
-                    $btn =  '<a href="'.route('productSeller.index').'/' . $row->id.'" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="View" class="view btn btn-info btn-sm viewProduct">Xem</a>'; //dùng id này để sửa
+                    $btn =  '<a href="'.route('productSeller.index').'/' . $row->id.'" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="View" class="view btn btn-info btn-sm viewProduct" style="margin-right: 8px; border-radius: 15px;"><i class="fa fa-eye" aria-hidden="true"></i><b> Xem</b></a>'; //dùng id này để sửa
 
-                    $btn = $btn. '<a href="'.route('productSeller.index').'/' . $row->id.'/edit" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Edit" class="edit btn btn-primary btn-sm editProduct">Sửa</a>'; //dùng id này để sửa
+                    $btn = $btn. '<a href="'.route('productSeller.index').'/' . $row->id.'/edit" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Edit" class="edit btn btn-primary btn-sm editProduct" style="margin-right: 8px; border-radius: 15px;"><i class="fa fa-pencil-square-o" aria-hidden="true"></i><b> Sửa</b></a>'; //dùng id này để sửa
 
-                    return $btn.'<a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Delete" class="btn btn-danger btn-sm deleteProduct">Xóa</a>'; //dùng id này để xóa
+                    return $btn.'<a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Delete" class="btn btn-danger btn-sm deleteProduct" style="border-radius: 15px;"><i class="fa fa-trash" aria-hidden="true"></i><b> Xóa</b></a>'; //dùng id này để xóa
                 })
                 ->rawColumns(['category_id','price','action'])
                 ->make();
