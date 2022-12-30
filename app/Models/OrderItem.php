@@ -22,4 +22,10 @@ class OrderItem extends Model
     {
         return $this->belongsTo(Product::class, 'product_id', 'id');
     }
+
+    // Item thuộc giỏ hàng
+    public function order()
+    {
+        return $this->belongsTo(Order::class, 'order_id', 'id');
+    }
 }
