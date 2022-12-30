@@ -13,7 +13,7 @@
         <!-- row -->
         <div class="row">
             <div class="col-md-12">
-                <h3 class="breadcrumb-header">Thanh toán đơn hàng</h3>
+                {{-- <h3 class="breadcrumb-header">Thanh toán đơn hàng</h3> --}}
                 <ul class="breadcrumb-tree">
                     <li><a href="{{route('home')}}">Trang chủ</a></li>
                     <li class="active">Thanh toán</li>
@@ -27,10 +27,10 @@
 <!-- /BREADCRUMB -->
 
 <!-- SECTION -->
-<div class="section">
+<div class="section" style="padding-top: 0px;">
     <!-- container -->
     <div class="container">
-        <a href="{{route('cart.index')}}"><i class="fa fa-arrow-left" aria-hidden="true"></i> Quay lại giỏ hàng</a>
+        <a href="{{route('cart.index')}}" style="color: #ff9735;"><i class="fa fa-arrow-left" aria-hidden="true"></i> Quay lại giỏ hàng</a>
 
         <!-- row -->
         <div class="row">
@@ -120,7 +120,7 @@
                                     @endif
                                 </div>
                                 <div>x <span>{{$cart->qty}}</span></div>
-                                <div>{{number_format($price_product, 0, '', '.')}}đ</div>
+                                <div><b>{{number_format($price_product, 0, '', '.')}}đ</b></div>
                             </div>
                         @endforeach
                         </div>
@@ -131,7 +131,7 @@
                         </div>
                         @if($sum_price > 100000)
                             <div class="order-col">
-                                <div>Miễn phí giao hàng với đơn trên 100.000đ</div>
+                                <div style="color: #ff9035">Miễn phí giao hàng với đơn trên 100.000đ</div>
                                 <div></div>
                                 <div><del>20.000đ</del></div>
                             </div>
@@ -203,7 +203,7 @@
 {{--                        </div>--}}
                     </div>
                     <input type="checkbox" id="terms" required/>
-                    <label for="terms">
+                    <label for="terms" style="margin-bottom: 20px;">
                         <span></span>
                         Tôi đã đọc và chấp nhận <a href="#">các điều khoản</a>
                     </label>

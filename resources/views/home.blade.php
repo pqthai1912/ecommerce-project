@@ -116,7 +116,7 @@
 <div id="hot-deal" class="section">
     <!-- container -->
     <div class="container" style="height: 17em;">
-    </div> -->
+    </div>
     <!-- /container -->
 </div>
 <!-- /HOT DEAL SECTION -->
@@ -256,7 +256,12 @@
     <!-- /container -->
 </div>
 <!-- /SECTION -->
-
+<div id="hot-deal1" class="section">
+    <!-- container -->
+    <div class="container" style="height: 17em;">
+    </div>
+    <!-- /container -->
+</div>
 <!-- SECTION Gợi ý hôm nay -->
 <div class="section">
     <!-- container  -->
