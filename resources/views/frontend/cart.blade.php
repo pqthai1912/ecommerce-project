@@ -179,27 +179,34 @@
                                 @if(count($orders_wait) > 0)
                                     <aside class="col-lg-9 col-sm-12 no-padding">
                                     @foreach($orders_wait as $order)
-                                        <div class="card">
+                                        <div class="card waiting-confirm" data-order="{{$order->id}}">
                                             <div class="table-responsive">
 
                                                 <table class="table table-borderless table-shopping-cart cart-title">
                                                     <thead class="text-muted">
-                                                    @if($loop->first)
-                                                    <tr class="small text-uppercase">
-                                                        <th scope="col">Mã hóa đơn</th>
+{{--                                                    @if($loop->first)--}}
+{{--                                                    <tr class="small text-uppercase">--}}
+{{--                                                        <th scope="col">Mã hóa đơn</th>--}}
 
-                                                        <th scope="col">Sản phẩm</th>
-                                                        <th scope="col" width="100">Số lượng</th>
-                                                        <th scope="col" class="text-right d-none d-md-block">Giá</th>
-                                                    </tr>
-                                                    @else
-                                                    <tr class="small text-uppercase">
-                                                        <th scope="col"></th>
-                                                        <th scope="col"></th>
-                                                        <th scope="col" width="100"></th>
-                                                        <th scope="col" class="text-right d-none d-md-block"></th>
-                                                    </tr>
-                                                    @endif
+{{--                                                        <th scope="col">Sản phẩm</th>--}}
+{{--                                                        <th scope="col" width="100">Số lượng</th>--}}
+{{--                                                        <th scope="col" class="text-right d-none d-md-block">Giá</th>--}}
+{{--                                                    </tr>--}}
+{{--                                                    @else--}}
+{{--                                                    <tr class="small text-uppercase">--}}
+{{--                                                        <th scope="col"></th>--}}
+{{--                                                        <th scope="col"></th>--}}
+{{--                                                        <th scope="col" width="100"></th>--}}
+{{--                                                        <th scope="col" class="text-right d-none d-md-block"></th>--}}
+{{--                                                    </tr>--}}
+{{--                                                    @endif--}}
+                                                        <tr class="small text-uppercase">
+                                                            <th scope="col">Mã hóa đơn</th>
+
+                                                            <th scope="col">Sản phẩm</th>
+                                                            <th scope="col" width="100">Số lượng</th>
+                                                            <th scope="col" class="text-right d-none d-md-block">Giá</th>
+                                                        </tr>
                                                     </thead>
                                                     <tbody>
 
@@ -242,8 +249,8 @@
                                                                                             <i class='fa fa-paint-brush' style='font-size:12px;color:{{$attribute->value}};' aria-hidden='true'></i>
                                                                                         @else
                                                                                             <span>
-                                                                                                        {!! $attribute->value !!}
-                                                                                                    </span>
+                                                                                                {!! $attribute->value !!}
+                                                                                            </span>
                                                                                         @endif
                                                                                     @endif
                                                                                 @endforeach
@@ -271,42 +278,9 @@
                                                                 </div> <!-- price-wrap .// -->
                                                             </td>
                                                         </tr>
-{{--                                                        <tr>--}}
-{{--                                                            <td></td>--}}
-{{--                                                            <td>--}}
-{{--                                                                <span style="font-size: 12px;">Ngày đặt: 02/12/2022</span>--}}
-{{--                                                            </td>--}}
-{{--                                                            <td>--}}
-{{--                                                                <a href="" class="cancel-shop-cart">Hủy đơn hàng</a>--}}
-{{--                                                                <span class="total-cart">Tổng tiền: 1950165</span>--}}
-{{--                                                            </td>--}}
-
-{{--                                                        </tr>--}}
 
                                                         @endforeach
                                                     </tbody>
-{{--                                                    <tr>--}}
-{{--                                                        <td>--}}
-{{--                                                            <figure class="itemside align-items-center">--}}
-{{--                                                                <div class="aside">--}}
-{{--                                                                    <img src="./img/product01.png" class="img-sm">--}}
-{{--                                                                </div>--}}
-{{--                                                                <figcaption class="info">--}}
-{{--                                                                    <a href="#" class="title text-dark">Camera Canon EOS M50 Kit</a>--}}
-{{--                                                                    <p class="text-muted small">Matrix: 25 Mpx <br> Brand: Canon</p>--}}
-{{--                                                                </figcaption>--}}
-{{--                                                            </figure>--}}
-{{--                                                        </td>--}}
-{{--                                                        <td>--}}
-{{--                                                            <input type="number" class="form-control" value="1" disabled>--}}
-{{--                                                        </td>--}}
-{{--                                                        <td>--}}
-{{--                                                            <div class="price-wrap text-right">--}}
-{{--                                                                <var class="price cart-price">$1156.00</var>--}}
-{{--                                                                <small class="text-muted"> $315.20 each</small>--}}
-{{--                                                            </div> <!-- price-wrap .// -->--}}
-{{--                                                        </td>--}}
-{{--                                                    </tr>--}}
 
                                                 </table>
                                             </div> <!-- table-responsive.// -->
@@ -318,8 +292,12 @@
 {{--                                                        <span style="font-size: 12px;">Ngày đặt: 02/12/2022</span>--}}
                                                     </div>
                                                     <div class="col-lg-6 col-xs-6 text-right">
-                                                        <a href="#" class="cancel-shop-cart">Hủy đơn hàng</a>
                                                         <span class="total-cart">Tổng tiền: {{number_format($order->price, 0, '', '.')}}đ</span>
+                                                        <form>
+                                                            @csrf
+                                                            @method('delete')
+                                                            <button type="submit" class="cancel-shop-cart">Hủy đơn hàng</button>
+                                                        </form>
                                                     </div>
                                                 </div>
                                             </div> <!-- card-body.// -->
@@ -850,6 +828,37 @@
                     // console.log(prod_checked_enc)
                     // console.log(url)
                 }
+            })
+
+            $('.cancel-shop-cart').on('click', (e)=>{
+                e.preventDefault();
+
+                if(!confirm("Bạn thật sự muốn hủy đơn hàng này?")){
+                    return false;
+                } // để ngăn việc delete nếu ấn cancel
+
+                let order_id = $(e.target).closest('div.waiting-confirm').attr('data-order');
+                let url = '{{route('cancel', ':id')}}';
+                url = url.replace(':id', order_id);
+                // console.log(url);
+                $.ajax({
+                    method: "DELETE",
+                    url: url,
+                    success: (response)=>{
+                        if(response.status === 3){
+                            // window.location.reload();
+                            // $('#qty-cart').html(response.count);
+                            $(e.target).closest('div.waiting-confirm').attr('data-order', response.id).remove(); // xoa hang do di
+                        }
+                        alert(response.message);
+                    },
+                    error: (jqXHR, textStatus)=> {
+                        // alert( "Request failed: " + textStatus );
+                        // dùng cái dưới nếu xảy ra lỗi
+                        // alert( "Request failed: " + jqXHR.responseText );
+                        console.log(jqXHR.responseText);
+                    }
+                })
             })
         });
     </script>

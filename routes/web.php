@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\UsersController;
 use App\Http\Controllers\Admin\VolumeController;
 use App\Http\Controllers\Frontend\CartController;
 use App\Http\Controllers\Frontend\CheckoutController;
+use App\Http\Controllers\Frontend\ConfirmController;
 use App\Http\Controllers\Frontend\FrontendController;
 use App\Http\Controllers\Seller\ProductsSellerController;
 use App\Http\Controllers\ChangePasswordController;
@@ -68,8 +69,11 @@ Route::middleware(['auth', 'user-access:user', 'verified'])->group(function () {
     Route::get('checkout/{cart}', [CheckoutController::class, 'index'])->name('checkout.index');
     Route::post('checkout/{cart}', [CheckoutController::class, 'store'])->name('checkout.store');
 
-// https://localhost/ecommerce/public/order-submitted
+    // https://localhost/ecommerce/public/order-submitted
     Route::get('order-submitted', [FrontendController::class, 'order_submitted'])->name('submitted');
+
+    // https://localhost/ecommerce/public/order-cancel
+    Route::delete('order-cancel/{order_id}', [ConfirmController::class, 'cancelBill'])->name('cancel');
 });
 
 // route seller
