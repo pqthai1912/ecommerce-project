@@ -369,12 +369,14 @@ function IDinfo(id, type) {
       dataType: "JSON",
       success: (data) => {
         // avatar photo
+        var avatar = data.user_avatar;
+        avatar = avatar.replace('http://localhost/', url_avatarUser);
         $(".messenger-infoView")
           .find(".avatar")
-          .css("background-image", 'url("' + data.user_avatar + '")');
+          .css("background-image", 'url("' + avatar + '")');
         $(".header-avatar").css(
           "background-image",
-          'url("' + data.user_avatar + '")'
+          'url("' + avatar + '")'
         );
         // Show shared and actions
         $(".messenger-infoView-btns .delete-conversation").show();
@@ -944,7 +946,10 @@ function getSharedPhotos(user_id) {
     data: { _token: access_token, user_id: user_id },
     dataType: "JSON",
     success: (data) => {
-      $(".shared-photos-list").html(data.shared);
+        var shared = data.shared;
+        shared = shared.replaceAll('http://localhost/', url_avatarUser);
+        data.shared
+        $(".shared-photos-list").html(shared);
     },
     error: () => {
       console.error("Server error, check your response");

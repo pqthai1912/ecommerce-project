@@ -111,7 +111,7 @@
 
                                         @if (Route::has('login'))
                                             <li class="nav-item" style="margin-top: 5px;">
-                                                
+
                                                 <a class="nav-link" href="{{ route('login') }}" style="color: white; font-size: 1.25em;"> <i class="fa fa-user" aria-hidden="true" style="font-size: 24px; color: white;"></i>Đăng nhập</a>
                                             </li>
                                         @endif
@@ -124,17 +124,26 @@
                                     </ul>
                                 @else
                                     <div>
-                                        <a href="#">
+                                        <a href="{{url('/chatify')}}">
                                             <i class="fa fa-comments-o" aria-hidden="true" style="font-size: 22px;"></i>
                                             <span>Tin nhắn</span>
-                                            <div class="qty">2</div>
+                                            {{--Người đến có xem tin chưa?--}}
+                                            @if($wait_mess = \App\Models\ChMessage::where(['to_id'=>Auth::user()->id, 'seen'=> '0'])->count())
+                                                @if($wait_mess > 0)
+                                                    <div class="qty">{{$wait_mess}}</div>
+                                                @endif
+                                            @endif
                                         </a>
                                     </div>
                                     <div>
                                         <a href="{{route('cart.index')}}">
                                             <i class="fa fa-shopping-cart" style="font-size: 22px;"></i>
                                             <span>Giỏ hàng</span>
-                                            <div id="qty-cart" class="qty">{{App\Models\Cart::where(['user_id'=>Auth::user()->id])->count()}}</div>
+                                            @if($count_cart = App\Models\Cart::where(['user_id'=>Auth::user()->id])->count())
+                                                @if($count_cart > 0)
+                                                    <div id="qty-cart" class="qty">{{$count_cart}}</div>
+                                                @endif
+                                            @endif
                                         </a>
                                     </div>
                                     <ul class="header-links pull-right">
@@ -331,7 +340,7 @@
 
         };
         setTimeout(fade_out, 10000);
-        
+
     </script>
 </body>
 </html>

@@ -17,9 +17,10 @@
             {{-- Tabs --}}
             <div class="messenger-listView-tabs">
                 <a href="#" @if($type == 'user') class="active-tab" @endif data-view="users">
-                    <span class="far fa-user"></span> People</a>
-                <a href="#" @if($type == 'group') class="active-tab" @endif data-view="groups">
-                    <span class="fas fa-users"></span> Groups</a>
+{{--                    <span class="far fa-user"></span> Mọi người--}}
+                </a>
+{{--                <a href="#" @if($type == 'group') class="active-tab" @endif data-view="groups">--}}
+{{--                    <span class="fas fa-users"></span> Nhóm</a>--}}
             </div>
         </div>
         {{-- tabs and lists --}}
@@ -53,9 +54,9 @@
              {{-- ---------------- [ Search Tab ] ---------------- --}}
            <div class="messenger-tab search-tab app-scroll" data-view="search">
                 {{-- items --}}
-                <p class="messenger-title">Search</p>
+                <p class="messenger-title">Tìm kiếm</p>
                 <div class="search-records">
-                    <p class="message-hint center-el"><span>Type to search..</span></p>
+                    <p class="message-hint center-el"><span>Nhập gì đó...</span></p>
                 </div>
              </div>
         </div>
@@ -76,16 +77,16 @@
                 {{-- header buttons --}}
                 <nav class="m-header-right">
                     <a href="#" class="add-to-favorite"><i class="fas fa-star"></i></a>
-                    <a href="/"><i class="fas fa-home"></i></a>
+                    <a href="{{route('home')}}"><i class="fas fa-home"></i></a>
                     <a href="#" class="show-infoSide"><i class="fas fa-info-circle"></i></a>
                 </nav>
             </nav>
         </div>
         {{-- Internet connection --}}
         <div class="internet-connection">
-            <span class="ic-connected">Connected</span>
-            <span class="ic-connecting">Connecting...</span>
-            <span class="ic-noInternet">No internet access</span>
+            <span class="ic-connected">Đã kết nối</span>
+            <span class="ic-connecting">Đang kết nối...</span>
+            <span class="ic-noInternet">Mất kết nối</span>
         </div>
         {{-- Messaging area --}}
         <div class="m-body messages-container app-scroll">

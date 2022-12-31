@@ -54,7 +54,7 @@ return [
     */
     'user_avatar' => [
         'folder' => 'users-avatar',
-        'default' => '/img/default-avatar.png',
+        'default' => 'default-avatar.png',
     ],
 
     /*

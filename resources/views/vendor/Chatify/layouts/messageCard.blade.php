@@ -10,9 +10,13 @@
                 <span class="fas fa-file"></span> {{$attachment[1]}}</a>
             @endif
         </p>
-        {{-- If attachment is an image --}}
+        {{-- If attachment is an image ở người nhận --}}
         @if(@$attachment[2] == 'image')
-        <div class="image-file chat-image" style="width: 250px; height: 150px;background-image: url('{{ Chatify::getAttachmentUrl($attachment[0]) }}')">
+            @php
+                $url_image = Chatify::getAttachmentUrl($attachment[0]);
+                $url_image = str_replace('http://localhost/', config('app.url_image'), $url_image);
+            @endphp
+        <div class="image-file chat-image" style="width: 250px; height: 150px;background-image: url('{{ $url_image }}')">
         </div>
         @endif
     </div>
@@ -36,9 +40,13 @@
                 @endif
             </p>
         </div>
-        {{-- If attachment is an image --}}
+        {{-- Nếu có đinh kèm file ảnh gửi lên --}}
         @if(@$attachment[2] == 'image')
-        <div class="image-file chat-image" style="margin-top:10px;width: 250px; height: 150px;background-image: url('{{ Chatify::getAttachmentUrl($attachment[0]) }}')">
+            @php
+                $url_image = Chatify::getAttachmentUrl($attachment[0]);
+                $url_image = str_replace('http://localhost/', config('app.url_image'), $url_image);
+            @endphp
+        <div class="image-file chat-image" style="margin-top:10px;width: 250px; height: 150px;background-image: url('{{ $url_image }}')">
         </div>
         @endif
     </div>

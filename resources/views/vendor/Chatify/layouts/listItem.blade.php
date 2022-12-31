@@ -21,13 +21,17 @@
 @if($get == 'users')
 <table class="messenger-list-item" data-contact="{{ $user->id }}">
     <tr data-action="0">
-        {{-- Avatar side --}}
+        {{-- Avatar side khi có tin nhắn --}}
         <td style="position: relative">
             @if($user->active_status)
                 <span class="activeStatus"></span>
             @endif
         <div class="avatar av-m"
-        style="background-image: url('{{ $user->avatar }}');">
+         @php
+             $url_image = $user->avatar;
+             $url_image = str_replace('http://localhost/', config('app.url_image'), $url_image);
+         @endphp
+        style="background-image: url('{{ $url_image }}');">
         </div>
         </td>
         {{-- center side --}}
@@ -64,11 +68,15 @@
 {{-- -------------------- Search Item -------------------- --}}
 @if($get == 'search_item')
 <table class="messenger-list-item" data-contact="{{ $user->id }}">
+    @php
+        $url_image = $user->avatar;
+        $url_image = str_replace('http://localhost/', config('app.url_image'), $url_image);
+    @endphp
     <tr data-action="0">
         {{-- Avatar side --}}
         <td>
         <div class="avatar av-m"
-        style="background-image: url('{{ $user->avatar }}');">
+        style="background-image: url('{{ $url_image }}');">
         </div>
         </td>
         {{-- center side --}}

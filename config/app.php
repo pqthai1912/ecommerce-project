@@ -213,4 +213,5 @@ return [
         'Purifier' => Mews\Purifier\Facades\Purifier::class,
     ])->toArray(),
 
+    'url_image' => env('URL_IMAGE','https://localhost/ecommerce/public')
 ];
