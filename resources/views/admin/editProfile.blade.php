@@ -19,8 +19,8 @@
                             <div class="card-body">
                                 <div class="picture-container">
                                     <div class="picture">
-                                        <input name="avatar_hidden" type="hidden" class="" value="{{ $user->profileUser->avatar ?? '/img/avatar.jpg'}}">
-                                        <img src="{{ url($user->profileUser->avatar ?? '/img/avatar.jpg')}}"
+                                        <input name="avatar_hidden" type="hidden" class="" value="{{ $user->avatar ?? '/img/avatar.jpg'}}">
+                                        <img src="{{ url($user->avatar ?? '/img/avatar.jpg')}}"
                                              class="picture-src" id="avatar-profile" title="">
                                         <input name="avatar" type="file" id="gallery-photo-add" class=""
                                                accept="image/*">

@@ -169,7 +169,7 @@
                         <li class="dropdown nav-item">
                             <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown" >
                                 <div class="photo">
-                                    <img src="{{url(Auth::user()->profileUser->avatar)}}" alt="Profile Photo">
+                                    <img src="{{url(Auth::user()->avatar)}}" alt="Profile Photo">
                                 </div>
                                 <b class="caret d-none d-lg-block d-xl-block"></b>
 {{--                                <p class="d-lg-none">--}}

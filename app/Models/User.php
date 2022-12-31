@@ -59,18 +59,6 @@ class User extends Authenticatable implements MustVerifyEmail
         );
     }
 
-    /**
-     * Interact with the user's type_login.
-     *
-     * @return Attribute
-     */
-    protected function type_login(): Attribute
-    {
-        return new Attribute(
-            get: fn($value)=> ['email','google','facebook'][$value],
-        );
-    }
-
     public function profileUser()
     {
         return $this->hasOne(ProfileUser::class, 'user_id', 'id');

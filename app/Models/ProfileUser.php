@@ -11,7 +11,7 @@ class ProfileUser extends Model
 
     protected $fillable = [
         'user_id',
-        'avatar',
+//        'avatar',
         'phone',
         'address',
     ];

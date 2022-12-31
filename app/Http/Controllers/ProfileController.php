@@ -46,8 +46,7 @@ class ProfileController extends Controller
 
         $user = User::findOrFail(Auth::user()->id);
 
-        $details = [ 'phone'=>$request->input('phone'),
-                    'address'=>$request->input('address'),];
+        $details = ['name' => $request->input('name')];
         // kiểm tra có ảnh?
         if ($files = $request->file('avatar')) {
 
@@ -68,9 +67,12 @@ class ProfileController extends Controller
             $details['avatar'] = $finalImagePathName;
         }
 
-        $user->update(['name' => $request->input('name')]);
+        $user->update($details);
 
-        $user->profileUser()->updateOrCreate(['user_id'=>$user->id], $details);
+        $user->profileUser()->updateOrCreate(
+            ['user_id'=>$user->id],
+            ['phone'=>$request->input('phone'),
+             'address'=>$request->input('address'),]);
 
 
         return redirect()->back()->with('success','Cập nhật thành công!');
