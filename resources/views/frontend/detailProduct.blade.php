@@ -120,7 +120,8 @@
 {{--                                </select>--}}
                                 @forelse($colors as $colorItem)
                                     @if($attributes and in_array($colorItem->id,$attributes))
-                                        &nbsp;&nbsp;&nbsp;<input class="color-radio" type="radio" name="id_attribute[]" value="{{$colorItem->id}}" ><i class='fa fa-paint-brush' style='font-size:16px;color:{{$colorItem->value}};' aria-hidden='true'></i>
+                                        &nbsp;&nbsp;&nbsp;<input class="color-radio" type="radio" name="id_attribute[]" value="{{$colorItem->id}}">
+                                        <label for="{{$colorItem->id}}" style="background-color:{{$colorItem->value}}; color: {{$colorItem->value}}; padding: 8px 0px 0px 0px; font-size: 9px;">{{$colorItem->value}}</label>
                                         {{-- <input type="radio" name="id_attribute[]" value="{{$colorItem->id}}">
                                         <label for="{{$colorItem->id}}" style="background-color:{{$colorItem->value}}; color: {{$colorItem->value}}; padding: 8px 0px 0px 0px; font-size: 9px;">{{$colorItem->value}}</label> --}}
                                     @endif
