@@ -2,6 +2,11 @@
 
 @push('styles')
     <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+    <style>
+        select option[value="2"]{
+            background-color: green;
+        }
+    </style>
 @endpush
 @push('javascript')
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
@@ -107,10 +112,11 @@
                     <div class="product-options">
                     {{--Mốt check lại cái name xem có nhận được giá trị hay k @@--}}
                         @if(in_array('color',$attributes_name))
-                            <label >Màu sắc
-                                <select name="id_attribute[]" class="input-select">
+                            <div>
+                                <span class="text-uppercase" style="font-weight: 400; font-size: 13px; margin-right: 8px;">Màu sắc</span>
+                                {{-- <select name="id_attribute[]" class="input-select" id="option-color" onchange="changeColor(this)">
                                     @forelse($colors as $colorItem)
-                                        @if($attributes and in_array($colorItem->id,$attributes))
+                                        @if($attributes and in_array($colorItem->id,$attributes)) --}}
     {{--                                        <div class="radio-inline" >--}}
     {{--                                            <input type="radio" name="id_attribute[]" value="{{$colorItem->id}}" ><i class='fa fa-paint-brush' style='font-size:16px;color:{{$colorItem->value}};' aria-hidden='true'></i>--}}
     {{--                                        </div>--}}
@@ -120,14 +126,26 @@
     {{--                                                <i class='fa fa-paint-brush' style='font-size:16px;color:{{$colorItem->value}};' aria-hidden='true'></i>--}}
     {{--                                            </label>--}}
     {{--                                        </div>--}}
-                                            <option value="{{$colorItem->id}}">
+                                            {{-- =
+                                                <option class="greenColor" value="{{$colorItem->id}}">
                                                 {{$colorItem->value}}
+                                            </option>
                                             </option>
                                         @endif
                                     @empty
-                                    @endforelse
+                                    @endforelse --}}
                                 </select>
-                            </label>
+                                @forelse($colors as $colorItem)
+                                    @if($attributes and in_array($colorItem->id,$attributes))
+                                        <input type="radio" name="id_attribute[]" value="{{$colorItem->id}}">
+                                        <label for="{{$colorItem->id}}" style="background-color:{{$colorItem->value}}; color: {{$colorItem->value}}; padding: 8px 0px 0px 0px; font-size: 9px;">{{$colorItem->value}}</label>
+                                    {{-- <input type="radio" name="id_attribute[]" value="{{$colorItem->id}}">
+                                    <label for="{{$colorItem->id}}" style="background-color:{{$colorItem->value}}; color: {{$colorItem->value}}; padding: 8px 0px 0px 0px; font-size: 9px;">{{$colorItem->value}}</label> --}}
+                                    @endif
+                                @empty
+                                @endforelse
+
+                            </div>
 {{--                            <br>--}}
                         @endif
 
@@ -176,8 +194,8 @@
                             </label>
                         @endif
 
-                        @if(in_array('volume',$attributes_name))
-                            <label>Thể tích/trọng lượng/diện tích
+                        @if(in_array('volume',$attributes_name)) {{-- Thể tích/trọng lượng/diện tích --}}
+                            <label>Trọng lượng
                                 <select name="id_attribute[]" class="input-select">
                                     @forelse($volumes as $volumeItem)
                                         @if($attributes and in_array($volumeItem->id,$attributes))
@@ -617,6 +635,10 @@
 </script>
 
 <script>
+    function changeColor(e){
+        var color = e.value;
+        e.style.color = color;
+    }
     // Insert and Update Record with Dependent Dropdown
     $(function () {
         /*------------------------------------------
