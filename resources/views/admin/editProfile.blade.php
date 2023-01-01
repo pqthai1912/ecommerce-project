@@ -19,8 +19,8 @@
                             <div class="card-body">
                                 <div class="picture-container">
                                     <div class="picture">
-                                        <input name="avatar_hidden" type="hidden" class="" value="{{ $user->avatar ?? '/img/avatar.jpg'}}">
-                                        <img src="{{ url($user->avatar ?? '/img/avatar.jpg')}}"
+                                        <input name="avatar_hidden" type="hidden" class="" value="{{ $user->avatar ?? 'default-avatar.png'}}">
+                                        <img src="{{ config('app.url_image'). 'storage/users-avatar/'. $user->avatar ?? 'default-avatar.png'}}"
                                              class="picture-src" id="avatar-profile" title="">
                                         <input name="avatar" type="file" id="gallery-photo-add" class=""
                                                accept="image/*">
@@ -99,20 +99,6 @@
                                         </div>
                                     </div>
                                 @endif
-                                {{--                  <div class="row">--}}
-                                {{--                    <div class="col-md-4 pr-1">--}}
-                                {{--                      <div class="form-group">--}}
-                                {{--                        <label>City</label>--}}
-                                {{--                        <input type="text" class="form-control" placeholder="City" value="Mike">--}}
-                                {{--                      </div>--}}
-                                {{--                    </div>--}}
-                                {{--                    <div class="col-md-4 px-1">--}}
-                                {{--                      <div class="form-group">--}}
-                                {{--                        <label>Country</label>--}}
-                                {{--                        <input type="text" class="form-control" placeholder="Country" value="Andrew">--}}
-                                {{--                      </div>--}}
-                                {{--                    </div>--}}
-                                {{--                  </div>--}}
                                 <button type="submit" class="btn btn-success btn--m btn--inline"
                                         aria-disabled="false">Lưu
                                 </button>

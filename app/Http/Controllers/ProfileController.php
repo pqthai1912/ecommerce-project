@@ -30,7 +30,7 @@ class ProfileController extends Controller
     {
         // custom lỗi
         $messages = [
-            'name.required' => 'Tên thể loại không được để trống',
+            'name.required' => 'Tên không được để trống',
 //            'phone.required' => 'Số điện không được để trống',
         ];
         $rules = [
@@ -51,20 +51,20 @@ class ProfileController extends Controller
         if ($files = $request->file('avatar')) {
 
             //delete old file
-            $destinationFile= 'assets/uploads/avatar'.$request->input('avatar_hidden');
+            $destinationFile= 'storage/users-avatar'.$request->input('avatar_hidden');
             if(File::exists($destinationFile)){
                 File::delete($destinationFile);
             }
 
 
             //insert new file
-            $destinationPath = 'assets/uploads/avatar/'; // upload path
+            $destinationPath = 'storage/users-avatar/'; // upload path
 
             $fileName = date('YmdHis') . "." . $files->getClientOriginalExtension();
             $files->move($destinationPath, $fileName);
-            $finalImagePathName = $destinationPath.$fileName;
+//            $finalImagePathName = $destinationPath.$fileName;
 
-            $details['avatar'] = $finalImagePathName;
+            $details['avatar'] = $fileName;
         }
 
         $user->update($details);
