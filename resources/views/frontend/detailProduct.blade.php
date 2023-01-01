@@ -107,28 +107,27 @@
                     <div class="product-options">
                     {{--Mốt check lại cái name xem có nhận được giá trị hay k @@--}}
                         @if(in_array('color',$attributes_name))
-                            <label >Màu sắc
-                                <select name="id_attribute[]" class="input-select">
-                                    @forelse($colors as $colorItem)
-                                        @if($attributes and in_array($colorItem->id,$attributes))
-    {{--                                        <div class="radio-inline" >--}}
-    {{--                                            <input type="radio" name="id_attribute[]" value="{{$colorItem->id}}" ><i class='fa fa-paint-brush' style='font-size:16px;color:{{$colorItem->value}};' aria-hidden='true'></i>--}}
-    {{--                                        </div>--}}
-    {{--                                        <div class="form-check form-check-inline">--}}
-    {{--                                            <input name="id_attribute[]" class="form-check-input" type="checkbox" id="inlineCheckbox1" value="{{$colorItem->id}}">--}}
-    {{--                                            <label class="form-check-label" for="inlineCheckbox1">--}}
-    {{--                                                <i class='fa fa-paint-brush' style='font-size:16px;color:{{$colorItem->value}};' aria-hidden='true'></i>--}}
-    {{--                                            </label>--}}
-    {{--                                        </div>--}}
-                                            <option value="{{$colorItem->id}}">
-                                                {{$colorItem->value}}
-                                            </option>
-                                        @endif
-                                    @empty
-                                    @endforelse
-                                </select>
+                            <label >Màu sắc &nbsp;&nbsp;&nbsp;
+{{--                                <select name="id_attribute[]" class="input-select">--}}
+{{--                                    @forelse($colors as $colorItem)--}}
+{{--                                        @if($attributes and in_array($colorItem->id,$attributes))--}}
+{{--                                            <option value="{{$colorItem->id}}" style="color: {{$colorItem->id}};">▭--}}
+{{--                                                {{$colorItem->value}}--}}
+{{--                                            </option>--}}
+{{--                                        @endif--}}
+{{--                                    @empty--}}
+{{--                                    @endforelse--}}
+{{--                                </select>--}}
+                                @forelse($colors as $colorItem)
+                                    @if($attributes and in_array($colorItem->id,$attributes))
+                                        &nbsp;&nbsp;&nbsp;<input class="color-radio" type="radio" name="id_attribute[]" value="{{$colorItem->id}}" ><i class='fa fa-paint-brush' style='font-size:16px;color:{{$colorItem->value}};' aria-hidden='true'></i>
+                                        {{-- <input type="radio" name="id_attribute[]" value="{{$colorItem->id}}">
+                                        <label for="{{$colorItem->id}}" style="background-color:{{$colorItem->value}}; color: {{$colorItem->value}}; padding: 8px 0px 0px 0px; font-size: 9px;">{{$colorItem->value}}</label> --}}
+                                    @endif
+                                @empty
+                                @endforelse
                             </label>
-{{--                            <br>--}}
+                            <br>
                         @endif
 
                         @if(in_array('size',$attributes_name))
@@ -634,6 +633,14 @@
             let product_id = $('.prod_id').val();
             let product_qty = $('.qty-input').val();
             let selected_value = [];
+            if($( "input" ).hasClass( "color-radio" )){
+                if(!$('.color-radio').is(':checked')){
+                    alert('Vui lòng chọn màu sắc!');
+                    return;
+                }
+                let color_radio = $('input[class=color-radio]:checked').val();
+                selected_value.push(color_radio);
+            }
             $("label .input-select option:selected").each(function()
             {
                 // Add $(this).val() to your list
@@ -656,8 +663,10 @@
                 data: JSON.stringify(data), // đưa về đúng format
                 success: (response)=>{
                     if(response.code === 3){
-                        $('#qty-cart').html(response.count);
+                        // $('#qty-cart').html(response.count);
+                        window.location.reload();
                     }
+
                     alert(response.status);
                 },
                 error: (jqXHR, textStatus)=> {

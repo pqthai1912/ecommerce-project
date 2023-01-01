@@ -76,7 +76,6 @@
                                                                                                 $chosen_attr = json_decode($cart->chosen_attribute);
                                                                                             @endphp
                                                                                             @if(in_array($attribute->id,$chosen_attr))
-                                                                                                {{ $loop->first ? '' : '/' }}
                                                                                                 @if($attribute->name === 'color')
                                                                                                     <i class='fa fa-paint-brush' style='font-size:12px;color:{{$attribute->value}};' aria-hidden='true'></i>
                                                                                                 @else
@@ -84,8 +83,10 @@
                                                                                                         {!! $attribute->value !!}
                                                                                                     </span>
                                                                                                 @endif
+                                                                                                /
                                                                                             @endif
                                                                                         @endforeach
+
                                                                                         <br>
                                                                                     @endif
                                                                                     Thương hiệu: {{$cart->products->brand}}</p> <br>

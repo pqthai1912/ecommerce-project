@@ -23,9 +23,9 @@
     <tr data-action="0">
         {{-- Avatar side khi có tin nhắn --}}
         <td style="position: relative">
-            @if($user->active_status)
-                <span class="activeStatus"></span>
-            @endif
+{{--            @if($user->active_status)--}}
+{{--                <span class="activeStatus"></span>--}}
+{{--            @endif--}}
         <div class="avatar av-m"
          @php
              $url_image = $user->avatar;
@@ -91,7 +91,7 @@
 
 {{-- -------------------- Shared photos Item -------------------- --}}
 @if($get == 'sharedPhoto')
-<div class="shared-photo chat-image" style="background-image: url('{{ $image }}')"></div>
+<div class="shared-photo chat-image" style="background-image: url('{{ str_replace('http://localhost/', config('app.url_image'), $image) }}')"></div>
 @endif
 
 
