@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('name'); // tên trên cccd
             $table->string('identity_card'); // số định danh trên cccd
             $table->string('store_name')->unique();
+            $table->string('slug');
             $table->string('logo')->default('img/logoStore.png'); // hiển thị trên cửa hàng
             $table->string('address'); //nơi bán hàng
             $table->string('phone');

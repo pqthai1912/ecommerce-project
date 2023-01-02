@@ -23,25 +23,34 @@ class ProfileController extends Controller
         if(auth()->user()->role == 'admin'){
             return view('admin.editProfile', compact('user'));
         }
+        if(auth()->user()->role == 'seller'){
+            return view('seller.editProfile', compact('user'));
+        }
+        if(auth()->user()->role == 'user'){
+            return view('frontend.editProfile', compact('user'));
+        }
         return redirect()->back();
     }
 
-    public function updateAdminDetail(Request $request)
+    public function update(Request $request)
     {
         // custom lỗi
         $messages = [
             'name.required' => 'Tên không được để trống',
-//            'phone.required' => 'Số điện không được để trống',
+            'phone.required'=> 'Số điện thoại không được để trống',
+            'phone.numeric'=> 'Số điện thoại phải là chữ số',
+            'phone.digits'=> 'Số điện thoại phải đủ 10 chữ số',
         ];
         $rules = [
             'name' => 'required',
+            'phone' => 'required|numeric|digits:10',
         ];
 
         // check input
         $validator = Validator::make($request->all(),$rules,$messages);
 
         if ($validator->fails()){
-            redirect()->back()->with('error',$validator->errors()->first());
+            return redirect()->back()->with('error',$validator->errors()->first());
         }
 
         $user = User::findOrFail(Auth::user()->id);
@@ -77,5 +86,7 @@ class ProfileController extends Controller
 
         return redirect()->back()->with('success','Cập nhật thành công!');
     }
+
+
 }
 

@@ -161,12 +161,13 @@
                                                 @if(Auth::user()->role === 'seller')
                                                     {{--La seller--}}
                                                     <a href="{{route('sellerHome')}}"><i class="fa fa-shopping-basket" aria-hidden="true" style="padding: 7px 0 7px 0px; margin-bottom: 8px;"></i>Vào Cửa hàng</a>
-                                                @else
+                                                @elseif(Auth::user()->role === 'user')
                                                     {{--Dang cho duyet hoac bi tat chuc nang ban hang tro thanh khach hang--}}
                                                     <a href="{{route('sellerForm')}}"><i class="fa fa-dollar" style="padding: 7px 0 7px 3px; margin-bottom: 8px;"></i>Đăng ký bán hàng</a>
+                                                    <a href="{{route('profileClient')}}"><i class="fa fa-user-circle-o" aria-hidden="true" style="padding: 7px 0 7px 0px; margin-bottom: 8px;"></i>Thông tin tài khoản</a>
+                                                    <br>
                                                 @endif
-                                                <br>
-                                                <a href="#"><i class="fa fa-user-circle-o" aria-hidden="true" style="padding: 7px 0 7px 0px; margin-bottom: 8px;"></i>Thông tin tài khoản</a>
+
                                                 <a href="{{ route('logout') }}" style="padding: 7px 0 7px 0;"
                                                    onclick="event.preventDefault();
                                                      document.getElementById('logout-form').submit();">

@@ -1,0 +1,155 @@
+@extends('seller.layouts.app')
+
+@push('styles')
+    <link href="{{ asset('css/profile.css') }}" rel="stylesheet"/>
+@endpush
+
+@section('content')
+<div class="main-panel" id="main-panel">
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-transparent  bg-primary  navbar-absolute">
+    <div class="container-fluid">
+      <div class="navbar-wrapper">
+        <!-- Hiện thanh menu khi thu nhỏ -->
+        <div class="navbar-toggle">
+          <button type="button" class="navbar-toggler">
+            <span class="navbar-toggler-bar bar1"></span>
+            <span class="navbar-toggler-bar bar2"></span>
+            <span class="navbar-toggler-bar bar3"></span>
+          </button>
+        </div>
+        <a class="navbar-brand" href="#pablo">Hồ sơ nhà bán</a>
+      </div>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation" aria-controls="navigation-index" aria-expanded="false" aria-label="Toggle navigation">
+      </button>
+    </div>
+  </nav>
+  <!-- End Navbar -->
+  <div class="panel-header panel-header-sm">
+  </div>
+  <div class="content">
+      <form novalidate action="{{route('profileStoreEdit')}}" method="post" enctype="multipart/form-data">
+          @csrf
+          <div class="row">
+              <div class="col-md-4">
+                  <div class="card card-user m-auto">
+                      <div class="card-body">
+                          <div class="picture-container">
+                              <h6 class="">Ảnh gian hàng</h6>
+                              <div class="picture">
+                                  <input name="avatar_hidden" type="hidden" class="" value="{{ $seller->logo ?? '/img/logoStore.png'}}">
+                                  <img src="{{url(($seller->logo != null) ? $seller->logo : '/img/logoStore.png')}}"
+                                       class="picture-src" id="avatar-profile" title="">
+                                  <input name="logo" type="file" id="gallery-photo-add" class=""
+                                         accept="image/*">
+                              </div>
+                              <h6 class="">Chọn ảnh</h6><br>
+                              <h7 class="profile-fullname mt-3">Cửa hàng</h7>
+                              <h6 class="profile-fullname mt-3">{{$seller->store_name}}</h6>
+                          </div>
+                      </div>
+
+                  </div>
+              </div>
+              <div class="col-md-8">
+                  <div class="card">
+                      <a href="{{route('profileSeller')}}" style="color: blue; float: right; font-size: 1.15em;" class="m-4">Trở về</a>
+                      <div class="card-header">
+                          <h5 class="title">Cài đặt gian hàng</h5>
+                          @include('flash-message')
+                      </div>
+                      <div class="card-body">
+                          <div class="row">
+                              <div class="col-md-12">
+                                  <div class="form-group">
+                                      <label>Họ và tên người quản lý gian hàng</label>
+                                      <input name="name" type="text" class="form-control" placeholder="Họ tên"
+                                             value="{{$seller->name}}">
+                                  </div>
+                              </div>
+                          </div>
+                          <div class="row">
+                              <div class="col-md-12">
+                                  <div class="form-group">
+                                      <label>Số điện thoại</label>
+                                      <input name="phone" type="text" class="form-control"
+                                             placeholder="Nhập số điện thoại"
+                                             value="{{($seller->phone != null) ? $seller->phone : ''}}"  maxlength="10">
+                                  </div>
+                              </div>
+                          </div>
+                          <div class="row">
+                              <div class="col-md-12">
+                                  <div class="form-group">
+                                      <label for="exampleInputEmail1">Tên cửa hàng</label>
+                                      <input name="store_name" type="text" class="form-control" placeholder="Cửa hàng"
+                                             value="{{$seller->store_name}}" >
+                                  </div>
+                              </div>
+                          </div>
+                          <div class="row">
+                              <div class="col-md-12">
+                                  <div class="form-group">
+                                      <label for="exampleInputEmail1">Tên miền hiển thị <span style="font-style: italic; color: red;">(* Được tạo tự động khi nhấn Lưu)</span></label>
+                                      <input name="slug" type="text" class="form-control" placeholder="Cửa hàng"
+                                             value="{{$seller->slug}}" readonly>
+                                  </div>
+                              </div>
+                          </div>
+                          <div class="row">
+                              <div class="col-md-12">
+                                  <div class="form-group">
+                                      <label>Địa chỉ cửa hàng</label>
+                                      <input name="address" type="text" class="form-control"
+                                             placeholder="Nhập địa chỉ"
+                                             value="{{($seller->address != null) ? $seller->address : ''}}">
+                                  </div>
+                              </div>
+                          </div>
+
+                          <button type="submit" class="btn btn-success btn--m btn--inline"
+                                  aria-disabled="false">Lưu
+                          </button>
+
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </form>
+  </div>
+  <footer class="footer">
+    <div class=" container-fluid ">
+      <div class="copyright" id="copyright">
+        &copy; 2022, Designed by DT
+      </div>
+    </div>
+  </footer>
+</div>
+    <script>
+        $(document).ready(function () {
+            // change image
+            var imagesPreview = function (input) {
+
+                if (input.files) {
+                    var filesAmount = input.files.length;
+
+                    for (i = 0; i < filesAmount; i++) {
+                        var reader = new FileReader();
+
+                        reader.onload = function (e) {
+                            $('#avatar-profile').attr('src', e.target.result);
+                        };
+
+                        reader.readAsDataURL(input.files[i]);
+                    }
+                }
+
+            };
+
+            $('#gallery-photo-add').on('change', function () {
+                imagesPreview(this);
+            });
+
+        });
+    </script>
+@endsection

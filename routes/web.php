@@ -24,6 +24,7 @@ use App\Http\Controllers\GoogleController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RegisterStoreController;
+use App\Http\Controllers\Seller\ProfileStoreController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -74,6 +75,10 @@ Route::middleware(['auth', 'user-access:user', 'verified'])->group(function () {
 
     // https://localhost/ecommerce/public/order-cancel
     Route::delete('order-cancel/{order_id}', [ConfirmController::class, 'cancelBill'])->name('cancel');
+
+    // https://localhost/ecommerce/public/profile
+    Route::get('profile', [ProfileController::class, 'index'])->name('profileClient');
+    Route::post('profile', [ProfileController::class, 'update'])->name('profileClientEdit');
 });
 
 // route seller
@@ -90,6 +95,13 @@ Route::group(['prefix' => 'seller'], function () {
 //        Route::get('product-image/{product_image_id}/delete',[ProductImageSellerController::class, 'destroyImage'])->name('productSellerImageDel');
 //        Route::post('product/product-color/{prod_color_id}',[ProductColorSellerController::class, 'updateProdColorQty'])->name('productSellerColorEdit');
 //        Route::get('product/product-color/{prod_color_id}/delete',[ProductColorSellerController::class, 'deleteProdColor'])->name('productSellerColorDel');
+
+        // https://localhost/ecommerce/public/seller/profile
+        Route::get('profile', [ProfileController::class, 'index'])->name('profileSeller');
+        Route::post('profile', [ProfileController::class, 'update'])->name('profileSellerEdit');
+
+        Route::get('profile/store', [ProfileStoreController::class, 'index'])->name('profileStore');
+        Route::post('profile/store', [ProfileStoreController::class, 'update'])->name('profileStoreEdit');
     });
 });
 
@@ -139,7 +151,7 @@ Route::group(['prefix' => 'admin'], function () {
         // "admin::admin.area.index"
         // https://localhost/ecommerce/public/admin/profile
         Route::get('profile', [ProfileController::class, 'index'])->name('profileAdmin');
-        Route::post('profile', [ProfileController::class, 'updateAdminDetail'])->name('profileAdminEdit');
+        Route::post('profile', [ProfileController::class, 'update'])->name('profileAdminEdit');
 
         // "admin::admin.area.index"
         // https://localhost/ecommerce/public/admin/change-password

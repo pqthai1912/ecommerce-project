@@ -25,7 +25,9 @@
                                         <input name="avatar" type="file" id="gallery-photo-add" class=""
                                                accept="image/*">
                                     </div>
-                                    <h6 class="">Chọn ảnh</h6>
+                                    <h6 class="">Chọn ảnh</h6> <br>
+                                    <h4 class="profile-fullname mt-3">{{$user->name}}</h4>
+                                    <h5 class="profile-username mb-3 text-muted">{{$user->email}}</h5>
                                 </div>
                             </div>
 
@@ -43,7 +45,7 @@
                                     <div class="col-md-12">
                                         <div class="form-group">
                                             <label>Họ tên</label>
-                                            <input name="name" type="text" class="form-control" placeholder="Company"
+                                            <input name="name" type="text" class="form-control" placeholder="Họ tên"
                                                    value="{{$user->name}}">
                                         </div>
                                     </div>
@@ -94,7 +96,7 @@
                                             <div class="form-group">
                                                 <label>Address</label>
                                                 <input name="address" type="text" class="form-control"
-                                                       placeholder="Địa chỉ" value="">
+                                                       placeholder="Nhập địa chỉ" value="">
                                             </div>
                                         </div>
                                     </div>
@@ -140,10 +142,6 @@
                 imagesPreview(this);
             });
 
-
-            $(".tab").removeClass("active");
-            // $(".tab").addClass("active"); // instead of this do the below
-            $("#tab-2").addClass("active");
         });
     </script>
 @endsection
