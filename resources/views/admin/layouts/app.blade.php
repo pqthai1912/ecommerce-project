@@ -378,113 +378,14 @@
         application: "black-dashboard-free"
     });
 </script>
+<script type="text/javascript">
+    var fade_out = function() {
+        $(".alert-block").hide(1000);
+
+    };
+    setTimeout(fade_out, 10000);
+
+</script>
 
 </body>
-
-
-
-
-
-
-
-
-{{--<body class="hold-transition sidebar-mini">--}}
-{{--<div class="">--}}
-{{--    --}}{{----}}{{--nav--}}
-{{--    <div class="sidebar" data-color="green">--}}
-{{--        <div class="logo">--}}
-{{--            <a class="simple-text logo-mini">--}}
-{{--                <img class="avatar border-gray rounded-circle" src="{{url('/img/avatar.jpg')}}" alt="avatar">--}}
-{{--            </a>--}}
-{{--            <span class="simple-text logo-normal">--}}
-{{--            <a class="admin-home" href="#"><b title="Trang chủ">ADMIN: DI</b></a>&nbsp; &nbsp;--}}
-{{--                <a href="{{ route('logout') }}"--}}
-{{--                   onclick="event.preventDefault(); document.getElementById('logout-form').submit();">--}}
-{{--                <i class="fa fa-sign-out fa-lg" title="Đăng xuất" data-fa-transform="shrink-8 down-6"></i></a>--}}
-
-{{--                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">--}}
-{{--                    @csrf--}}
-{{--                </form>--}}
-{{--            </span>--}}
-{{--        </div>--}}
-{{--        <div class="sidebar-wrapper" id="sidebar-wrapper">--}}
-{{--            <ul class="nav sidebar-menu" data-widget="tree">--}}
-{{--                <li class="tab" id="tab-1">--}}
-{{--                    <a href="{{ route('dashboard') }}">--}}
-{{--                        <i class="fa fa-dashboard"></i>--}}
-{{--                            <p>Trang chủ</p>--}}
-{{--                    </a>--}}
-{{--                </li>--}}
-{{--                <li class="tab" id="tab-2">--}}
-{{--                    <a href="{{route('profileAdmin')}}">--}}
-{{--                        <i class="fa fa-vcard"></i>--}}
-{{--                        <p>Hồ sơ cá nhân</p>--}}
-{{--                    </a>--}}
-{{--                </li>--}}
-
-{{--                <li class="treeview tab">--}}
-{{--                    <a href="#" class="align-middle">--}}
-{{--                        <i class="fa fa-vcard"></i>--}}
-{{--                        <p>Tài khoản của tôi</p>--}}
-{{--                        <i class="fa fa-angle-left fa-xl"></i>--}}
-{{--                    </a>--}}
-{{--                    <ul class="treeview-menu">--}}
-{{--                        <li id="tab-2"> <a href="{{route('profileAdmin')}}">--}}
-{{--                                <i class="fa fa-circle-o"></i>--}}
-{{--                                <p>Hồ sơ cá nhân</p>--}}
-{{--                            </a></li>--}}
-{{--                        <li id="tab-9"><a href="{{ route('changePwdAdmin')}}"><i class="fa fa-circle-o"></i>Đổi mật khẩu</a></li>--}}
-{{--                    </ul>--}}
-{{--                </li>--}}
-
-{{--                <li class="treeview tab">--}}
-{{--                    <a href="#" class="align-middle">--}}
-{{--                      <i class="fa fa-dashboard"></i>--}}
-{{--                      <p>Quản lý tài khoản</p>--}}
-{{--                      <i class="fa fa-angle-left fa-xl"></i>--}}
-{{--                    </a>--}}
-{{--                    <ul class="treeview-menu">--}}
-{{--                      <li id="tab-3"><a href="{{ route('user.index')}}"><i class="fa fa-circle-o"></i> Tài khoản người dùng</a></li> <!--class="active"-->--}}
-{{--                      <li id="tab-4"><a href="{{ route('seller.index')}}"><i class="fa fa-circle-o"></i> Tài khoản đăng ký bán hàng</a></li>--}}
-{{--                    </ul>--}}
-{{--                </li>--}}
-
-{{--                <li class="tab" id="tab-5">--}}
-{{--                    <a href="{{ route('category.index') }}">--}}
-{{--                        <i class="fa fa-shopping-bag"></i>--}}
-{{--                        <p>Quản lý loại sản phẩm</p>--}}
-{{--                    </a>--}}
-{{--                </li>--}}
-
-{{--                <li class="tab" id="tab-6">--}}
-{{--                    <a href="{{ route('product.index') }}">--}}
-{{--                      <i class="fa fa-shopping-bag"></i>--}}
-{{--                      <p>Quản lý sản phẩm</p>--}}
-{{--                    </a>--}}
-{{--                  </li>--}}
-
-{{--                <li class="tab" id="tab-7">--}}
-{{--                    <a href="{{ route('brand.index') }}">--}}
-{{--                        <i class="fa fa-shopping-bag"></i>--}}
-{{--                        <p>Quản lý thương hiệu</p>--}}
-{{--                    </a>--}}
-{{--                </li>--}}
-{{--                <li class="tab" id="tab-8">--}}
-{{--                    <a href="{{ route('color.index') }}">--}}
-{{--                        <i class="fa fa-shopping-bag"></i>--}}
-{{--                        <p>Quản lý mã màu</p>--}}
-{{--                    </a>--}}
-{{--                </li>--}}
-{{--            </ul>--}}
-{{--        </div>--}}
-{{--    </div>--}}
-{{--    --}}{{----}}{{--container--}}
-{{--    <main>--}}
-{{--        @yield('content')--}}
-{{--    </main>--}}
-{{--</div>--}}
-
-{{--    @yield('js-dashboard')--}}
-
-{{--</body>--}}
 </html>

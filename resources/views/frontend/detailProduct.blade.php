@@ -208,9 +208,11 @@
                             </div>
                         </div>
                     </div>
+                    @if(Auth::user()->role === 'user')
                     <div class="add-to-cart">
                         <button name="addCart" class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> Thêm vào giỏ</button>
                     </div>
+                    @endif
 
                     <ul class="product-links add-to-cart">
                         <li>Thể loại:</li>

@@ -15,6 +15,7 @@ class Seller extends Model
         'name',
         'identity_card',
         'store_name',
+        'slug',
         'logo',
         'address',
         'phone',

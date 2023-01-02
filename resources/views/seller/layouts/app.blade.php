@@ -67,9 +67,9 @@
                     </a>
                 </li>
                 <li class="tab" id="tab-2">
-                    <a href="./user.html">
+                    <a href="{{route('profileSeller')}}">
                         <i class="fa fa-vcard"></i>
-                        <p>Profile Seller</p>
+                        <p>Hồ sơ nhà bán</p>
                     </a>
                 </li>
 
@@ -116,6 +116,14 @@
             // $(this).addClass("active");
             // });
         });
+
+    </script>
+    <script type="text/javascript">
+        var fade_out = function() {
+            $(".alert-block").hide(1000);
+
+        };
+        setTimeout(fade_out, 10000);
 
     </script>
 

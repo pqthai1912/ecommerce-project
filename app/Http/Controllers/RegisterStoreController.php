@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 
 class RegisterStoreController extends Controller
 {
@@ -51,6 +52,7 @@ class RegisterStoreController extends Controller
                     'identity_card'=>$request->input('identity_card'),
                     'phone'=>$request->input('phone'),
                     'store_name'=>$request->input('store_name'),
+                    'slug'=>Str::slug($request->input('store_name')),
                     'address'=>$request->input('address'),];
 
         // kiểm tra có ảnh?
