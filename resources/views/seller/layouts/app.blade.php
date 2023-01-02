@@ -72,6 +72,14 @@
                         <p>Hồ sơ nhà bán</p>
                     </a>
                 </li>
+                @if(!auth()->user()->id_social)
+                    <li class="tab" id="tab-2">
+                        <a href="{{route('changePwdSeller')}}">
+                            <i class="fa fa-lock"></i>
+                            <p>Đổi mật khẩu</p>
+                        </a>
+                    </li>
+                @endif
 
                 <li class="tab" id="tab-3">
                     <a href="{{ route('productSeller.create') }}">
@@ -127,5 +135,10 @@
 
     </script>
 
+    @if($commit = Session::get('commit'))
+        <script>
+            alert('{{$commit}}');
+        </script>
+    @endif
 </body>
 </html>

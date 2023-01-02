@@ -51,4 +51,22 @@ class ChangePasswordController extends Controller
 
         return redirect()->back()->with("success", "Đã đổi mật khẩu thành công!");
     }
+
+    public function changePasswordClient()
+    {
+        if(!auth()->user()->id_social)
+        {
+            return view('frontend.changePassword');
+        }
+        return redirect()->back()->with("commit", "Tài khoản đã uỷ quyền không được đổi mật khẩu!");
+    }
+
+    public function changePasswordSeller()
+    {
+        if(!auth()->user()->id_social)
+        {
+            return view('seller.changePassword');
+        }
+        return redirect()->back()->with("commit", "Tài khoản đã uỷ quyền không được đổi mật khẩu!");
+    }
 }

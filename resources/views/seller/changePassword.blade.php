@@ -1,0 +1,116 @@
+@extends('seller.layouts.app')
+
+@push('styles')
+    <link href="{{ asset('css/profile.css') }}" rel="stylesheet"/>
+@endpush
+
+@section('content')
+<div class="main-panel" id="main-panel">
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-transparent  bg-primary  navbar-absolute">
+    <div class="container-fluid">
+      <div class="navbar-wrapper">
+        <!-- Hiện thanh menu khi thu nhỏ -->
+        <div class="navbar-toggle">
+          <button type="button" class="navbar-toggler">
+            <span class="navbar-toggler-bar bar1"></span>
+            <span class="navbar-toggler-bar bar2"></span>
+            <span class="navbar-toggler-bar bar3"></span>
+          </button>
+        </div>
+        <a class="navbar-brand" href="#pablo">Đổi mật khẩu</a>
+      </div>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation" aria-controls="navigation-index" aria-expanded="false" aria-label="Toggle navigation">
+      </button>
+    </div>
+  </nav>
+  <!-- End Navbar -->
+  <div class="panel-header panel-header-sm">
+  </div>
+  <div class="content">
+      <div class="container">
+          <div class="row justify-content-center">
+              <div class="col-md-8">
+                  <div class="card">
+                      <div class="card-header"><h5>Cập nhật mật khẩu</h5></div>
+
+                      <form action="{{ route('changePwdSellerEdit') }}" method="POST">
+                          @csrf
+                          <div class="card-body">
+                              @include('flash-message')
+                              <div class="mb-3">
+                                  <label for="oldPasswordInput" class="form-label">Mật khẩu cũ</label>
+                                  <input name="old_password" type="password"
+                                         class="form-control @error('old_password') is-invalid @enderror"
+                                         id="oldPasswordInput"
+                                         placeholder="Nhập mật khẩu cũ">
+                                  @error('old_password')
+                                  <span class="text-danger">{{ $message }}</span>
+                                  @enderror
+                              </div>
+                              <div class="mb-3">
+                                  <label for="newPasswordInput" class="form-label">Mật khẩu mới</label>
+                                  <input name="new_password" type="password"
+                                         class="form-control @error('new_password') is-invalid @enderror"
+                                         id="newPasswordInput"
+                                         placeholder="Nhập mật khẩu mới">
+                                  @error('new_password')
+                                  <span class="text-danger">{{ $message }}</span>
+                                  @enderror
+                              </div>
+                              <div class="mb-3">
+                                  <label for="confirmNewPasswordInput" class="form-label">Xác nhận lại mật khẩu
+                                      mới</label>
+                                  <input name="new_password_confirmation" type="password" class="form-control"
+                                         id="confirmNewPasswordInput"
+                                         placeholder="Nhập xác nhận lại mật khẩu mới">
+                              </div>
+
+                          </div>
+
+                          <div class="card-footer">
+                              <button class="btn btn-success">Lưu</button>
+                          </div>
+
+                      </form>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+  <footer class="footer">
+    <div class=" container-fluid ">
+      <div class="copyright" id="copyright">
+        &copy; 2022, Designed by DT
+      </div>
+    </div>
+  </footer>
+</div>
+    <script>
+        $(document).ready(function () {
+            // change image
+            var imagesPreview = function (input) {
+
+                if (input.files) {
+                    var filesAmount = input.files.length;
+
+                    for (i = 0; i < filesAmount; i++) {
+                        var reader = new FileReader();
+
+                        reader.onload = function (e) {
+                            $('#avatar-profile').attr('src', e.target.result);
+                        };
+
+                        reader.readAsDataURL(input.files[i]);
+                    }
+                }
+
+            };
+
+            $('#gallery-photo-add').on('change', function () {
+                imagesPreview(this);
+            });
+
+        });
+    </script>
+@endsection

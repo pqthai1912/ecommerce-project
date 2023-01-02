@@ -79,6 +79,11 @@ Route::middleware(['auth', 'user-access:user', 'verified'])->group(function () {
     // https://localhost/ecommerce/public/profile
     Route::get('profile', [ProfileController::class, 'index'])->name('profileClient');
     Route::post('profile', [ProfileController::class, 'update'])->name('profileClientEdit');
+
+    // https://localhost/ecommerce/public/profile/change-password
+    Route::get('profile/change-password', [ChangePasswordController::class, 'changePasswordClient'])->name('changePwdClient');
+    Route::post('profile/change-password', [ChangePasswordController::class, 'updatePassword'])->name('changePwdClientEdit');
+
 });
 
 // route seller
@@ -102,6 +107,9 @@ Route::group(['prefix' => 'seller'], function () {
 
         Route::get('profile/store', [ProfileStoreController::class, 'index'])->name('profileStore');
         Route::post('profile/store', [ProfileStoreController::class, 'update'])->name('profileStoreEdit');
+
+        Route::get('profile/change-password', [ChangePasswordController::class, 'changePasswordSeller'])->name('changePwdSeller');
+        Route::post('profile/change-password', [ChangePasswordController::class, 'updatePassword'])->name('changePwdSellerEdit');
     });
 });
 
