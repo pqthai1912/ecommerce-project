@@ -18,6 +18,7 @@
                             <form novalidate method="POST" action="{{ route('login') }}">
                                 @csrf
                                 <div class="mb-3">
+                                    <a href="./home" class="link-dark"><i class="fa fa-solid fa-2x me-3 fa-angle-left"></i></a>
                                     <i class="fa fa-shopping-bag fa-2x me-1" style="color: #198754;"></i>
                                     <span class="h3 fw-normal mb-0">DT ECOMMERCE</span>
                                 </div>
