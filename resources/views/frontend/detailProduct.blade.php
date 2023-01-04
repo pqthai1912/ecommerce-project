@@ -85,7 +85,7 @@
             <!-- Product details -->
             <div class="col-md-5">
                 <div class="product-details">
-                    <h2 class="product-name">{{$product->name}}</h2>
+                    <h2 class="product-name">{!! $product->tittle !!}</h2>
                     <div>
                         <div class="product-rating">
                             <i class="fa fa-star"></i>
@@ -208,10 +208,17 @@
                             </div>
                         </div>
                     </div>
-                    @if(Auth::user()->role === 'user')
-                    <div class="add-to-cart">
-                        <button name="addCart" class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> Thêm vào giỏ</button>
-                    </div>
+                    @if(Auth::user())
+                        @if(Auth::user()->role == 'user')
+                            {{--Ngan admin vs seller mua hang--}}
+                            <div class="add-to-cart">
+                                <button name="addCart" class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> Thêm vào giỏ</button>
+                            </div>
+                        @endif
+                    @else
+                        <div class="add-to-cart">
+                            <button name="addCart" class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> Thêm vào giỏ</button>
+                        </div>
                     @endif
 
                     <ul class="product-links add-to-cart">

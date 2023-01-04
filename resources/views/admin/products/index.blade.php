@@ -130,7 +130,7 @@
                 ajax: "{{ route('product.index') }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex'},
-                    {data: 'name', name: 'name'},
+                    {data: 'tittle', name: 'tittle'},
                     {data: 'category_id', name: 'category_id'},
                     {data: 'seller_id', name: 'seller_id'},
                     {data: 'selling_price', name: 'selling_price'},

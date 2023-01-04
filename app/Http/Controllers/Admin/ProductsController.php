@@ -125,15 +125,37 @@ class ProductsController extends Controller
      */
     public function update(Request $request, int $product_id)
     {
-        // mình còn nợ 1 cái input kích thước thiết bị, 1 cái quản lý size (quần áo, dày dép, bla bla)
+        // cần lưu các name của các radio về 1 array để đưa vào csdl !!!
+        $attributes_checkbox = $request->attribute;
+        $attributes_radio = [];
+        $name_product = $request->input('name');
+
+        if($request->dimension){
+            $dimension = $request->dimension;
+            $attributes_radio[] = $dimension;
+            $name_product .= ' '. $request->name_dimension;
+        }
+        if($request->memory){
+            $memory = $request->memory;
+            $attributes_radio[] = $memory;
+            $name_product .= ' '.$request->name_memory;
+        }
+        if($request->volume){
+            $volume = $request->volume;
+            $attributes_radio[] = $volume;
+            $name_product .= ' '.$request->name_memory;
+        }
+        $attributes_arr = array_merge($attributes_checkbox, $attributes_radio);
+
         $product = Category::findOrFail($request->input('category_id'))->products()->where('id',$product_id)->first();
         if($product){
             $product->update([
                 'category_id'=> $request->input('category_id'), // phải giống vs select?
-                'name' => $request->input('name'),
+                'name'=>$request->input('name'),
+                'tittle' => Purifier::clean($name_product), // hiển thị dưới dạng html
                 'brand' => $request->input('brand'),
                 'qty'=> $request->input('qty'),
-                'attributes' => json_encode($request->attribute), // dua ve json
+                'attributes' => json_encode($attributes_arr), // dua ve json
                 'description' => Purifier::clean($request->input('description'),'youtube'), // chống xss
                 'original_price'=> $request->input('original_price'),
                 'selling_price'=> $request->input('selling_price'),

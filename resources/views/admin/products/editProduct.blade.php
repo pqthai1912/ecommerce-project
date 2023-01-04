@@ -40,10 +40,6 @@
 {{--                                    <input type="text" class="form-control" required>--}}
 {{--                                </div>--}}
                                 <div class="form-group">
-                                    <label><b>Tên sản phẩm</b></label>
-                                    <input name="name" type="text" class="form-control" value="{{$product->name}}" required>
-                                </div>
-                                <div class="form-group">
                                     <label><b>Loại sản phẩm</b></label>
                                     <select name="category_id" class="form-control">
                                         @foreach($categories as $category)
@@ -53,10 +49,15 @@
                                     </select>
                                 </div>
                                 <div class="form-group">
-                                    <label for="meta_title">Tiêu đề hiển thị</label>
-                                    <input type="text" class="form-control" id="meta_title" name="meta_title" placeholder="Enter Meta Title" value="{{$product->meta_title}}" maxlength="50" >
+                                    <label><b>Tên sản phẩm</b></label>
+                                    <input name="name" type="text" class="form-control" value="{{$product->name}}" required>
                                 </div>
-                                <div class="form-group">
+
+                                <div class="form-group" style="padding-top: 10px;">
+                                    <label><b>Tiêu đề hiển thị</b></label>
+                                    <h4>{!! $product->tittle !!}</h4>
+                                </div>
+                                <div class="form-group" style="padding-top: 10px;">
                                     <label for="meta_title">Số lượng</label>
                                     <input type="text" class="form-control" id="meta_title" name="qty" placeholder="Enter Meta Title" value="{{$product->qty}}" maxlength="9" >
                                 </div>
@@ -95,6 +96,7 @@
                                 </div>
                             </div>
                         </div>
+                        {{--Cần xử lý được các thuộc tính name khác nhau (dạng radio) r lưu về cùng 1 mảng trc khi đưa vào csdl--}}
                         @php
                             $attributes = json_decode($product->attributes ?? '');
                             //dd($attributes);
@@ -153,18 +155,34 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label><b>Kích thước <span style="font-style: italic; color: red;">(* Nếu có)</span> </b></label>
+                            <label><b>Kích thước <span style="font-style: italic; color: red;">(* Nếu có)</span> </b><br>
+                                <small>Kích thước sẽ tự động được thêm vào tên để dễ phân biệt</small>
+                            </label>
+
                             <div class="row">
                                 @forelse($dimensions as $dimensionItem)
+                                    @if($loop->first)
+                                        <div class="col-md-3">
+                                            <div class="p-2 border mb-3">
+                                                <label>
+                                                    <input type="radio" name="dimension" value="" {{in_array($dimensionItem->id,$attributes) ? '' : 'checked'}}/>
+                                                    Không chọn
+                                                </label>
+                                            </div>
+                                        </div>
+                                    @endif
+
                                     <div class="col-md-3">
                                         <div class="p-2 border mb-3">
                                             <label>
                                                 @if($attributes)
-                                                    <input type="checkbox" name="attribute[]" value="{{ $dimensionItem->id }}"
+                                                    <input class="text" type="hidden" name="name_dimension" value="{{$dimensionItem->value}}">
+                                                    <input type="radio" name="dimension" value="{{ $dimensionItem->id }}"
                                                         {{in_array($dimensionItem->id,$attributes) ? 'checked' : ''}}
                                                     /> {{$dimensionItem->value}}
                                                 @else
-                                                    <input type="checkbox" name="attribute[]" value="{{ $dimensionItem->id }}"/>
+                                                    <input class="text" type="hidden" name="name_dimension" value="{{$dimensionItem->value}}">
+                                                    <input type="radio" name="dimension" value="{{ $dimensionItem->id }}"/>
                                                     {{$dimensionItem->value}}
                                                 @endif
                                             </label>
@@ -178,18 +196,32 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label><b>Bộ nhớ <span style="font-style: italic; color: red;">(* Nếu có)</span> </b></label>
+                            <label><b>Bộ nhớ <span style="font-style: italic; color: red;">(* Nếu có)</span> </b>
+                                <br>
+                                <small>Bộ nhớ sẽ tự động được thêm vào tên để dễ phân biệt</small>
+                            </label>
                             <div class="row">
                                 @forelse($memories as $memoryItem)
+                                    @if($loop->first)
+                                        <div class="col-md-3">
+                                            <div class="p-2 border mb-3">
+                                                <label>
+                                                    <input type="radio" name="memory" value="" {{in_array($memoryItem->id,$attributes) ? '' : 'checked'}}/>
+                                                    Không chọn
+                                                </label>
+                                            </div>
+                                        </div>
+                                    @endif
                                     <div class="col-md-3">
                                         <div class="p-2 border mb-3">
                                             <label>
                                                 @if($attributes)
-                                                    <input type="checkbox" name="attribute[]" value="{{ $memoryItem->id }}"
+                                                    <input class="text" type="hidden" name="name_memory" value="{{$memoryItem->value}}">
+                                                    <input type="radio" name="memory" value="{{ $memoryItem->id }}"
                                                         {{in_array($memoryItem->id,$attributes) ? 'checked' : ''}}
                                                     /> {{$memoryItem->value}}
                                                 @else
-                                                    <input type="checkbox" name="attribute[]" value="{{ $memoryItem->id }}"
+                                                    <input type="radio" name="memory" value="{{ $memoryItem->id }}"
                                                     /> {{$memoryItem->value}}
                                                 @endif
                                             </label>
@@ -203,18 +235,33 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label><b>Thể tích/trọng lượng/diện tích <span style="font-style: italic; color: red;">(* Nếu có)</span></b></label>
+                            <label><b>Thể tích/trọng lượng/diện tích <span style="font-style: italic; color: red;">(* Nếu có)</span></b>
+                                <br>
+                                <small>Thể tích/trọng lượng/diện tích sẽ tự động được thêm vào tên để dễ phân biệt</small>
+                            </label>
                             <div class="row">
                                 @forelse($volumes as $volumeItem)
+                                    @if($loop->first)
+                                        <div class="col-md-3">
+                                            <div class="p-2 border mb-3">
+                                                <label>
+                                                    <input type="radio" name="volume" value="" {{in_array($volumeItem->id,$attributes) ? '' : 'checked'}} />
+                                                    Không chọn
+                                                </label>
+                                            </div>
+                                        </div>
+                                    @endif
                                     <div class="col-md-3">
                                         <div class="p-2 border mb-3">
                                             <label>
                                                 @if($attributes)
-                                                    <input type="checkbox" name="attribute[]" value="{{ $volumeItem->id }}"
+                                                    <input class="text" type="hidden" name="name_volume" value="{{$volumeItem->value}}">
+                                                    <input type="radio" name="volume" value="{{ $volumeItem->id }}"
                                                         {{in_array($volumeItem->id,$attributes) ? 'checked' : ''}}
                                                     /> {!! $volumeItem->value  !!}
                                                 @else
-                                                    <input type="checkbox" name="attribute[]" value="{{ $volumeItem->id }}"
+                                                    <input class="text" type="hidden" name="name_volume" value="{{$volumeItem->value}}">
+                                                    <input type="radio" name="volume" value="{{ $volumeItem->id }}"
                                                     /> {!! $volumeItem->value  !!}
                                                 @endif
                                             </label>
@@ -264,4 +311,5 @@
             </div>
         </div>
     </div>
+
 @endsection

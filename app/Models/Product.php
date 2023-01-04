@@ -11,6 +11,7 @@ class Product extends Model
     // bua sau tiep tuc viết hàm CRUD cho product + triển khai giao diện
     protected $fillable = [
         'name',
+        'tittle',
         'category_id',
         'seller_id',
         'brand',
@@ -24,6 +25,7 @@ class Product extends Model
         'meta_title',
         'meta_keywords',
     ];
+
 
     //sp thuoc 1 the loai
     public function category()
