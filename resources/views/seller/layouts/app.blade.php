@@ -95,7 +95,7 @@
                 </li>
 
                 <li class="tab" id="tab-5">
-                   <a href="#"> {{-- {{route('productSeller.show')}}--}}
+                   <a href="{{route('order.index')}}"> {{-- {{route('productSeller.show')}}--}}
                         <i class="fa fa-gift"></i>
                         <p>Quản lý đơn đặt hàng</p>
                     </a>

@@ -18,8 +18,6 @@ class CheckoutController extends Controller
         $prod_checked_dec = json_decode(urldecode($prod_checked)); // giải mã tham số r parse về array
         $chosen_carts =  Cart::whereIn('id',$prod_checked_dec)->get(); // wherein dùng cho mảng
 
-//        $amount = Cart::select(DB::raw('sum(jumlah * harga) as total'))->get();
-
 //        dd($chosen_carts);
         if($chosen_carts)
             return view('frontend.checkOut', compact('chosen_carts','prod_checked'));

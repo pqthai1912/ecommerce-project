@@ -34,7 +34,7 @@ class Order extends Model
     protected function status(): Attribute
     {
         return new Attribute(
-            get: fn($value)=> ['Chờ xác nhận','Đã xử lý','Đang vận chuyển','Đã giao'][$value],
+            get: fn($value)=> ['Chờ xác nhận','Đã xác nhận','Đang vận chuyển','Đã giao'][$value],
         );
     }
 

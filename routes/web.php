@@ -17,6 +17,7 @@ use App\Http\Controllers\Frontend\CartController;
 use App\Http\Controllers\Frontend\CheckoutController;
 use App\Http\Controllers\Frontend\ConfirmController;
 use App\Http\Controllers\Frontend\FrontendController;
+use App\Http\Controllers\Seller\OrderController;
 use App\Http\Controllers\Seller\ProductsSellerController;
 use App\Http\Controllers\ChangePasswordController;
 use App\Http\Controllers\FacebookController;
@@ -110,6 +111,9 @@ Route::group(['prefix' => 'seller'], function () {
 
         Route::get('profile/change-password', [ChangePasswordController::class, 'changePasswordSeller'])->name('changePwdSeller');
         Route::post('profile/change-password', [ChangePasswordController::class, 'updatePassword'])->name('changePwdSellerEdit');
+
+        // https://localhost/ecommerce/public/seller/productSeller
+        Route::resource('order', OrderController::class);
     });
 });
 

@@ -212,12 +212,12 @@
                         @if(Auth::user()->role == 'user')
                             {{--Ngan admin vs seller mua hang--}}
                             <div class="add-to-cart">
-                                <button name="addCart" class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> Thêm vào giỏ</button>
+                                <button name="addCart" class="add-to-cart-btn" {{$product->qty > 0 ? '' : 'disabled'}}><i class="fa fa-shopping-cart"></i> Thêm vào giỏ</button>
                             </div>
                         @endif
                     @else
                         <div class="add-to-cart">
-                            <button name="addCart" class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> Thêm vào giỏ</button>
+                            <button name="addCart" class="add-to-cart-btn" {{$product->qty > 0 ? '' : 'disabled'}}><i class="fa fa-shopping-cart" ></i> Thêm vào giỏ</button>
                         </div>
                     @endif
 

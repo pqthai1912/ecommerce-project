@@ -60,8 +60,8 @@ class CartController extends Controller
                         // so sanh 2 array co su khac biet hay khong, dung ham array_diff
                         // tat ca thuoc tinh trong gio hang, phai co o trong san pham, neu sp bo thuoc tinh do thi gio hang van tinh san pham do ton tai thi la khac roi
                         $different_attr = array_diff(json_decode($cart->chosen_attribute), $chosen_attribute);
-                        if(count($different_attr) === 0){
-                            // Không có sự khác biệt với giỏ hàng
+                        if(count($different_attr) === 0 and $prod_check->qty > 0){
+                            // Không có sự khác biệt với giỏ hàng và sản phẩm phải còn hàng
                             $cart->update(['qty'=>($cart->qty + $product_qty)]);
                             return response()->json(['code' => 2,'status'=> $prod_check->name. " được thêm vào giỏ hàng lần nữa"]);
                         }
@@ -71,16 +71,19 @@ class CartController extends Controller
 
                 // nếu ra khỏi dc vòng for
                 // chắc chắn có sự khác biệt thuộc tính
-                Cart::create([
-                    'user_id' => auth()->user()->id,
-                    'product_id' => $product_id,
-                    'qty' => $product_qty,
-                    'chosen_attribute' => json_encode($chosen_attribute),
-                ]);
+                if($prod_check->qty > 0){
+                    Cart::create([
+                        'user_id' => auth()->user()->id,
+                        'product_id' => $product_id,
+                        'qty' => $product_qty,
+                        'chosen_attribute' => json_encode($chosen_attribute),
+                    ]);
+                    $count_cart = Cart::where('user_id', Auth::user()->id)->count();
+                    return response()->json(['code' => 3, 'status'=> $prod_check->name. " đã thêm vào giỏ hàng", 'count'=>$count_cart]);
+                }
 
-                $count_cart = Cart::where('user_id', Auth::user()->id)->count();
+                return response()->json(['code' => 0, 'status'=> $prod_check->name. " đã hết hàng"]);
 
-                return response()->json(['code' => 3, 'status'=> $prod_check->name. " đã thêm vào giỏ hàng", 'count'=>$count_cart]);
             }
         }
         else{
