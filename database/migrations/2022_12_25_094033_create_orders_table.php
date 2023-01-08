@@ -28,7 +28,6 @@ return new class extends Migration
             $table->string('message');
             $table->bigInteger('price');
             $table->tinyInteger('payed')->default('0'); // thanh toán chưa?
-            $table->tinyInteger('status')->default('0'); // mặc định đơn hàng đang xử lý
             $table->timestamps();
 
 //            $table->foreign('card_id')->references('id')->on('carts')->onDelete('cascade');

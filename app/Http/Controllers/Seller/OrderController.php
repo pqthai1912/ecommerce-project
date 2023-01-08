@@ -28,6 +28,7 @@ class OrderController extends Controller
                 ->join('orders', 'orders.id', '=', 'order_items.order_id')
                 ->join('sellers','sellers.id', '=',  'products.seller_id')
                 ->where('sellers.id', Auth::user()->profileSeller->id) // tim dung id cua seller
+                ->orderBy('order_items.created_at','desc')
                 ->groupBy('order_id') // nên sẽ ẩn đi 1 cột?
                 ->get();
 
@@ -41,10 +42,11 @@ class OrderController extends Controller
                     $title = '<ul>';
                     foreach ($order_products as $order_product){
                         if($order_product->products->seller_id == Auth::user()->profileSeller->id){
-                            $title .= '<li>'.$order_product->products->tittle. ' <b>x</b> ' . $order_product->qty . '&nbsp;&nbsp;&nbsp;'.
-                                ' <a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$order_product->id.
-                                '" data-original-title="Delete" class="btn btn-danger btn-sm deleteCategory">Hủy</a>'
-                            .'</li>';
+                            $title .= '<li>'.$order_product->products->tittle. ' <b>x</b> ' . $order_product->qty . '&nbsp;&nbsp;&nbsp;';
+                            if($order_product->process_status < 3)
+                                $title .= ' <a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$order_product->id.
+                                    '" data-original-title="Delete" class="btn btn-danger btn-sm deleteCategory">Hủy</a>';
+                            $title .= '</li>';
                         }
                     }
 
@@ -66,26 +68,36 @@ class OrderController extends Controller
                     return $row->name;
                 })
                 ->addColumn('status', function($row){
-                    $status = '';
-                    switch ($row->status){
-                        case(0): {
-                            $status =  'Đang chờ xác nhận';
-                            break;
-                        }
-                        case(1): {
-                            $status =  'Đã xác nhận';
-                            break;
-                        }
-                        case(2): {
-                            $status =  'Đang vận chuyển';
-                            break;
-                        }
-                        case(3): {
-                            $status =  'Đã giao';
-                            break;
+                    $order_products = OrderItem::where('order_id', $row->order_id)->get();
+                    $title = '<ul>';
+                    foreach ($order_products as $order_product){
+                        if($order_product->products->seller_id == Auth::user()->profileSeller->id){
+                            $status = '';
+                            switch ($row->process_status){
+                                case(0): {
+                                    $status =  'Đang chờ xác nhận';
+                                    break;
+                                }
+                                case(1): {
+                                    $status =  'Đã xác nhận';
+                                    break;
+                                }
+                                case(2): {
+                                    $status =  'Đang vận chuyển';
+                                    break;
+                                }
+                                case(3): {
+                                    $status =  'Đã giao';
+                                    break;
+                                }
+                            }
+                            $title .= '<li>'.$status.'</li>';
                         }
                     }
-                    return $status;
+
+                    $title .= '</ul>';
+
+                    return $title;
                 })
                 ->addColumn('action', function($row){
 //                    if (!$row->profileSeller->approved)
@@ -159,10 +171,10 @@ class OrderController extends Controller
     public function update(Request $request, $id)
     {
         //
-        $order = Order::where('bill_id',$id)->update(['status'=>$request->input('status')]);
-        if($order)
-            return redirect()->route('order.index')->with('success','Trạng thái đơn hàng đã được thay đổi');
-        return redirect()->route('order.index')->with('error','Không thể thay đổi trạng thái đơn hàng');
+        $order_item = OrderItem::where('id',$id)->update(['process_status'=>$request->input('status')]);
+        if($order_item)
+            return redirect()->back()->with('success','Trạng thái đơn hàng đã được thay đổi');
+        return redirect()->back()->with('error','Không thể thay đổi trạng thái đơn hàng');
     }
 
     /**

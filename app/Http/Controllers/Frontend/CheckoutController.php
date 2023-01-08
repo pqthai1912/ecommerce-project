@@ -88,7 +88,7 @@ class CheckoutController extends Controller
             'message'=> $request->input(['message']),
             'price'=> $request->input(['price']),
             'payed' => '0',
-            'status'=> '0', // đang xử lý
+//            'status'=> '0', // đang xử lý
         ];
         // vs COD
         if($request->input(['payment']) == 1){

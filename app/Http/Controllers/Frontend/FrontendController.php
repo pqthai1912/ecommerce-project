@@ -50,7 +50,7 @@ class FrontendController extends Controller
             return view('frontend.orderSubmitted', compact('order'));
         }
         // kiểm tra xem thanh toán = pth j, nếu có tham số trả về thì là do vnpay kích hoạt
-        if($_GET['vnp_TxnRef']){
+        if(isset($_GET['vnp_TxnRef'])){
             // lưu lại giá trị here???
             $order2 = Order::where('bill_id', $_GET['vnp_TxnRef']);
             $order2->update(['payed'=>'1']); // cập nhật lại là đã thanh toán r

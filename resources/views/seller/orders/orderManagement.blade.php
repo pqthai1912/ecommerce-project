@@ -159,7 +159,7 @@
                 {data: 'status', name: 'status'},
                 {data: 'action', name: 'action', orderable: false, searchable: false},
             ],
-            order: [[5, 'asc']]
+            order: [[4, 'asc']]
         });
 
         /*------------------------------------------

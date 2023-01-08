@@ -15,9 +15,9 @@
                 <li class="active"><a class="cart-menu" data-toggle="tab" href="#cart">Giỏ hàng <span>
                             ({{App\Models\Cart::where(['user_id'=>Auth::user()->id])->count()}})
                         </span></a></li>
-                <li class="pending"><a data-toggle="tab" href="#pending">Chờ xác nhận <span>({{App\Models\Order::where(['user_id'=>Auth::user()->id, 'status'=>'0'])->count()}})</span></a></li>
-                <li><a data-toggle="tab" href="#approved">Đã xác nhận <span>(9)</span></a></li>
-                <li><a data-toggle="tab" href="#history">Lịch sử mua hàng <span>(99)</span></a></li>
+                <li class="pending"><a data-toggle="tab" href="#pending">Tiến trình đơn hàng
+                        <span>({{$count_process}})</span></a></li>
+                <li><a data-toggle="tab" href="#history">Lịch sử mua hàng <span>({{$count}})</span></a></li>
             </ul>
 
             <div class="tab-content">
@@ -29,141 +29,173 @@
                                 <div class="row">
                                     @if(count($carts) > 0)
                                         <aside class="col-lg-9 col-sm-8 no-padding">
-                                                <div class="card">
-                                                    <div class="table-responsive">
+                                            <div class="card">
+                                                <div class="table-responsive">
 
-                                                        <table class="table table-borderless table-shopping-cart cart-title">
-                                                            <thead class="text-muted">
-                                                            <tr class="text-uppercase cart-title-product">
-                                                                <th><input type="checkbox" class="check_all" onClick="check_uncheck_checkbox(this.checked);"/></th>
-                                                                <th scope="col">Sản phẩm</th>
-                                                                <th scope="col" width="100">Số lượng</th>
-                                                                <th scope="col" >Giá</th>
-                                                                <th scope="col" class="text-right d-none d-md-block" width="200">Thao tác</th>
-                                                            </tr>
-                                                            </thead>
-                                                            @php
-                                                                $total = 0;
-                                                            @endphp
-                                                            @foreach($carts as $cart)
-                                                                <tbody>
-                                                                <tr data-id="{{$cart->id}}">
-                                                                    <td>
-                                                                        <input class="is_checked" name="is_checked" type="checkbox" value="" data-price="{{$cart->products->selling_price}}">
-                                                                        <input  type="hidden" name="id_cart" value="{{$cart->id}}">
-                                                                    </td>
-                                                                    <td>
-                                                                        <figure class="itemside align-items-center">
-                                                                            <div class="aside">
-                                                                                @if($cart->products->productImages->count() > 0)
-                                                                                    <img src="{{url(($cart->products->productImages[0]->image != null) ?
-                                                                                            $cart->products->productImages[0]->image : '/img/giftbox.png')}}" class="img-sm">
-                                                                                @else
-                                                                                    <img src="{{url('/img/giftbox.png')}}" class="img-sm">
-                                                                                @endif
-                                                                            </div>
-                                                                            <figcaption class="info">
-                                                                                <a href="{{url('/category/'.$cart->products->category->slug.'/'.$cart->products->id)}}" class="title text-dark">
-                                                                                    @php
-                                                                                        $hidden_str = strlen(strip_tags($cart->products->name)) > 30 ? '...' : '';
-                                                                                        print_r(substr(strip_tags($cart->products->name),0, 30) . $hidden_str);
-                                                                                    @endphp
-                                                                                </a>
-                                                                                <p class="text-muted small">
-                                                                                    @if($attributes_all and json_decode($cart->chosen_attribute))
-                                                                                        @foreach($attributes_all as $attribute)
-                                                                                            @php
-                                                                                                $chosen_attr = json_decode($cart->chosen_attribute);
-                                                                                            @endphp
-                                                                                            @if(in_array($attribute->id,$chosen_attr))
-                                                                                                @if($attribute->name === 'color')
-                                                                                                    <i class='fa fa-paint-brush' style='font-size:12px;color:{{$attribute->value}};' aria-hidden='true'></i>
-                                                                                                @else
-                                                                                                    <span>
+                                                    <table
+                                                        class="table table-borderless table-shopping-cart cart-title">
+                                                        <thead class="text-muted">
+                                                        <tr class="text-uppercase cart-title-product">
+                                                            <th><input type="checkbox" class="check_all"
+                                                                       onClick="check_uncheck_checkbox(this.checked);"/>
+                                                            </th>
+                                                            <th scope="col">Sản phẩm</th>
+                                                            <th scope="col" width="100">Số lượng</th>
+                                                            <th scope="col">Giá</th>
+                                                            <th scope="col" class="text-right d-none d-md-block"
+                                                                width="200">Thao tác
+                                                            </th>
+                                                        </tr>
+                                                        </thead>
+                                                        @php
+                                                            $total = 0;
+                                                        @endphp
+                                                        @foreach($carts as $cart)
+                                                            <tbody>
+                                                            <tr data-id="{{$cart->id}}">
+                                                                <td>
+                                                                    <input class="is_checked" name="is_checked"
+                                                                           type="checkbox" value=""
+                                                                           data-price="{{$cart->products->selling_price}}">
+                                                                    <input type="hidden" name="id_cart"
+                                                                           value="{{$cart->id}}">
+                                                                </td>
+                                                                <td>
+                                                                    <figure class="itemside align-items-center">
+                                                                        <div class="aside">
+                                                                            @if($cart->products->productImages->count() > 0)
+                                                                                <img src="{{url(($cart->products->productImages[0]->image != null) ?
+                                                                                            $cart->products->productImages[0]->image : '/img/giftbox.png')}}"
+                                                                                     class="img-sm">
+                                                                            @else
+                                                                                <img src="{{url('/img/giftbox.png')}}"
+                                                                                     class="img-sm">
+                                                                            @endif
+                                                                        </div>
+                                                                        <figcaption class="info">
+                                                                            <a href="{{url('/category/'.$cart->products->category->slug.'/'.$cart->products->id)}}"
+                                                                               class="title text-dark">
+                                                                                @php
+                                                                                    $hidden_str = strlen(strip_tags($cart->products->tittle)) > 30 ? '...' : '';
+                                                                                    print_r(substr(strip_tags($cart->products->tittle),0, 30) . $hidden_str);
+                                                                                @endphp
+                                                                            </a>
+                                                                            <p class="text-muted small">
+                                                                                @if($attributes_all and json_decode($cart->chosen_attribute))
+                                                                                    @foreach($attributes_all as $attribute)
+                                                                                        @php
+                                                                                            $chosen_attr = json_decode($cart->chosen_attribute);
+                                                                                        @endphp
+                                                                                        @if(in_array($attribute->id,$chosen_attr))
+                                                                                            @if($attribute->name === 'color')
+                                                                                                <i class='fa fa-paint-brush'
+                                                                                                   style='font-size:12px;color:{{$attribute->value}};'
+                                                                                                   aria-hidden='true'></i>
+                                                                                            @else
+                                                                                                <span>
                                                                                                         {!! $attribute->value !!}
                                                                                                     </span>
-                                                                                                @endif
-                                                                                                /
                                                                                             @endif
-                                                                                        @endforeach
+                                                                                            /
+                                                                                        @endif
+                                                                                    @endforeach
 
-                                                                                        <br>
-                                                                                    @endif
-                                                                                    Thương hiệu: {{$cart->products->brand}}</p> <br>
-                                                                                <a href="#" class="text-success"><i class="icon text-success fa fa-shopping-basket"></i> {{$cart->products->seller->store_name}}</a> <br> <br>
-                                                                                <span class="mess-shop-cart"><i class="icon fa fa-commenting" style="margin-right: 3px"></i></span>
-                                                                            </figcaption>
-                                                                        </figure>
-                                                                    </td>
-                                                                    <td data-qty = "{{$cart->products->qty}}">
-                                                                        @if($cart->qty <= $cart->products->qty)
-                                                                            <input name="qty" type="number" class="form-control text-center product_qty" value="{{$cart->qty}}">
-                                                                        @else
-                                                                            <p style="color: red;">Đã hết hàng</p>
-                                                                        @endif
-                                                                    </td>
-                                                                    <td>
-                                                                        <div class="price-wrap">
-                                                                            <var class="price cart-price" >{{number_format($cart->products->selling_price, 0, '', '.')}}đ</var> <br>
-                                                                            <del class="text-muted">{{number_format($cart->products->original_price, 0, '', '.')}}đ</del>
-                                                                        </div> <!-- price-wrap .// -->
-                                                                    </td>
-                                                                    <td class="text-right d-none d-md-block">
-                                                                        <a type="button" href="" class="btn btn-light btn-delete"><i class="fa fa-trash" style="margin-right: 5px;"></i>Xóa</a>
-                                                                    </td>
-                                                                </tr>
-                                                                </tbody>
-                                                                @php
-                                                                    $total += $cart->qty * $cart->products->selling_price;
-                                                                @endphp
-                                                            @endforeach
-                                                        </table>
-                                                    </div>
-                                                </div> <!-- card.// -->
+                                                                                    <br>
+                                                                                @endif
+                                                                                Thương hiệu: {{$cart->products->brand}}
+                                                                            </p> <br>
+                                                                            <a href="#" class="text-success"><i
+                                                                                    class="icon text-success fa fa-shopping-basket"></i> {{$cart->products->seller->store_name}}
+                                                                            </a> <br> <br>
+                                                                            <span class="mess-shop-cart"><i
+                                                                                    class="icon fa fa-commenting"
+                                                                                    style="margin-right: 3px"></i></span>
+                                                                        </figcaption>
+                                                                    </figure>
+                                                                </td>
+                                                                <td data-qty="{{$cart->products->qty}}">
+                                                                    @if($cart->qty <= $cart->products->qty)
+                                                                        <input name="qty" type="number"
+                                                                               class="form-control text-center product_qty"
+                                                                               value="{{$cart->qty}}">
+                                                                    @else
+                                                                        <p style="color: red;">Đã hết hàng</p>
+                                                                    @endif
+                                                                </td>
+                                                                <td>
+                                                                    <div class="price-wrap">
+                                                                        <var
+                                                                            class="price cart-price">{{number_format($cart->products->selling_price, 0, '', '.')}}
+                                                                            đ</var> <br>
+                                                                        <del
+                                                                            class="text-muted">{{number_format($cart->products->original_price, 0, '', '.')}}
+                                                                            đ
+                                                                        </del>
+                                                                    </div> <!-- price-wrap .// -->
+                                                                </td>
+                                                                <td class="text-right d-none d-md-block">
+                                                                    <a type="button" href=""
+                                                                       class="btn btn-light btn-delete"><i
+                                                                            class="fa fa-trash"
+                                                                            style="margin-right: 5px;"></i>Xóa</a>
+                                                                </td>
+                                                            </tr>
+                                                            </tbody>
+                                                            @php
+                                                                $total += $cart->qty * $cart->products->selling_price;
+                                                            @endphp
+                                                        @endforeach
+                                                    </table>
+                                                </div>
+                                            </div> <!-- card.// -->
                                         </aside> <!-- col.// -->
-                                                <aside class="col-lg-3 col-sm-4 bill-cart">
-                                                    <div class="card mb-3">
-                                                        <div class="card-body">
-                                                            <h3></h3>
-                                                        </div> <!-- card-body.// -->
-                                                    </div> <!-- card.// -->
-                                                    <div class="card">
-                                                        <div class="card-body">
-                                                            <dl class="dlist-align">
-                                                                <dt class="text-secondary">Tạm tính:</dt>
-{{--                                                                {{number_format($total, 0, '', '.')}}--}}
-                                                                <dd class="text-right sum-price" data-original="0">0đ</dd>
-                                                            </dl>
-{{--                                                            <dl class="dlist-align">--}}
-{{--                                                                <dt>Giảm giá:</dt>--}}
-{{--                                                                <dd class="text-right text-sale">- 10.00</dd>--}}
-{{--                                                            </dl>--}}
-                                                            <hr style="background-color: rgb(196, 195, 195); height: 1px; border: none;">
-                                                            <dl class="dlist-align">
-                                                                <dt class="text-secondary">Tổng tiền:</dt>
-                                                                <dd class="text-right text-dark b sum-price" data-original="0" style="font-weight: bold;">0đ</dd>
-                                                            </dl>
-{{--                                                            <p class="text-center mb-3">--}}
-{{--                                                                <img src="{{url('/img/payments.png')}}" height="26">--}}
-{{--                                                            </p>--}}
-                                                            @if($carts->count() > 0)
-                                                                <a href="#" class="btn btn-danger btn-block disabled" id="payment">Đi tới thanh toán</a>
-                                                            @endif
-                                                        </div> <!-- card-body.// -->
-                                                    </div> <!-- card.// -->
-                                                </aside> <!-- col.// -->
-                                            <!-- table-responsive.// -->
+                                        <aside class="col-lg-3 col-sm-4 bill-cart">
+                                            <div class="card mb-3">
+                                                <div class="card-body">
+                                                    <h3></h3>
+                                                </div> <!-- card-body.// -->
+                                            </div> <!-- card.// -->
+                                            <div class="card">
+                                                <div class="card-body">
+                                                    <dl class="dlist-align">
+                                                        <dt class="text-secondary">Tạm tính:</dt>
+                                                        {{--                                                                {{number_format($total, 0, '', '.')}}--}}
+                                                        <dd class="text-right sum-price" data-original="0">0đ</dd>
+                                                    </dl>
+                                                    {{--                                                            <dl class="dlist-align">--}}
+                                                    {{--                                                                <dt>Giảm giá:</dt>--}}
+                                                    {{--                                                                <dd class="text-right text-sale">- 10.00</dd>--}}
+                                                    {{--                                                            </dl>--}}
+                                                    <hr style="background-color: rgb(196, 195, 195); height: 1px; border: none;">
+                                                    <dl class="dlist-align">
+                                                        <dt class="text-secondary">Tổng tiền:</dt>
+                                                        <dd class="text-right text-dark b sum-price" data-original="0"
+                                                            style="font-weight: bold;">0đ
+                                                        </dd>
+                                                    </dl>
+                                                    {{--                                                            <p class="text-center mb-3">--}}
+                                                    {{--                                                                <img src="{{url('/img/payments.png')}}" height="26">--}}
+                                                    {{--                                                            </p>--}}
+                                                    @if($carts->count() > 0)
+                                                        <a href="#" class="btn btn-danger btn-block disabled"
+                                                           id="payment">Đi tới thanh toán</a>
+                                                    @endif
+                                                </div> <!-- card-body.// -->
+                                            </div> <!-- card.// -->
+                                        </aside> <!-- col.// -->
+                                        <!-- table-responsive.// -->
 
-                                            {{--<div class="shop-cart text-right">--}}
-                                            {{--<a href="#" class="text-success"><i class="icon text-success fa fa-shopping-basket"></i> Tên Shop</a>--}}
-                                            {{--<span class="mess-shop-cart"><i class="icon fa fa-commenting" style="margin-right: 3px"></i>Chat</span>--}}
-                                            {{--</div> <!-- card-body.// -->--}}
+                                        {{--<div class="shop-cart text-right">--}}
+                                        {{--<a href="#" class="text-success"><i class="icon text-success fa fa-shopping-basket"></i> Tên Shop</a>--}}
+                                        {{--<span class="mess-shop-cart"><i class="icon fa fa-commenting" style="margin-right: 3px"></i>Chat</span>--}}
+                                        {{--</div> <!-- card-body.// -->--}}
 
-                                @else
-                                    <div class="table-responsive text-center">
-                                        <div style="margin-top: 20px;"><strong>Không có sản phẩm nào trong giỏ hàng.</strong></div>
-                                    </div>
-                                @endif
+                                    @else
+                                        <div class="table-responsive text-center">
+                                            <div style="margin-top: 20px;"><strong>Không có sản phẩm nào trong giỏ
+                                                    hàng.</strong></div>
+                                        </div>
+                                    @endif
                                 </div> <!-- row.// -->
                             </div>
                         </section>
@@ -177,310 +209,216 @@
                         <section class="summary-cart">
                             <div class="container">
                                 <div class="row">
-                                @if(count($orders_wait) > 0)
-                                    <aside class="col-lg-9 col-sm-12 no-padding">
-                                    @foreach($orders_wait as $order)
-                                        <div class="card waiting-confirm" data-order="{{$order->id}}">
-                                            <div class="table-responsive">
+                                    @if(count($orders_wait) > 0)
+                                        <aside class="col-lg-9 col-sm-12 no-padding">
+                                            @php $isDone = false; @endphp
+                                            @foreach($orders_wait as $order)
+                                                @php $isCancel = []; $c=0; @endphp
+                                                {{--Chạy 1 vòng để check trc--}}
+                                                @foreach($order->order_items as $key => $item)
+                                                    @if($item->process_status >= '3')
+                                                        @php $isDone = true; @endphp
+                                                    @endif
+                                                    @php $c++; @endphp
+                                                @endforeach
+                                                {{-- Còn sản phẩm--}}
+                                                @if($isDone === false || $c > 1)
+                                                    <div class="card waiting-confirm" data-order="{{$order->id}}">
+                                                        <div class="table-responsive">
 
-                                                <table class="table table-borderless table-shopping-cart cart-title">
-                                                    <thead class="text-muted">
-{{--                                                    @if($loop->first)--}}
-{{--                                                    <tr class="small text-uppercase">--}}
-{{--                                                        <th scope="col">Mã hóa đơn</th>--}}
+                                                            <table
+                                                                class="table table-borderless table-shopping-cart cart-title">
+                                                                <thead class="text-muted">
+                                                                @if($loop->first)
+                                                                    <tr class="small text-uppercase">
+                                                                        <th scope="col">Mã hóa đơn</th>
+                                                                        <th scope="col">Sản phẩm</th>
+                                                                        <th scope="col" width="100">Số lượng</th>
+                                                                        <th scope="col"
+                                                                            class="text-right d-none d-md-block">Giá
+                                                                        </th>
+                                                                        <th scope="col">Trạng thái</th>
+                                                                    </tr>
+                                                                @else
+                                                                    <tr class="small text-uppercase">
+                                                                        <th scope="col"></th>
+                                                                        <th scope="col"></th>
+                                                                        <th scope="col" width="100"></th>
+                                                                        <th scope="col"
+                                                                            class="text-right d-none d-md-block"></th>
+                                                                        <th scope="col"></th>
+                                                                    </tr>
+                                                                @endif
 
-{{--                                                        <th scope="col">Sản phẩm</th>--}}
-{{--                                                        <th scope="col" width="100">Số lượng</th>--}}
-{{--                                                        <th scope="col" class="text-right d-none d-md-block">Giá</th>--}}
-{{--                                                    </tr>--}}
-{{--                                                    @else--}}
-{{--                                                    <tr class="small text-uppercase">--}}
-{{--                                                        <th scope="col"></th>--}}
-{{--                                                        <th scope="col"></th>--}}
-{{--                                                        <th scope="col" width="100"></th>--}}
-{{--                                                        <th scope="col" class="text-right d-none d-md-block"></th>--}}
-{{--                                                    </tr>--}}
-{{--                                                    @endif--}}
-                                                        <tr class="small text-uppercase">
-                                                            <th scope="col">Mã hóa đơn</th>
+                                                                </thead>
+                                                                <tbody>
 
-                                                            <th scope="col">Sản phẩm</th>
-                                                            <th scope="col" width="100">Số lượng</th>
-                                                            <th scope="col" class="text-right d-none d-md-block">Giá</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
+                                                                @foreach($order->order_items as $key => $item)
 
-                                                        @foreach($order->order_items as $key => $item)
-
-                                                        <tr data-id="{{$item->id}}">
-                                                            @if($key === 0)
-                                                                <td rowspan="{{$orders_wait->count()}}">#{{$order->bill_id}}
-                                                                <br>
-                                                                    (<span style="font-size: 12px;">Ngày đặt: 02/12/2022</span>)
-                                                                </td>
-                                                            @endif
-
-                                                            <td>
-                                                                <figure class="itemside align-items-center">
-                                                                    <div class="aside">
-                                                                        @if($item->products->productImages->count() > 0)
-                                                                            <img src="{{url(($item->products->productImages[0]->image != null) ?
-                                                                                            $item->products->productImages[0]->image : '/img/giftbox.png')}}" class="img-sm">
-                                                                        @else
-                                                                            <img src="{{url('/img/giftbox.png')}}" class="img-sm">
-                                                                        @endif
-                                                                    </div>
-                                                                    <figcaption class="info">
-                                                                        <a href="{{url('/category/'.$item->products->category->slug.'/'.$item->products->id)}}" class="title text-dark">
-                                                                            @php
-                                                                                $hidden_str = strlen(strip_tags($item->products->name)) > 30 ? '...' : '';
-                                                                                print_r(substr(strip_tags($item->products->name),0, 30) . $hidden_str);
-                                                                            @endphp
-                                                                        </a>
-                                                                        <p class="text-muted small">
-                                                                            @if($attributes_all and json_decode($item->chosen_attribute))
-                                                                                @foreach($attributes_all as $attribute)
-                                                                                    @php
-                                                                                        $chosen_attr = json_decode($item->chosen_attribute);
-                                                                                    @endphp
-                                                                                    @if(in_array($attribute->id,$chosen_attr))
-                                                                                        {{ $loop->first ? '' : '/' }}
-                                                                                        @if($attribute->name === 'color')
-                                                                                            <i class='fa fa-paint-brush' style='font-size:12px;color:{{$attribute->value}};' aria-hidden='true'></i>
-                                                                                        @else
-                                                                                            <span>
-                                                                                                {!! $attribute->value !!}
-                                                                                            </span>
-                                                                                        @endif
-                                                                                    @endif
-                                                                                @endforeach
-                                                                                <br>
+                                                                        {{--NẾu vào đây thì set = fasle--}}
+                                                                        <tr data-id="{{$item->id}}">
+                                                                            @if($key === 0)
+                                                                                <td rowspan="{{$orders_wait->count()}}">
+                                                                                    #{{$order->bill_id}}
+                                                                                    <br>
+                                                                                    (<span style="font-size: 12px;">Ngày đặt: {{ date('d-m-Y', strtotime($item->created_at))}}</span>)
+                                                                                </td>
                                                                             @endif
-                                                                            Thương hiệu: {{$item->products->brand}}</p> <br>
-                                                                        <a href="#" class="text-success"><i class="icon text-success fa fa-shopping-basket"></i> {{$item->products->seller->store_name}}</a> <br> <br>
-                                                                        <span class="mess-shop-cart"><i class="icon fa fa-commenting" style="margin-right: 3px"></i></span>
-                                                                    </figcaption>
-                                                                </figure>
-                                                            </td>
-                                                            <td>
-                                                                <input name="qty" type="number" class="form-control text-center product_qty" value="{{$item->qty}}" disabled>
-                                                            </td>
-                                                            <td>
-                                                                <div class="price-wrap">
-                                                                    <div class="price-wrap text-right">
-                                                                        <var class="price cart-price" >{{number_format($item->products->selling_price * $item->qty, 0, '', '.')}}đ</var>
-                                                                        @if($item->qty > 1)
-                                                                            <br>
-                                                                            <small class="text-muted"> {{number_format($item->products->selling_price, 0, '', '.')}}đ / sản phẩm</small>
+
+                                                                            <td>
+                                                                                <figure
+                                                                                    class="itemside align-items-center">
+                                                                                    <div class="aside">
+                                                                                        @if($item->products->productImages->count() > 0)
+                                                                                            <img src="{{url(($item->products->productImages[0]->image != null) ?
+                                                                                                $item->products->productImages[0]->image : '/img/giftbox.png')}}"
+                                                                                                 class="img-sm">
+                                                                                        @else
+                                                                                            <img
+                                                                                                src="{{url('/img/giftbox.png')}}"
+                                                                                                class="img-sm">
+                                                                                        @endif
+                                                                                    </div>
+                                                                                    <figcaption class="info">
+                                                                                        <a href="{{url('/category/'.$item->products->category->slug.'/'.$item->products->id)}}"
+                                                                                           class="title text-dark">
+                                                                                            @php
+                                                                                                $hidden_str = strlen(strip_tags($item->products->tittle)) > 30 ? '...' : '';
+                                                                                                print_r(substr(strip_tags($item->products->tittle),0, 30) . $hidden_str);
+                                                                                            @endphp
+                                                                                        </a>
+                                                                                        <p class="text-muted small">
+                                                                                            @if($attributes_all and json_decode($item->chosen_attribute))
+                                                                                                @foreach($attributes_all as $attribute)
+                                                                                                    @php
+                                                                                                        $chosen_attr = json_decode($item->chosen_attribute);
+                                                                                                    @endphp
+                                                                                                    @if(in_array($attribute->id,$chosen_attr))
+                                                                                                        {{ $loop->first ? '' : '/' }}
+                                                                                                        @if($attribute->name === 'color')
+                                                                                                            <i class='fa fa-paint-brush'
+                                                                                                               style='font-size:12px;color:{{$attribute->value}};'
+                                                                                                               aria-hidden='true'></i>
+                                                                                                        @else
+                                                                                                            <span>
+                                                                                                    {!! $attribute->value !!}
+                                                                                                </span>
+                                                                                                        @endif
+                                                                                                    @endif
+                                                                                                @endforeach
+                                                                                                <br>
+                                                                                            @endif
+                                                                                            Thương
+                                                                                            hiệu: {{$item->products->brand}}
+                                                                                        </p> <br>
+                                                                                        <a href="#"
+                                                                                           class="text-success"><i
+                                                                                                class="icon text-success fa fa-shopping-basket"></i> {{$item->products->seller->store_name}}
+                                                                                        </a> <br> <br>
+                                                                                        <span class="mess-shop-cart"><i
+                                                                                                class="icon fa fa-commenting"
+                                                                                                style="margin-right: 3px"></i></span>
+                                                                                    </figcaption>
+                                                                                </figure>
+                                                                            </td>
+                                                                            <td>
+                                                                                <input name="qty" type="number"
+                                                                                       class="form-control text-center product_qty"
+                                                                                       value="{{$item->qty}}" disabled>
+                                                                            </td>
+                                                                            <td>
+                                                                                <div class="price-wrap">
+                                                                                    <div class="price-wrap text-right">
+                                                                                        <var
+                                                                                            class="price cart-price">{{number_format($item->products->selling_price * $item->qty, 0, '', '.')}}
+                                                                                            đ</var>
+                                                                                        @if($item->qty > 1)
+                                                                                            <br>
+                                                                                            <small
+                                                                                                class="text-muted"> {{number_format($item->products->selling_price, 0, '', '.')}}
+                                                                                                đ / sản phẩm</small>
+                                                                                        @endif
+                                                                                    </div> <!-- price-wrap .// -->
+                                                                                    {{--                                                                    <del class="text-muted">{{number_format($order->products->original_price, 0, '', '.')}}đ</del>--}}
+                                                                                </div> <!-- price-wrap .// -->
+                                                                            </td>
+                                                                            @if($item->process_status == '0')
+                                                                                @php $isCancel[] = true; @endphp
+                                                                                <td>Chờ xác nhận</td>
+                                                                            @elseif($item->process_status == '1')
+                                                                                @php $isCancel[] = false; @endphp
+                                                                                <td>Đã xác nhận</td>
+                                                                            @elseif($item->process_status == '2')
+                                                                                @php $isCancel[] = false; @endphp
+                                                                                <td>
+                                                                                    <p>Đang vận chuyển</p>
+                                                                                    <small style="color: red;">Đã nhận
+                                                                                        được hàng?</small>
+                                                                                    <form
+                                                                                        action="{{route('accept',$item->id)}}"
+                                                                                        method="post">
+                                                                                        @csrf
+                                                                                        @method('put')
+                                                                                        <button class="btn-primary"
+                                                                                                onclick="return confirm('Bạn có chắc muốn thanh toán cho sản phẩm này?')">
+                                                                                            Đồng ý
+                                                                                        </button>
+                                                                                    </form>
+
+                                                                                </td>
+                                                                            @elseif($item->process_status == '3')
+                                                                                @php $isCancel[] = false; @endphp
+                                                                                <td>Đã giao</td>
+                                                                            @endif
+                                                                        </tr>
+
+                                                                @endforeach
+
+                                                                </tbody>
+
+                                                            </table>
+                                                        </div> <!-- table-responsive.// -->
+
+                                                        <div class="shop-cart">
+                                                            <div class="row">
+                                                                <div class="col-lg-6 col-xs-6"
+                                                                     style="margin-top: 12px;">
+                                                                    </div>
+                                                                <div class="col-lg-6 col-xs-6 text-right">
+                                                                    <span class="total-cart">Tổng tiền: {{number_format($order->price, 0, '', '.')}}đ</span>
+                                                                    @if(isset($isCancel))
+                                                                        @if(count(array_unique($isCancel)) === 1 && end($isCancel) === true)
+                                                                            <form>
+                                                                                @csrf
+                                                                                @method('delete')
+                                                                                <button type="submit"
+                                                                                        class="cancel-shop-cart">Hủy
+                                                                                    đơn hàng
+                                                                                </button>
+                                                                            </form>
                                                                         @endif
-                                                                    </div> <!-- price-wrap .// -->
-{{--                                                                    <del class="text-muted">{{number_format($order->products->original_price, 0, '', '.')}}đ</del>--}}
-                                                                </div> <!-- price-wrap .// -->
-                                                            </td>
-                                                        </tr>
+                                                                    @endif
+                                                                </div>
+                                                            </div>
+                                                        </div> <!-- card-body.// -->
 
-                                                        @endforeach
-                                                    </tbody>
+                                                    </div> <!-- card.// -->
 
-                                                </table>
-                                            </div> <!-- table-responsive.// -->
-                                            <div class="shop-cart">
-                                                <div class="row">
-                                                    <div class="col-lg-6 col-xs-6" style="margin-top: 12px;">
-{{--                                                        <a href="#" class="text-success"><i class="icon text-success fa fa-shopping-basket"></i> Tên Shop</a>--}}
-{{--                                                        <span class="mess-shop-cart"><i class="icon fa fa-commenting" style="margin-right: 3px"></i>Chat</span>--}}
-{{--                                                        <span style="font-size: 12px;">Ngày đặt: 02/12/2022</span>--}}
-                                                    </div>
-                                                    <div class="col-lg-6 col-xs-6 text-right">
-                                                        <span class="total-cart">Tổng tiền: {{number_format($order->price, 0, '', '.')}}đ</span>
-                                                        <form>
-                                                            @csrf
-                                                            @method('delete')
-                                                            <button type="submit" class="cancel-shop-cart">Hủy đơn hàng</button>
-                                                        </form>
-                                                    </div>
-                                                </div>
-                                            </div> <!-- card-body.// -->
-                                        </div> <!-- card.// -->
-                                    @endforeach
-                                    </aside> <!-- col.// -->
-                                @else
-                                    <div class="table-responsive text-center">
-                                        <div style="margin-top: 20px;"><strong>Không có sản phẩm nào trong giỏ hàng.</strong></div>
-                                    </div>
-                                @endif
+                                                @else
+                                                    @php $isDone = false; @endphp
+                                                @endif
+                                            @endforeach
+                                        </aside> <!-- col.// -->
+                                    @else
+                                        <div class="table-responsive text-center">
+                                            <div style="margin-top: 20px;"><strong>Không có sản phẩm nào trong giỏ
+                                                    hàng.</strong></div>
+                                        </div>
+                                    @endif
                                 </div> <!-- row.// -->
                             </div>
                         </section>
                     </main>
-                </div>
-
-                {{--  Đã xác nhận --}}
-                <div id="approved" class="tab-pane fade">
-                    <main class="main-content">
-                        <section class="summary-cart">
-                            <div class="container">
-                                <div class="row">
-                                    <aside class="col-lg-9 col-sm-12 no-padding">
-                                        <div class="card">
-                                            <div class="table-responsive">
-                                                <table class="table table-borderless table-shopping-cart cart-title">
-                                                    <thead class="text-muted">
-                                                    <tr class="small text-uppercase">
-                                                        <th scope="col">Product</th>
-                                                        <th scope="col" width="100">Quantity</th>
-                                                        <th scope="col" width="120" class="text-right d-none d-md-block">Price</th>
-                                                    </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                    <tr>
-                                                        <td>
-                                                            <figure class="itemside align-items-center">
-                                                                <div class="aside">
-                                                                    <img src="./img/product01.png" class="img-sm">
-                                                                </div>
-                                                                <figcaption class="info">
-                                                                    <a href="#" class="title text-dark">Camera Canon EOS M50 Kit</a>
-                                                                    <p class="text-muted small">Matrix: 25 Mpx <br> Brand: Canon</p>
-                                                                </figcaption>
-                                                            </figure>
-                                                        </td>
-                                                        <td>
-                                                            <input type="number" class="form-control" value="1" disabled>
-                                                        </td>
-                                                        <td>
-                                                            <div class="price-wrap text-right">
-                                                                <var class="price">$1156.00</var>
-                                                                <small class="text-muted"> $315.20 each</small>
-                                                            </div> <!-- price-wrap .// -->
-                                                        </td>
-                                                    </tr>
-
-                                                    <tr>
-                                                        <td>
-                                                            <figure class="itemside align-items-center">
-                                                                <div class="aside">
-                                                                    <img src="./img/product08.png" class="img-sm">
-                                                                </div>
-                                                                <figcaption class="info">
-                                                                    <a href="#" class="title text-dark">Gamepad Sony DualShock 4</a>
-                                                                    <p class="small text-muted">Version: CUH-ZCT2E <br> Brand: Sony</p>
-                                                                </figcaption>
-                                                            </figure>
-                                                        </td>
-                                                        <td>
-                                                            <input type="number" class="form-control" value="1" disabled>
-                                                        </td>
-                                                        <td>
-                                                            <div class="price-wrap text-right">
-                                                                <var class="price">$98.0000</var>
-                                                                <small class="text-muted"> $578.00 each</small>
-                                                            </div> <!-- price-wrap .// -->
-                                                        </td>
-                                                    </tr>
-                                                    </tbody>
-                                                </table>
-                                            </div> <!-- table-responsive.// -->
-                                            <div class="shop-cart">
-                                                <div class="row">
-                                                    <div class="col-lg-8 col-xs-8">
-                                                        <a href="#" class="text-success"><i class="icon text-success fa fa-shopping-basket"></i> Tên Shop</a>
-                                                        <span class="mess-shop-cart"><i class="icon fa fa-commenting" style="margin-right: 3px"></i>Chat</span>
-                                                        <span style="font-size: 12px;">Ngày đặt: 02/12/2022</span>
-                                                    </div>
-                                                    <div class="col-lg-4 ol-xs-4 text-right">
-                                                        <p class="total-cart">Tổng tiền: 1950165</p>
-                                                    </div>
-                                                </div>
-
-
-
-                                            </div> <!-- card-body.// -->
-                                        </div> <!-- card.// -->
-
-                                        <div class="card">
-                                            <div class="table-responsive">
-                                                <table class="table table-borderless">
-                                                    <thead class="text-muted">
-                                                    <tr class="small text-uppercase">
-                                                        <th scope="col"></th>
-                                                        <th scope="col" width="100"></th>
-                                                        <th scope="col" width="120" class="text-right d-none d-md-block"></th>
-                                                    </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                    <tr>
-                                                        <td>
-                                                            <figure class="itemside align-items-center">
-                                                                <div class="aside">
-                                                                    <img src="./img/product01.png" class="img-sm">
-                                                                </div>
-                                                                <figcaption class="info">
-                                                                    <a href="#" class="title text-dark">Camera Canon EOS M50 Kit</a>
-                                                                    <p class="text-muted small">Matrix: 25 Mpx <br> Brand: Canon</p>
-                                                                </figcaption>
-                                                            </figure>
-                                                        </td>
-                                                        <td>
-                                                            <input type="number" class="form-control" value="1" disabled>
-                                                        </td>
-                                                        <td>
-                                                            <div class="price-wrap text-right">
-                                                                <var class="price">$1156.00</var>
-                                                                <small class="text-muted"> $315.20 each</small>
-                                                            </div> <!-- price-wrap .// -->
-                                                        </td>
-                                                    </tr>
-
-                                                    <tr>
-                                                        <td>
-                                                            <figure class="itemside align-items-center">
-                                                                <div class="aside">
-                                                                    <img src="./img/product08.png" class="img-sm">
-                                                                </div>
-                                                                <figcaption class="info">
-                                                                    <a href="#" class="title text-dark">Gamepad Sony DualShock 4</a>
-                                                                    <p class="small text-muted">Version: CUH-ZCT2E <br> Brand: Sony</p>
-                                                                </figcaption>
-                                                            </figure>
-                                                        </td>
-                                                        <td>
-                                                            <input type="number" class="form-control" value="1" disabled>
-                                                        </td>
-                                                        <td>
-                                                            <div class="price-wrap text-right">
-                                                                <var class="price">$98.0000</var>
-                                                                <small class="text-muted"> $578.00 each</small>
-                                                            </div> <!-- price-wrap .// -->
-                                                        </td>
-                                                    </tr>
-                                                    </tbody>
-                                                </table>
-                                            </div> <!-- table-responsive.// -->
-                                            <div class="shop-cart">
-                                                <div class="row">
-                                                    <div class="col-lg-8 col-xs-8">
-                                                        <a href="#" class="text-success"><i class="icon text-success fa fa-shopping-basket"></i> Tên Shop</a>
-                                                        <span class="mess-shop-cart"><i class="icon fa fa-commenting" style="margin-right: 3px"></i>Chat</span>
-                                                        <span style="font-size: 12px;">Ngày đặt: 02/12/2022</span>
-                                                    </div>
-                                                    <div class="col-lg-4 ol-xs-4 text-right">
-                                                        <p class="total-cart">Tổng tiền: 1950165</p>
-                                                    </div>
-                                                </div>
-
-
-
-                                            </div> <!-- card-body.// -->
-                                        </div> <!-- card.// -->
-                                    </aside> <!-- col.// -->
-                                </div> <!-- row.// -->
-                            </div>
-                        </section>
-                    </main>
-
-
                 </div>
 
                 {{--  Lịch sử mua hàng --}}
@@ -489,161 +427,299 @@
                         <section class="summary-cart">
                             <div class="container">
                                 <div class="row">
-                                    <aside class="col-lg-9 col-sm-12 no-padding">
-                                        <div class="card">
-                                            <div class="table-responsive">
-                                                <table class="table table-borderless table-shopping-cart cart-title">
-                                                    <thead class="text-muted">
-                                                    <tr class="small text-uppercase">
-                                                        <th scope="col">Product</th>
-                                                        <th scope="col" width="100">Quantity</th>
-                                                        <th scope="col" width="120" class="text-right d-none d-md-block">Price</th>
-                                                    </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                    <tr>
-                                                        <td>
-                                                            <figure class="itemside align-items-center">
-                                                                <div class="aside">
-                                                                    <img src="./img/product01.png" class="img-sm">
-                                                                </div>
-                                                                <figcaption class="info">
-                                                                    <a href="#" class="title text-dark">Camera Canon EOS M50 Kit</a>
-                                                                    <p class="text-muted small">Matrix: 25 Mpx <br> Brand: Canon</p>
-                                                                </figcaption>
-                                                            </figure>
-                                                        </td>
-                                                        <td>
-                                                            <input type="number" class="form-control" value="1" disabled>
-                                                        </td>
-                                                        <td>
-                                                            <div class="price-wrap text-right">
-                                                                <var class="price">$1156.00</var>
-                                                                <small class="text-muted"> $315.20 each</small>
-                                                            </div> <!-- price-wrap .// -->
-                                                        </td>
-                                                    </tr>
+                                    @if(count($orders_wait) > 0)
+                                        <aside class="col-lg-9 col-sm-12 no-padding">
+                                            <div class="card waiting-confirm" data-order="{{$order->id}}">
+                                                <div class="table-responsive">
+                                                    <table
+                                                        class="table table-borderless table-shopping-cart cart-title">
+                                                        <thead class="text-muted">
+                                                        <tr class="small text-uppercase">
+                                                            <th scope="col">Mã hóa đơn</th>
+                                                            <th scope="col">Sản phẩm</th>
+                                                            <th scope="col" width="100">Số lượng</th>
+                                                            <th scope="col" class="text-right d-none d-md-block">Giá
+                                                            </th>
+                                                            <th scope="col">Trạng thái</th>
+                                                        </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                        @foreach($orders_wait as $order)
 
-                                                    <tr>
-                                                        <td>
-                                                            <figure class="itemside align-items-center">
-                                                                <div class="aside">
-                                                                    <img src="./img/product08.png" class="img-sm">
-                                                                </div>
-                                                                <figcaption class="info">
-                                                                    <a href="#" class="title text-dark">Gamepad Sony DualShock 4</a>
-                                                                    <p class="small text-muted">Version: CUH-ZCT2E <br> Brand: Sony</p>
-                                                                </figcaption>
-                                                            </figure>
-                                                        </td>
-                                                        <td>
-                                                            <input type="number" class="form-control" value="1" disabled>
-                                                        </td>
-                                                        <td>
-                                                            <div class="price-wrap text-right">
-                                                                <var class="price">$98.0000</var>
-                                                                <small class="text-muted"> $578.00 each</small>
-                                                            </div> <!-- price-wrap .// -->
-                                                        </td>
-                                                    </tr>
-                                                    </tbody>
-                                                </table>
-                                            </div> <!-- table-responsive.// -->
-                                            <div class="shop-cart">
-                                                <div class="row">
-                                                    <div class="col-lg-8 col-xs-8">
-                                                        <a href="#" class="text-success"><i class="icon text-success fa fa-shopping-basket"></i> Tên Shop</a>
-                                                        <span class="mess-shop-cart"><i class="icon fa fa-commenting" style="margin-right: 3px"></i>Chat</span>
-                                                        <span style="font-size: 12px;">Ngày đặt: 02/12/2022</span>
-                                                    </div>
-                                                    <div class="col-lg-4 ol-xs-4 text-right">
-                                                        <p class="total-cart">Tổng tiền: 1950165</p>
-                                                    </div>
-                                                </div>
+                                                            @foreach($order->order_items as $key => $item)
+                                                                @if($item->process_status == '3')
+                                                                    <tr data-id="{{$item->id}}">
+                                                                        <td>#{{$order->bill_id}}<br>
+                                                                            (<span
+                                                                                style="font-size: 12px;">Ngày đặt: {{ date('d-m-Y', strtotime($item->created_at))}}</span>)
+                                                                        </td>
+                                                                        <td>
+                                                                            <figure class="itemside align-items-center">
+                                                                                <div class="aside">
+                                                                                    @if($item->products->productImages->count() > 0)
+                                                                                        <img src="{{url(($item->products->productImages[0]->image != null) ?
+                                                                                                $item->products->productImages[0]->image : '/img/giftbox.png')}}"
+                                                                                             class="img-sm">
+                                                                                    @else
+                                                                                        <img
+                                                                                            src="{{url('/img/giftbox.png')}}"
+                                                                                            class="img-sm">
+                                                                                    @endif
+                                                                                </div>
+                                                                                <figcaption class="info">
+                                                                                    <a href="{{url('/category/'.$item->products->category->slug.'/'.$item->products->id)}}"
+                                                                                       class="title text-dark">
+                                                                                        @php
+                                                                                            $hidden_str = strlen(strip_tags($item->products->tittle)) > 30 ? '...' : '';
+                                                                                            print_r(substr(strip_tags($item->products->tittle),0, 30) . $hidden_str);
+                                                                                        @endphp
+                                                                                    </a>
+                                                                                    <p class="text-muted small">
+                                                                                        @if($attributes_all and json_decode($item->chosen_attribute))
+                                                                                            @foreach($attributes_all as $attribute)
+                                                                                                @php
+                                                                                                    $chosen_attr = json_decode($item->chosen_attribute);
+                                                                                                @endphp
+                                                                                                @if(in_array($attribute->id,$chosen_attr))
+                                                                                                    {{ $loop->first ? '' : '/' }}
+                                                                                                    @if($attribute->name === 'color')
+                                                                                                        <i class='fa fa-paint-brush'
+                                                                                                           style='font-size:12px;color:{{$attribute->value}};'
+                                                                                                           aria-hidden='true'></i>
+                                                                                                    @else
+                                                                                                        <span>
+                                                                                                    {!! $attribute->value !!}
+                                                                                                </span>
+                                                                                                    @endif
+                                                                                                @endif
+                                                                                            @endforeach
+                                                                                            <br>
+                                                                                        @endif
+                                                                                        Thương
+                                                                                        hiệu: {{$item->products->brand}}
+                                                                                    </p> <br>
+                                                                                    <a href="#" class="text-success"><i
+                                                                                            class="icon text-success fa fa-shopping-basket"></i> {{$item->products->seller->store_name}}
+                                                                                    </a> <br> <br>
+                                                                                    <span class="mess-shop-cart"><i
+                                                                                            class="icon fa fa-commenting"
+                                                                                            style="margin-right: 3px"></i></span>
+                                                                                </figcaption>
+                                                                            </figure>
+                                                                        </td>
+                                                                        <td>
+                                                                            <input name="qty" type="number"
+                                                                                   class="form-control text-center product_qty"
+                                                                                   value="{{$item->qty}}" disabled>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="price-wrap">
+                                                                                <div class="price-wrap text-right">
+                                                                                    <var
+                                                                                        class="price cart-price">{{number_format($item->products->selling_price * $item->qty, 0, '', '.')}}
+                                                                                        đ</var>
+                                                                                    @if($item->qty > 1)
+                                                                                        <br>
+                                                                                        <small
+                                                                                            class="text-muted"> {{number_format($item->products->selling_price, 0, '', '.')}}
+                                                                                            đ / sản phẩm</small>
+                                                                                    @endif
+                                                                                </div> <!-- price-wrap .// -->
+                                                                                {{--                                                                    <del class="text-muted">{{number_format($order->products->original_price, 0, '', '.')}}đ</del>--}}
+                                                                            </div> <!-- price-wrap .// -->
+                                                                        </td>
+                                                                        <td>Đã giao</td>
+                                                                    </tr>
+                                                                @endif
+                                                            @endforeach
+                                                        @endforeach
+                                                        </tbody>
 
+                                                    </table>
+                                                </div> <!-- table-responsive.// -->
+                                                {{--                                                    <div class="shop-cart">--}}
+                                                {{--                                                        <div class="row">--}}
+                                                {{--                                                            <div class="col-lg-6 col-xs-6" style="margin-top: 12px;">--}}
+                                                {{--                                                            </div>--}}
+                                                {{--                                                            <div class="col-lg-6 col-xs-6 text-right">--}}
+                                                {{--                                                                <span class="total-cart">Tổng tiền: {{number_format($order->price, 0, '', '.')}}đ</span>--}}
+                                                {{--                                                            </div>--}}
+                                                {{--                                                        </div>--}}
+                                                {{--                                                    </div> <!-- card-body.// -->--}}
+                                            </div> <!-- card.// -->
 
-
-                                            </div> <!-- card-body.// -->
-                                        </div> <!-- card.// -->
-
-                                        <div class="card">
-                                            <div class="table-responsive">
-                                                <table class="table table-borderless">
-                                                    <thead class="text-muted">
-                                                    <tr class="small text-uppercase">
-                                                        <th scope="col"></th>
-                                                        <th scope="col" width="100"></th>
-                                                        <th scope="col" width="120" class="text-right d-none d-md-block"></th>
-                                                    </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                    <tr>
-                                                        <td>
-                                                            <figure class="itemside align-items-center">
-                                                                <div class="aside">
-                                                                    <img src="./img/product01.png" class="img-sm">
-                                                                </div>
-                                                                <figcaption class="info">
-                                                                    <a href="#" class="title text-dark">Camera Canon EOS M50 Kit</a>
-                                                                    <p class="text-muted small">Matrix: 25 Mpx <br> Brand: Canon</p>
-                                                                </figcaption>
-                                                            </figure>
-                                                        </td>
-                                                        <td>
-                                                            <input type="number" class="form-control" value="1" disabled>
-                                                        </td>
-                                                        <td>
-                                                            <div class="price-wrap text-right">
-                                                                <var class="price">$1156.00</var>
-                                                                <small class="text-muted"> $315.20 each</small>
-                                                            </div> <!-- price-wrap .// -->
-                                                        </td>
-                                                    </tr>
-
-                                                    <tr>
-                                                        <td>
-                                                            <figure class="itemside align-items-center">
-                                                                <div class="aside">
-                                                                    <img src="./img/product08.png" class="img-sm">
-                                                                </div>
-                                                                <figcaption class="info">
-                                                                    <a href="#" class="title text-dark">Gamepad Sony DualShock 4</a>
-                                                                    <p class="small text-muted">Version: CUH-ZCT2E <br> Brand: Sony</p>
-                                                                </figcaption>
-                                                            </figure>
-                                                        </td>
-                                                        <td>
-                                                            <input type="number" class="form-control" value="1" disabled>
-                                                        </td>
-                                                        <td>
-                                                            <div class="price-wrap text-right">
-                                                                <var class="price">$98.0000</var>
-                                                                <small class="text-muted"> $578.00 each</small>
-                                                            </div> <!-- price-wrap .// -->
-                                                        </td>
-                                                    </tr>
-                                                    </tbody>
-                                                </table>
-                                            </div> <!-- table-responsive.// -->
-                                            <div class="shop-cart">
-                                                <div class="row">
-                                                    <div class="col-lg-8 col-xs-8">
-                                                        <a href="#" class="text-success"><i class="icon text-success fa fa-shopping-basket"></i> Tên Shop</a>
-                                                        <span class="mess-shop-cart"><i class="icon fa fa-commenting" style="margin-right: 3px"></i>Chat</span>
-                                                        <span style="font-size: 12px;">Ngày đặt: 02/12/2022</span>
-                                                    </div>
-                                                    <div class="col-lg-4 ol-xs-4 text-right">
-                                                        <p class="total-cart">Tổng tiền: 1950165</p>
-                                                    </div>
-                                                </div>
-                                            </div> <!-- card-body.// -->
-                                        </div> <!-- card.// -->
-                                    </aside> <!-- col.// -->
+                                        </aside> <!-- col.// -->
+                                    @else
+                                        <div class="table-responsive text-center">
+                                            <div style="margin-top: 20px;"><strong>Không có sản phẩm nào trong giỏ
+                                                    hàng.</strong></div>
+                                        </div>
+                                    @endif
                                 </div> <!-- row.// -->
                             </div>
                         </section>
                     </main>
                 </div>
+                {{--                <div id="history" class="tab-pane fade">--}}
+                {{--                    <main class="main-content">--}}
+                {{--                        <section class="summary-cart">--}}
+                {{--                            <div class="container">--}}
+                {{--                                <div class="row">--}}
+                {{--                                    <aside class="col-lg-9 col-sm-12 no-padding">--}}
+                {{--                                        <div class="card">--}}
+                {{--                                            <div class="table-responsive">--}}
+                {{--                                                <table class="table table-borderless table-shopping-cart cart-title">--}}
+                {{--                                                    <thead class="text-muted">--}}
+                {{--                                                    <tr class="small text-uppercase">--}}
+                {{--                                                        <th scope="col">Product</th>--}}
+                {{--                                                        <th scope="col" width="100">Quantity</th>--}}
+                {{--                                                        <th scope="col" width="120" class="text-right d-none d-md-block">Price</th>--}}
+                {{--                                                    </tr>--}}
+                {{--                                                    </thead>--}}
+                {{--                                                    <tbody>--}}
+                {{--                                                    <tr>--}}
+                {{--                                                        <td>--}}
+                {{--                                                            <figure class="itemside align-items-center">--}}
+                {{--                                                                <div class="aside">--}}
+                {{--                                                                    <img src="./img/product01.png" class="img-sm">--}}
+                {{--                                                                </div>--}}
+                {{--                                                                <figcaption class="info">--}}
+                {{--                                                                    <a href="#" class="title text-dark">Camera Canon EOS M50 Kit</a>--}}
+                {{--                                                                    <p class="text-muted small">Matrix: 25 Mpx <br> Brand: Canon</p>--}}
+                {{--                                                                </figcaption>--}}
+                {{--                                                            </figure>--}}
+                {{--                                                        </td>--}}
+                {{--                                                        <td>--}}
+                {{--                                                            <input type="number" class="form-control" value="1" disabled>--}}
+                {{--                                                        </td>--}}
+                {{--                                                        <td>--}}
+                {{--                                                            <div class="price-wrap text-right">--}}
+                {{--                                                                <var class="price">$1156.00</var>--}}
+                {{--                                                                <small class="text-muted"> $315.20 each</small>--}}
+                {{--                                                            </div> <!-- price-wrap .// -->--}}
+                {{--                                                        </td>--}}
+                {{--                                                    </tr>--}}
+
+                {{--                                                    <tr>--}}
+                {{--                                                        <td>--}}
+                {{--                                                            <figure class="itemside align-items-center">--}}
+                {{--                                                                <div class="aside">--}}
+                {{--                                                                    <img src="./img/product08.png" class="img-sm">--}}
+                {{--                                                                </div>--}}
+                {{--                                                                <figcaption class="info">--}}
+                {{--                                                                    <a href="#" class="title text-dark">Gamepad Sony DualShock 4</a>--}}
+                {{--                                                                    <p class="small text-muted">Version: CUH-ZCT2E <br> Brand: Sony</p>--}}
+                {{--                                                                </figcaption>--}}
+                {{--                                                            </figure>--}}
+                {{--                                                        </td>--}}
+                {{--                                                        <td>--}}
+                {{--                                                            <input type="number" class="form-control" value="1" disabled>--}}
+                {{--                                                        </td>--}}
+                {{--                                                        <td>--}}
+                {{--                                                            <div class="price-wrap text-right">--}}
+                {{--                                                                <var class="price">$98.0000</var>--}}
+                {{--                                                                <small class="text-muted"> $578.00 each</small>--}}
+                {{--                                                            </div> <!-- price-wrap .// -->--}}
+                {{--                                                        </td>--}}
+                {{--                                                    </tr>--}}
+                {{--                                                    </tbody>--}}
+                {{--                                                </table>--}}
+                {{--                                            </div> <!-- table-responsive.// -->--}}
+                {{--                                            <div class="shop-cart">--}}
+                {{--                                                <div class="row">--}}
+                {{--                                                    <div class="col-lg-8 col-xs-8">--}}
+                {{--                                                        <a href="#" class="text-success"><i class="icon text-success fa fa-shopping-basket"></i> Tên Shop</a>--}}
+                {{--                                                        <span class="mess-shop-cart"><i class="icon fa fa-commenting" style="margin-right: 3px"></i>Chat</span>--}}
+                {{--                                                        <span style="font-size: 12px;">Ngày đặt: 02/12/2022</span>--}}
+                {{--                                                    </div>--}}
+                {{--                                                    <div class="col-lg-4 ol-xs-4 text-right">--}}
+                {{--                                                        <p class="total-cart">Tổng tiền: 1950165</p>--}}
+                {{--                                                    </div>--}}
+                {{--                                                </div>--}}
+
+
+
+                {{--                                            </div> <!-- card-body.// -->--}}
+                {{--                                        </div> <!-- card.// -->--}}
+
+                {{--                                        <div class="card">--}}
+                {{--                                            <div class="table-responsive">--}}
+                {{--                                                <table class="table table-borderless">--}}
+                {{--                                                    <thead class="text-muted">--}}
+                {{--                                                    <tr class="small text-uppercase">--}}
+                {{--                                                        <th scope="col"></th>--}}
+                {{--                                                        <th scope="col" width="100"></th>--}}
+                {{--                                                        <th scope="col" width="120" class="text-right d-none d-md-block"></th>--}}
+                {{--                                                    </tr>--}}
+                {{--                                                    </thead>--}}
+                {{--                                                    <tbody>--}}
+                {{--                                                    <tr>--}}
+                {{--                                                        <td>--}}
+                {{--                                                            <figure class="itemside align-items-center">--}}
+                {{--                                                                <div class="aside">--}}
+                {{--                                                                    <img src="./img/product01.png" class="img-sm">--}}
+                {{--                                                                </div>--}}
+                {{--                                                                <figcaption class="info">--}}
+                {{--                                                                    <a href="#" class="title text-dark">Camera Canon EOS M50 Kit</a>--}}
+                {{--                                                                    <p class="text-muted small">Matrix: 25 Mpx <br> Brand: Canon</p>--}}
+                {{--                                                                </figcaption>--}}
+                {{--                                                            </figure>--}}
+                {{--                                                        </td>--}}
+                {{--                                                        <td>--}}
+                {{--                                                            <input type="number" class="form-control" value="1" disabled>--}}
+                {{--                                                        </td>--}}
+                {{--                                                        <td>--}}
+                {{--                                                            <div class="price-wrap text-right">--}}
+                {{--                                                                <var class="price">$1156.00</var>--}}
+                {{--                                                                <small class="text-muted"> $315.20 each</small>--}}
+                {{--                                                            </div> <!-- price-wrap .// -->--}}
+                {{--                                                        </td>--}}
+                {{--                                                    </tr>--}}
+
+                {{--                                                    <tr>--}}
+                {{--                                                        <td>--}}
+                {{--                                                            <figure class="itemside align-items-center">--}}
+                {{--                                                                <div class="aside">--}}
+                {{--                                                                    <img src="./img/product08.png" class="img-sm">--}}
+                {{--                                                                </div>--}}
+                {{--                                                                <figcaption class="info">--}}
+                {{--                                                                    <a href="#" class="title text-dark">Gamepad Sony DualShock 4</a>--}}
+                {{--                                                                    <p class="small text-muted">Version: CUH-ZCT2E <br> Brand: Sony</p>--}}
+                {{--                                                                </figcaption>--}}
+                {{--                                                            </figure>--}}
+                {{--                                                        </td>--}}
+                {{--                                                        <td>--}}
+                {{--                                                            <input type="number" class="form-control" value="1" disabled>--}}
+                {{--                                                        </td>--}}
+                {{--                                                        <td>--}}
+                {{--                                                            <div class="price-wrap text-right">--}}
+                {{--                                                                <var class="price">$98.0000</var>--}}
+                {{--                                                                <small class="text-muted"> $578.00 each</small>--}}
+                {{--                                                            </div> <!-- price-wrap .// -->--}}
+                {{--                                                        </td>--}}
+                {{--                                                    </tr>--}}
+                {{--                                                    </tbody>--}}
+                {{--                                                </table>--}}
+                {{--                                            </div> <!-- table-responsive.// -->--}}
+                {{--                                            <div class="shop-cart">--}}
+                {{--                                                <div class="row">--}}
+                {{--                                                    <div class="col-lg-8 col-xs-8">--}}
+                {{--                                                        <a href="#" class="text-success"><i class="icon text-success fa fa-shopping-basket"></i> Tên Shop</a>--}}
+                {{--                                                        <span class="mess-shop-cart"><i class="icon fa fa-commenting" style="margin-right: 3px"></i>Chat</span>--}}
+                {{--                                                        <span style="font-size: 12px;">Ngày đặt: 02/12/2022</span>--}}
+                {{--                                                    </div>--}}
+                {{--                                                    <div class="col-lg-4 ol-xs-4 text-right">--}}
+                {{--                                                        <p class="total-cart">Tổng tiền: 1950165</p>--}}
+                {{--                                                    </div>--}}
+                {{--                                                </div>--}}
+                {{--                                            </div> <!-- card-body.// -->--}}
+                {{--                                        </div> <!-- card.// -->--}}
+                {{--                                    </aside> <!-- col.// -->--}}
+                {{--                                </div> <!-- row.// -->--}}
+                {{--                            </div>--}}
+                {{--                        </section>--}}
+                {{--                    </main>--}}
+                {{--                </div>--}}
             </div>
         </div>
         <!-- /container -->
@@ -653,15 +729,15 @@
         var start_price = parseInt($('.sum-price').attr('data-original')); // giá ban đầu của tổng tiền
 
         // Insert and Update Record with Dependent Dropdown
-        function deleteProductAwayCart(cart_id){
+        function deleteProductAwayCart(cart_id) {
             let url = '{{route('cart.destroy', ':id')}}';
             url = url.replace(':id', cart_id);
             // console.log(url);
             $.ajax({
                 method: "DELETE",
                 url: url,
-                success: (response)=>{
-                    if(response.code === 3){
+                success: (response) => {
+                    if (response.code === 3) {
                         window.location.reload();
                         // Swal.fire(
                         //     '',
@@ -674,8 +750,8 @@
                     }
                     alert(response.status);
                 },
-                error: (jqXHR, textStatus)=> {
-                    alert( "Request failed: " + textStatus );
+                error: (jqXHR, textStatus) => {
+                    alert("Request failed: " + textStatus);
                     // dùng cái dưới nếu xảy ra lỗi
                     // alert( "Request failed: " + jqXHR.responseText );
                 }
@@ -683,13 +759,13 @@
         }
 
         function check_uncheck_checkbox(isChecked) {
-            if(isChecked) {
-                $('input[name="is_checked"]').each(function() {
+            if (isChecked) {
+                $('input[name="is_checked"]').each(function () {
                     this.checked = true;
                     $('#payment').addClass('disabled');
                 });
             } else {
-                $('input[name="is_checked"]').each(function() {
+                $('input[name="is_checked"]').each(function () {
                     this.checked = false;
                     $('#payment').removeClass('disabled');
                 });
@@ -697,12 +773,12 @@
             calculatePriceByCheckbox();
         }
 
-        function calculatePriceByCheckbox(){
+        function calculatePriceByCheckbox() {
             var amountToAdd = 0; //reset value
             // check each button to see if it has a clicked state.
             var checked = false;
-            $("input[name='is_checked']").each(function() {
-                if($(this).is(":checked")){
+            $("input[name='is_checked']").each(function () {
+                if ($(this).is(":checked")) {
                     // cần tìm số lượng
                     var qty = $(this).closest('tr').find("input[name='qty']").val();
                     // console.log(qty);
@@ -712,14 +788,14 @@
                 }
             });
 
-            if(!checked){
+            if (!checked) {
                 $('#payment').addClass('disabled');
             }
 
-            var x = parseInt(amountToAdd+start_price);
-            x = x.toLocaleString('it-IT', {style : 'currency', currency : 'VND'}); // convert to VND
+            var x = parseInt(amountToAdd + start_price);
+            x = x.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}); // convert to VND
 
-            $('.sum-price').text(x.replace('VND','đ').replace(/\u00a0/g, ""));
+            $('.sum-price').text(x.replace('VND', 'đ').replace(/\u00a0/g, ""));
         }
 
         $(function () {
@@ -733,7 +809,7 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
             });
-            $('.btn-delete').click((e)=>{
+            $('.btn-delete').click((e) => {
                 e.preventDefault();
                 let cart_id = $(e.target).closest('tr').attr('data-id'); // phair dung e.target
                 // let product_qty = $('.qty-input').val();
@@ -743,7 +819,7 @@
                 //     'cart_id': cart_id,
                 //     'product_qty': product_qty,
                 // }// chua phai json format
-                if(!confirm("Bạn có muốn xóa sản phẩm đang chọn?")){
+                if (!confirm("Bạn có muốn xóa sản phẩm đang chọn?")) {
                     return false;
                 } // để ngăn việc delete nếu ấn cancel
 
@@ -764,14 +840,13 @@
                     'product_qty': qty,
                 }// chua phai json format
 
-                if(qty <= 0){
-                    if(!confirm("Bạn có muốn xóa sản phẩm đang chọn?")){
+                if (qty <= 0) {
+                    if (!confirm("Bạn có muốn xóa sản phẩm đang chọn?")) {
                         window.location.reload();
                         return false;
                     } // để ngăn việc delete nếu ấn cancel
                     deleteProductAwayCart(cart_id);
-                }
-                else if(qty <= product_qty){
+                } else if (qty <= product_qty) {
                     $.ajax({
                         method: "PUT",
                         url: url,
@@ -780,22 +855,21 @@
                         },
                         success: function (response) {
                             // then on ajax success, display the results from your backend
-                            if(response.code === 1){
+                            if (response.code === 1) {
                                 $(e.target).val(response.qty); // cập nhật lại giá trị
                                 // thay đổi lại giá tổng
                                 calculatePriceByCheckbox(); // thành công
-                            }else{
+                            } else {
                                 alert(response.status);
                             }
                         },
-                        error: (jqXHR, textStatus)=> {
+                        error: (jqXHR, textStatus) => {
                             // alert( "Request failed: " + textStatus );
                             // dùng cái dưới nếu xảy ra lỗi
-                            alert( "Request failed: " + jqXHR.responseText );
+                            alert("Request failed: " + jqXHR.responseText);
                         }
                     })
-                }
-                else{
+                } else {
                     // $(e.target).val(product_qty);
                     alert('Sản phẩm trong kho không đủ');
                     window.location.reload();
@@ -806,23 +880,23 @@
             // change price
             // var start_price = parseInt($('.sum-price').attr('data-original'));
 
-            $("input[name='is_checked']").click(function(){
+            $("input[name='is_checked']").click(function () {
                 calculatePriceByCheckbox();
             });
 
             //
-            $('#payment').on('click', (e)=>{
+            $('#payment').on('click', (e) => {
                 e.preventDefault();
                 var prod_checked = [];
-                $("input[name='is_checked']").each(function() {
-                    if($(this).is(":checked")){
-                       prod_checked.push($(this).closest('tr').attr('data-id')); // lay id of tr
+                $("input[name='is_checked']").each(function () {
+                    if ($(this).is(":checked")) {
+                        prod_checked.push($(this).closest('tr').attr('data-id')); // lay id of tr
                     }
                 });
                 // console.log(prod_checked)
                 // neu checkbox dc click it nhat 1 sp
-                if(prod_checked.length > 0){
-                    var prod_checked_enc =encodeURIComponent(JSON.stringify(prod_checked));
+                if (prod_checked.length > 0) {
+                    var prod_checked_enc = encodeURIComponent(JSON.stringify(prod_checked));
                     var url = '{{route('checkout.index', ':cart')}}';
                     url = url.replace(':cart', prod_checked_enc);
                     window.location.href = url;
@@ -831,10 +905,10 @@
                 }
             })
 
-            $('.cancel-shop-cart').on('click', (e)=>{
+            $('.cancel-shop-cart').on('click', (e) => {
                 e.preventDefault();
 
-                if(!confirm("Bạn thật sự muốn hủy đơn hàng này?")){
+                if (!confirm("Bạn thật sự muốn hủy đơn hàng này?")) {
                     return false;
                 } // để ngăn việc delete nếu ấn cancel
 
@@ -845,15 +919,15 @@
                 $.ajax({
                     method: "DELETE",
                     url: url,
-                    success: (response)=>{
-                        if(response.status === 3){
+                    success: (response) => {
+                        if (response.status === 3) {
                             // window.location.reload();
                             // $('#qty-cart').html(response.count);
                             $(e.target).closest('div.waiting-confirm').attr('data-order', response.id).remove(); // xoa hang do di
                         }
                         alert(response.message);
                     },
-                    error: (jqXHR, textStatus)=> {
+                    error: (jqXHR, textStatus) => {
                         // alert( "Request failed: " + textStatus );
                         // dùng cái dưới nếu xảy ra lỗi
                         // alert( "Request failed: " + jqXHR.responseText );

@@ -35,6 +35,7 @@
                         <div class="card-body">
                             <a href="{{route('order.index')}}" class="text-primary"><i class="fa fa-solid fa-2x fa-angle-left"></i></a>
                             <h4 class="card-title text-primary text-uppercase"><b>Chi tiết ĐƠN ĐẶT HÀNG</b></h4>
+                            @include('flash-message')
                             <div class="row">
                                 <div class="col-md-4"></div>
                                 <div class="col-md-4"></div>
@@ -46,14 +47,13 @@
                                         <div class="section-title">
                                             <h3 class="title">Thông tin khách hàng</h3>
                                         </div>
-                                        @include('flash-message')
                                         <div class="form-group">
                                             <label>Mã hóa đơn</label>
                                             <p>{{$order->bill_id}}</p>
                                         </div>
                                         <div class="form-group">
                                             <label>Ngày đặt</label>
-                                            <p>{{$order->created_at}}</p>
+                                            <p>{{ date('d-m-Y', strtotime($order->created_at))}}</p>
                                         </div>
                                         <div class="form-group">
                                             <label>Tên khách hàng</label>
@@ -88,9 +88,7 @@
                                 </div>
 
                                 <!-- Order Details - xong -->
-                                <form action="{{route('order.update',$order->bill_id)}}" method="post">
-                                    @csrf
-                                    @method('put')
+
                                     <div class="col-sm-6 order-details">
                                         <div class="section-title text-center">
                                             <h3 class="title">Đơn hàng</h3>
@@ -154,11 +152,35 @@
                                                         </div>
                                                         <div>Tổng tiền <b>{{number_format($price_product, 0, '', '.')}}
                                                                 đ</b></div>
+                                                        <div class="payment-method">
+                                                            <label>Phương thức thanh toán:</label>
+                                                            @if($order->payed  == 'Chưa thanh toán')
+                                                                <p>Thanh toán khi nhận hàng (COD)</p>
+                                                            @else
+                                                                <p>Thanh toán online</p>
+                                                            @endif
+                                                        </div>
+                                                        {{--nút button phải ở đây, không dc đem ra ngoài--}}
+                                                        <form action="{{route('order.update',$item->id)}}" method="post">
+                                                            @csrf
+                                                            @method('put')
+                                                            @if($item->process_status == '0')
+                                                                <input type="hidden" name="status" value="1">
+                                                                <button id="order-product" type="submit" class="btn btn-success"
+                                                                        style="width: 50%;" name="redirect">Xác nhận sản phẩm này
+                                                                </button>
+                                                            @elseif($item->process_status == '1')
+                                                                <input type="hidden" name="status" value="2">
+                                                                <button id="order-product" type="submit" class="btn btn-primary"
+                                                                        style="width: 50%;" name="redirect">Giao cho nhà vận chuyển
+                                                                </button>
+                                                            @endif
+                                                        </form>
                                                     @endif
                                                 @endforeach
                                                 {{--                                        </div>--}}
                                                 {{--                                        <input type="hidden" name="price" value="{{($sum_price < 100000) ? ($sum_price + 20000) :  $sum_price}}">--}}
-                                                <div class="order-col">
+                                                <br><div class="order-col">
                                                     <div><strong>TỔNG TIỀN NHÀ BÁN HÀNG NHẬN (HÓA ĐƠN NHÁNH)</strong>
                                                     </div>
                                                     <div><strong
@@ -175,26 +197,7 @@
                                                             đ</strong></div>
                                                 </div>
                                             </div>
-                                            <div class="payment-method">
-                                                <label>Phương thức thanh toán:</label>
-                                                @if($order->payed  == 'Chưa thanh toán')
-                                                    <p>Thanh toán khi nhận hàng (COD)</p>
-                                                @else
-                                                    <p>Thanh toán online</p>
-                                                @endif
-                                            </div>
-                                            @if($order->status == 'Chờ xác nhận')
-                                                <input type="hidden" name="status" value="1">
-                                                <button id="order-product" type="submit" class="primary-btn"
-                                                        style="width: 100%;" name="redirect">Xác nhận đơn hàng
-                                                </button>
-                                            @elseif($order->status == 'Đã xác nhận')
-                                                <input type="hidden" name="status" value="2">
-                                                <button id="order-product" type="submit" class="primary-btn"
-                                                        style="width: 100%;" name="redirect">Giao cho nhà vận chuyển
-                                                </button>
-                                            @endif
-                                </form>
+
                             </div>
                             <!-- /Order Details -->
                         </div>

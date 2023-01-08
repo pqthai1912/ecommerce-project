@@ -19,6 +19,7 @@ return new class extends Migration
             $table->unsignedBigInteger('product_id');
             $table->integer('qty');
             $table->json('chosen_attribute');
+            $table->tinyInteger('process_status')->default('0');
             $table->timestamps();
 
             $table->foreign('order_id')->references('id')->on('orders')->onDelete('cascade');

@@ -14,6 +14,7 @@ class OrderItem extends Model
         'product_id',
         'qty',
         'chosen_attribute',
+        'process_status',
     ];
 
 

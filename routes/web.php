@@ -77,6 +77,9 @@ Route::middleware(['auth', 'user-access:user', 'verified'])->group(function () {
     // https://localhost/ecommerce/public/order-cancel
     Route::delete('order-cancel/{order_id}', [ConfirmController::class, 'cancelBill'])->name('cancel');
 
+    // https://localhost/ecommerce/public/order-accepted
+    Route::put('order-accepted/{order_id}', [ConfirmController::class, 'acceptPayment'])->name('accept');
+
     // https://localhost/ecommerce/public/profile
     Route::get('profile', [ProfileController::class, 'index'])->name('profileClient');
     Route::post('profile', [ProfileController::class, 'update'])->name('profileClientEdit');

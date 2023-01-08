@@ -79,7 +79,7 @@ class LoginController extends Controller
             }
         }else{
             // bổ sung thêm 1 số check lỗi???
-            return redirect()->route('login')
+            return redirect()->route('login')->withInput()
                 ->with('error','Email hoặc mật khẩu không đúng.');
         }
     }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Models\OrderItem;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -48,5 +49,11 @@ class ConfirmController extends Controller
                 $order->delete();
             });
         return response()->json(['status'=>3,'message'=>'Đã hủy đơn hàng này.', 'id' =>$id]);
+    }
+
+    public function acceptPayment($id)
+    {
+        OrderItem::findOrfail($id)->update(['process_status'=>'3']); // đã giao
+        return redirect()->route('home')->with('success', 'Đơn hàng đã được giao thành công. Cám ơn bạn đã chọn mua hàng ở DT Ecommerce.');
     }
 }

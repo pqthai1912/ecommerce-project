@@ -23,7 +23,6 @@ class Order extends Model
         'message',
         'price',
         'payed',
-        'status',
     ];
 
     /**
@@ -31,12 +30,12 @@ class Order extends Model
      *
      * @return Attribute
      */
-    protected function status(): Attribute
-    {
-        return new Attribute(
-            get: fn($value)=> ['Chờ xác nhận','Đã xác nhận','Đang vận chuyển','Đã giao'][$value],
-        );
-    }
+//    protected function status(): Attribute
+//    {
+//        return new Attribute(
+//            get: fn($value)=> ['Chờ xác nhận','Đã xác nhận','Đang vận chuyển','Đã giao'][$value],
+//        );
+//    }
 
     /**
      * Interact with the order's status.

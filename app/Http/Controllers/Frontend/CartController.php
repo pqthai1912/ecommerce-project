@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Attribute;
 use App\Models\Cart;
 use App\Models\Order;
+use App\Models\OrderItem;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -21,9 +22,32 @@ class CartController extends Controller
     {
         $carts = Cart::where(['user_id'=>Auth::user()->id])->get();
 
-        $orders_wait = Order::where(['user_id'=>Auth::user()->id, 'status'=>'0'])->get();
+        $orders_wait = Order::where(['user_id'=>Auth::user()->id])->orderBy('created_at','desc')->get(); // tien trinh don hang
 
-        return view('frontend.cart', compact('carts','orders_wait'));
+        $orders_process = OrderItem::where('process_status','<','3')->orderBy('created_at','desc')->get(); // tien trinh don hang
+        $count_process = $this->count($orders_process, 'process');
+
+        $orders_history = OrderItem::where('process_status','3')->orderBy('updated_at','desc')->get(); // tien trinh don hang
+        $count = $this->count($orders_history,'history');
+
+        return view('frontend.cart', compact('carts','orders_wait', 'count','count_process'));
+    }
+
+    private function count($orders, $condition){
+        $count = 0;
+        $order_id = '';
+        foreach($orders as $order_item){
+            $order = $order_item->order()->where('user_id',Auth::user()->id)->first(); // user sở hữu hóa đơn con này
+            if($order and $condition == 'history')
+                $count++;
+            elseif ($order and $condition == 'process'){
+                if($order_id != $order->id){
+                    $count++; // nếu id lần đầu vs lần 2 k = thì + 1 và tiến trình đơn hàng
+                }
+                $order_id = $order->id; // nếu id lần đầu vs lần 2 = nhau thì ráng tiếp
+            }
+        }
+        return $count;
     }
 
     /**
