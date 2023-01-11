@@ -295,7 +295,17 @@
                                 <div class="col-md-3">
                                     <div id="rating">
                                         <div class="rating-avg">
-                                            <span>{{number_format($rating_value)}}</span>
+                                            @if(($user_rating->stars_rated) === 5)
+                                                <span>1</span>
+                                            @elseif(($user_rating->stars_rated) === 4)
+                                                <span>2</span>
+                                            @elseif(($user_rating->stars_rated) === 3)
+                                                <span>3</span>
+                                            @elseif(($user_rating->stars_rated) === 2)
+                                                <span>4</span>
+                                            @else
+                                                <span>5</span>
+                                            @endif
                                             <div class="rating-stars">
                                                 <i class="fa fa-star"></i>
                                                 <i class="fa fa-star"></i>
@@ -452,21 +462,21 @@
                                                 <span>Your Rating: </span>
                                                 <div class="stars">
 
-{{--                                                    @if($user_rating)--}}
-{{--                                                        @for($i = 1; $i <= $user_rating->stars_rated; $i++)--}}
-{{--                                                            <input id="star{{$i}}" name="rating" value="{{$i}}" checked type="radio">--}}
-{{--                                                            <label for="star{{$i}}"></label>--}}
-{{--                                                        @endfor--}}
-{{--                                                        @for($j = $user_rating->stars_rated + 1; $j <= 5; $j++)--}}
-{{--                                                            <input id="star{{$j}}" name="rating" value="{{$j}}" type="radio">--}}
-{{--                                                                <label for="star{{$j}}"></label>--}}
-{{--                                                        @endfor--}}
-{{--                                                    @else--}}
-                                                    <input id="star1" name="rating" value="5" type="radio"><label for="star1"></label>
-                                                    <input id="star2" name="rating" value="4" type="radio"><label for="star2"></label>
-                                                    <input id="star3" name="rating" value="3" type="radio"><label for="star3"></label>
-                                                    <input id="star4" name="rating" value="2" type="radio"><label for="star4"></label>
-                                                    <input id="star5" name="rating" value="1" type="radio"><label for="star5"></label>
+                                                    @if($user_rating)
+                                                       @for($i = 1; $i <= $user_rating->stars_rated; $i++)
+                                                           <input id="star{{$i}}" name="rating" value="{{$i}}" checked type="radio">
+                                                           <label for="star{{$i}}"></label>
+                                                       @endfor
+                                                       @for($j = $user_rating->stars_rated + 1; $j <= 5; $j++)
+                                                            <input id="star{{$j}}" name="rating" value="{{$j}}" type="radio">
+                                                            <label for="star{{$j}}"></label>
+                                                        @endfor
+                                                    @else
+                                                    <input id="star1" name="rating" value="" type="radio"><label for="star1"></label>
+                                                    <input id="star2" name="rating" value="" type="radio"><label for="star2"></label>
+                                                    <input id="star3" name="rating" value="" type="radio"><label for="star3"></label>
+                                                    <input id="star4" name="rating" value="" type="radio"><label for="star4"></label>
+                                                    <input id="star5" name="rating" value="" type="radio"><label for="star5"></label>
 
 {{--                                                        <input id="star1" name="rating" value="5" type="radio"><label for="star1"></label>--}}
 {{--                                                        <input id="star2" name="rating" value="4" type="radio"><label for="star2"></label>--}}
