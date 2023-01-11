@@ -17,6 +17,7 @@ use App\Http\Controllers\Frontend\CartController;
 use App\Http\Controllers\Frontend\CheckoutController;
 use App\Http\Controllers\Frontend\ConfirmController;
 use App\Http\Controllers\Frontend\FrontendController;
+use App\Http\Controllers\Frontend\RatingController;
 use App\Http\Controllers\Seller\OrderController;
 use App\Http\Controllers\Seller\ProductsSellerController;
 use App\Http\Controllers\ChangePasswordController;
@@ -88,6 +89,8 @@ Route::middleware(['auth', 'user-access:user', 'verified'])->group(function () {
     Route::get('profile/change-password', [ChangePasswordController::class, 'changePasswordClient'])->name('changePwdClient');
     Route::post('profile/change-password', [ChangePasswordController::class, 'updatePassword'])->name('changePwdClientEdit');
 
+    //
+    Route::resource('rating',RatingController::class);
 });
 
 // route seller

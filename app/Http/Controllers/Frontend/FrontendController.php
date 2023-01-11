@@ -7,7 +7,9 @@ use App\Models\Attribute;
 use App\Models\Category;
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\Rating;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 
 class FrontendController extends Controller
@@ -19,6 +21,13 @@ class FrontendController extends Controller
             // tim sp vs id tuong ung
             if(Product::where('id', $prod_id)->exists()){
                 $product = Product::where('id', $prod_id)->first();
+                $ratings = Rating::where('product_id', $product->id)->get();
+                $rating_sum = Rating::where('product_id', $product->id)->sum('stars_rated');
+                $rating_value = 0;
+                if($ratings->count() > 0){
+                    $rating_value = $rating_sum/$ratings->count();
+
+                }
 
                 $attributes_name = [];
                 $attributes = json_decode($product->attributes ?? ''); // lấy thuộc tính của sản phẩm này
@@ -31,7 +40,9 @@ class FrontendController extends Controller
                         }
                     }
                 }
-                return view('frontend.detailProduct',compact('product','attributes_name','attributes'));
+                $user_rating = Rating::where('product_id', $product->id)
+                    ->where('user_id', Auth::id())->first();
+                return view('frontend.detailProduct',compact('product','attributes_name','attributes','ratings','rating_value', 'user_rating'));
             }
             else{
                 return redirect()->route('home')->with('error','Sản phẩm này không tồn tại');

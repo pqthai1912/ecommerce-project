@@ -36,6 +36,7 @@
         <!-- row -->
         <div class="row">
             <!-- Product main img -->
+            @include('flash-message')
             <div class="col-md-5 col-md-push-2">
                 <div id="product-main-img">
                     @if($product->productImages)
@@ -87,14 +88,26 @@
                 <div class="product-details">
                     <h2 class="product-name">{!! $product->tittle !!}</h2>
                     <div>
+
                         <div class="product-rating">
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star-o"></i>
+
+                            @for($i = 1; $i <= number_format($rating_value); $i++)
+                                <i class="fa fa-star"></i>
+                            @endfor
+                            @for($j = number_format($rating_value) + 1; $j <= 5; $j++)
+                                <i class="fa fa-star-o"></i>
+                            @endfor
+
+{{--                                <i class="fa fa-star"></i>--}}
+{{--                                <i class="fa fa-star"></i>--}}
+{{--                                <i class="fa fa-star"></i>--}}
+{{--                                <i class="fa fa-star-o"></i>--}}
                         </div>
-                        <a class="review-link" href="#">10 Đánh giá</a>
+                        @if($rating_value == 0)
+                            <a class="review-link" href="#">Không có Đánh giá</a>
+                        @else
+                            <a class="review-link" href="#">{{$ratings->count()}} Đánh giá</a>
+                        @endif
                     </div>
                     <div>
                         <h3 class="product-price">{{number_format($product->selling_price, 0, '', '.')}}đ <del class="product-old-price">{{number_format($product->original_price, 0, '', '.')}}đ</del></h3>
@@ -282,7 +295,7 @@
                                 <div class="col-md-3">
                                     <div id="rating">
                                         <div class="rating-avg">
-                                            <span>4.5</span>
+                                            <span>{{number_format($rating_value)}}</span>
                                             <div class="rating-stars">
                                                 <i class="fa fa-star"></i>
                                                 <i class="fa fa-star"></i>
@@ -429,21 +442,41 @@
                                 <!-- Review Form -->
                                 <div class="col-md-3">
                                     <div id="review-form">
-                                        <form class="review-form">
+                                        <form action="{{route('rating.store')}}" method="POST" class="review-form">
+                                            @csrf
+                                            <input type="hidden" name="product_id" value="{{$product->id}}">
                                             <input class="input" type="text" placeholder="Your Name">
                                             <input class="input" type="email" placeholder="Your Email">
                                             <textarea class="input" placeholder="Your Review"></textarea>
                                             <div class="input-rating">
                                                 <span>Your Rating: </span>
                                                 <div class="stars">
-                                                    <input id="star5" name="rating" value="5" type="radio"><label for="star5"></label>
-                                                    <input id="star4" name="rating" value="4" type="radio"><label for="star4"></label>
+
+{{--                                                    @if($user_rating)--}}
+{{--                                                        @for($i = 1; $i <= $user_rating->stars_rated; $i++)--}}
+{{--                                                            <input id="star{{$i}}" name="rating" value="{{$i}}" checked type="radio">--}}
+{{--                                                            <label for="star{{$i}}"></label>--}}
+{{--                                                        @endfor--}}
+{{--                                                        @for($j = $user_rating->stars_rated + 1; $j <= 5; $j++)--}}
+{{--                                                            <input id="star{{$j}}" name="rating" value="{{$j}}" type="radio">--}}
+{{--                                                                <label for="star{{$j}}"></label>--}}
+{{--                                                        @endfor--}}
+{{--                                                    @else--}}
+                                                    <input id="star1" name="rating" value="5" type="radio"><label for="star1"></label>
+                                                    <input id="star2" name="rating" value="4" type="radio"><label for="star2"></label>
                                                     <input id="star3" name="rating" value="3" type="radio"><label for="star3"></label>
-                                                    <input id="star2" name="rating" value="2" type="radio"><label for="star2"></label>
-                                                    <input id="star1" name="rating" value="1" type="radio"><label for="star1"></label>
-                                                </div>
+                                                    <input id="star4" name="rating" value="2" type="radio"><label for="star4"></label>
+                                                    <input id="star5" name="rating" value="1" type="radio"><label for="star5"></label>
+
+{{--                                                        <input id="star1" name="rating" value="5" type="radio"><label for="star1"></label>--}}
+{{--                                                        <input id="star2" name="rating" value="4" type="radio"><label for="star2"></label>--}}
+{{--                                                        <input id="star3" name="rating" value="3" type="radio"><label for="star3"></label>--}}
+{{--                                                        <input id="star4" name="rating" value="2" type="radio"><label for="star4"></label>--}}
+{{--                                                        <input id="star5" name="rating" value="1" type="radio"><label for="star5"></label>--}}
+                                                    @endif
+                                                    </div>
                                             </div>
-                                            <button class="primary-btn">Submit</button>
+                                            <button class="primary-btn" type="submit">Submit</button>
                                         </form>
                                     </div>
                                 </div>
