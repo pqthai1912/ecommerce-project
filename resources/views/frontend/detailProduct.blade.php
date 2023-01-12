@@ -97,11 +97,6 @@
                             @for($j = number_format($rating_value) + 1; $j <= 5; $j++)
                                 <i class="fa fa-star-o"></i>
                             @endfor
-
-{{--                                <i class="fa fa-star"></i>--}}
-{{--                                <i class="fa fa-star"></i>--}}
-{{--                                <i class="fa fa-star"></i>--}}
-{{--                                <i class="fa fa-star-o"></i>--}}
                         </div>
                         @if($rating_value == 0)
                             <a class="review-link" href="#">Không có Đánh giá</a>
@@ -293,26 +288,18 @@
                             <div class="row">
                                 <!-- Rating -->
                                 <div class="col-md-3">
-                                    <div id="rating">
+                                    <div id="rating" class="text-center">
                                         <div class="rating-avg">
-                                            @if(($user_rating->stars_rated) === 5)
-                                                <span>1</span>
-                                            @elseif(($user_rating->stars_rated) === 4)
-                                                <span>2</span>
-                                            @elseif(($user_rating->stars_rated) === 3)
-                                                <span>3</span>
-                                            @elseif(($user_rating->stars_rated) === 2)
-                                                <span>4</span>
-                                            @else
-                                                <span>5</span>
-                                            @endif
                                             <div class="rating-stars">
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star-o"></i>
-                                            </div>
+                                                @for($i = 1; $i <= number_format($rating_value); $i++)
+                                                    <i class="fa fa-star"></i>
+                                                @endfor
+                                                @for($j = number_format($rating_value) + 1; $j <= 5; $j++)
+                                                    <i class="fa fa-star-o"></i>
+                                                @endfor
+                                            </div><br>
+                                            <span>{{number_format($rating_value)}}/5</span>
+
                                         </div>
                                         <ul class="rating">
                                             <li>
@@ -323,10 +310,10 @@
                                                     <i class="fa fa-star"></i>
                                                     <i class="fa fa-star"></i>
                                                 </div>
-                                                <div class="rating-progress">
-                                                    <div style="width: 80%;"></div>
-                                                </div>
-                                                <span class="sum">3</span>
+{{--                                                <div class="rating-progress">--}}
+{{--                                                    <div style="width: 80%;"></div>--}}
+{{--                                                </div>--}}
+                                                <span class="sum">{{$rating_sum_5star}}</span>
                                             </li>
                                             <li>
                                                 <div class="rating-stars">
@@ -336,10 +323,7 @@
                                                     <i class="fa fa-star"></i>
                                                     <i class="fa fa-star-o"></i>
                                                 </div>
-                                                <div class="rating-progress">
-                                                    <div style="width: 60%;"></div>
-                                                </div>
-                                                <span class="sum">2</span>
+                                                <span class="sum">{{$rating_sum_4star}}</span>
                                             </li>
                                             <li>
                                                 <div class="rating-stars">
@@ -349,10 +333,10 @@
                                                     <i class="fa fa-star-o"></i>
                                                     <i class="fa fa-star-o"></i>
                                                 </div>
-                                                <div class="rating-progress">
-                                                    <div></div>
-                                                </div>
-                                                <span class="sum">0</span>
+{{--                                                <div class="rating-progress">--}}
+{{--                                                    <div></div>--}}
+{{--                                                </div>--}}
+                                                <span class="sum">{{$rating_sum_3star}}</span>
                                             </li>
                                             <li>
                                                 <div class="rating-stars">
@@ -362,10 +346,10 @@
                                                     <i class="fa fa-star-o"></i>
                                                     <i class="fa fa-star-o"></i>
                                                 </div>
-                                                <div class="rating-progress">
-                                                    <div></div>
-                                                </div>
-                                                <span class="sum">0</span>
+{{--                                                <div class="rating-progress">--}}
+{{--                                                    <div></div>--}}
+{{--                                                </div>--}}
+                                                <span class="sum">{{$rating_sum_2star}}</span>
                                             </li>
                                             <li>
                                                 <div class="rating-stars">
@@ -375,10 +359,10 @@
                                                     <i class="fa fa-star-o"></i>
                                                     <i class="fa fa-star-o"></i>
                                                 </div>
-                                                <div class="rating-progress">
-                                                    <div></div>
-                                                </div>
-                                                <span class="sum">0</span>
+{{--                                                <div class="rating-progress">--}}
+{{--                                                    <div></div>--}}
+{{--                                                </div>--}}
+                                                <span class="sum">{{$rating_sum_1star}}</span>
                                             </li>
                                         </ul>
                                     </div>
@@ -460,31 +444,33 @@
                                             <textarea class="input" placeholder="Your Review"></textarea>
                                             <div class="input-rating">
                                                 <span>Your Rating: </span>
-                                                <div class="stars">
+                                                <div class="stars"></div>
 
-                                                    @if($user_rating)
-                                                       @for($i = 1; $i <= $user_rating->stars_rated; $i++)
-                                                           <input id="star{{$i}}" name="rating" value="{{$i}}" checked type="radio">
-                                                           <label for="star{{$i}}"></label>
-                                                       @endfor
-                                                       @for($j = $user_rating->stars_rated + 1; $j <= 5; $j++)
-                                                            <input id="star{{$j}}" name="rating" value="{{$j}}" type="radio">
-                                                            <label for="star{{$j}}"></label>
-                                                        @endfor
+                                            </div>
+                                            <div class="rating-css">
+                                                <div class="star-icon">
+                                                    @if(!$user_rating)
+                                                        <input type="radio" value="1" name="rating" checked id="rating1">
+                                                        <label for="rating1" class="fa fa-star"></label>
+                                                        <input type="radio" value="2" name="rating" id="rating2">
+                                                        <label for="rating2" class="fa fa-star"></label>
+                                                        <input type="radio" value="3" name="rating" id="rating3">
+                                                        <label for="rating3" class="fa fa-star"></label>
+                                                        <input type="radio" value="4" name="rating" id="rating4">
+                                                        <label for="rating4" class="fa fa-star"></label>
+                                                        <input type="radio" value="5" name="rating" id="rating5">
+                                                        <label for="rating5" class="fa fa-star"></label>
                                                     @else
-                                                    <input id="star1" name="rating" value="" type="radio"><label for="star1"></label>
-                                                    <input id="star2" name="rating" value="" type="radio"><label for="star2"></label>
-                                                    <input id="star3" name="rating" value="" type="radio"><label for="star3"></label>
-                                                    <input id="star4" name="rating" value="" type="radio"><label for="star4"></label>
-                                                    <input id="star5" name="rating" value="" type="radio"><label for="star5"></label>
-
-{{--                                                        <input id="star1" name="rating" value="5" type="radio"><label for="star1"></label>--}}
-{{--                                                        <input id="star2" name="rating" value="4" type="radio"><label for="star2"></label>--}}
-{{--                                                        <input id="star3" name="rating" value="3" type="radio"><label for="star3"></label>--}}
-{{--                                                        <input id="star4" name="rating" value="2" type="radio"><label for="star4"></label>--}}
-{{--                                                        <input id="star5" name="rating" value="1" type="radio"><label for="star5"></label>--}}
+                                                        @for($i = 1; $i <= $user_rating->stars_rated; $i++)
+                                                            <input type="radio" value="{{$i}}" name="rating" checked id="rating{{$i}}">
+                                                            <label for="rating{{$i}}" class="fa fa-star" ></label>
+                                                        @endfor
+                                                        @for($j = $user_rating->stars_rated + 1; $j <= 5; $j++)
+                                                            <input type="radio" value="{{$j}}" name="rating" id="rating{{$j}}">
+                                                            <label for="rating{{$j}}" class="fa fa-star"></label>
+                                                        @endfor
                                                     @endif
-                                                    </div>
+                                                </div>
                                             </div>
                                             <button class="primary-btn" type="submit">Submit</button>
                                         </form>

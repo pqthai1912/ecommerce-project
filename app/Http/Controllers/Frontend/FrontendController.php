@@ -28,6 +28,13 @@ class FrontendController extends Controller
                     $rating_value = $rating_sum/$ratings->count();
 
                 }
+                // rating 1-5
+                $rating_sum_1star = Rating::where('product_id', $product->id)->where('stars_rated', '1')->count();
+                $rating_sum_2star = Rating::where('product_id', $product->id)->where('stars_rated', '2')->count();
+                $rating_sum_3star = Rating::where('product_id', $product->id)->where('stars_rated', '3')->count();
+                $rating_sum_4star = Rating::where('product_id', $product->id)->where('stars_rated', '4')->count();
+                $rating_sum_5star = Rating::where('product_id', $product->id)->where('stars_rated', '5')->count();
+
 
                 $attributes_name = [];
                 $attributes = json_decode($product->attributes ?? ''); // lấy thuộc tính của sản phẩm này
@@ -42,7 +49,10 @@ class FrontendController extends Controller
                 }
                 $user_rating = Rating::where('product_id', $product->id)
                     ->where('user_id', Auth::id())->first();
-                return view('frontend.detailProduct',compact('product','attributes_name','attributes','ratings','rating_value', 'user_rating'));
+                return view('frontend.detailProduct',compact('product','attributes_name',
+                    'attributes','ratings','rating_value', 'user_rating', 'rating_sum_1star', 'rating_sum_2star',
+                    'rating_sum_3star', 'rating_sum_4star','rating_sum_5star'
+                ));
             }
             else{
                 return redirect()->route('home')->with('error','Sản phẩm này không tồn tại');

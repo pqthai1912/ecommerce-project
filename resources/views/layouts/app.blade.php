@@ -35,6 +35,33 @@
     <!-- Styles -->
     {{-- <link href="{{ asset('css/app.css') }}" rel="stylesheet"> --}}
     <link href="{{ asset('css/home.css') }}" rel="stylesheet">
+    <style>
+        /* rating */
+        .rating-css div {
+            color: #FA5571;
+            font-size: 30px;
+            font-family: sans-serif;
+            font-weight: 800;
+            text-align: center;
+            text-transform: uppercase;
+            padding: 20px 0;
+        }
+        .rating-css input {
+            display: none;
+        }
+        .rating-css input + label {
+            font-size: 30px;
+            text-shadow: 1px 1px 0 #922f39;
+            cursor: pointer;
+        }
+        .rating-css input:checked + label ~ label {
+            color: #b4afaf;
+        }
+        .rating-css label:active {
+            transform: scale(0.8);
+            transition: 0.3s ease;
+        }
+    </style>
 
     @stack('javascript')
 </head>
