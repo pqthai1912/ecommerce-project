@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\Rating;
+use App\Models\Review;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class RatingController extends Controller
 {
@@ -39,9 +41,10 @@ class RatingController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // nhớ check validate
         $product_id = $request->input('product_id');
         $stars_rated = $request->input('rating');
+        $user_review = $request->input('user_review');
         $product_check = Product::where('id', $product_id)->where('status', '1')->first();
         if ($product_check) {
             // ktra san pham da dc mua boi user nay hay chua
@@ -52,14 +55,28 @@ class RatingController extends Controller
                 $existing_rating = Rating::where('user_id', Auth::id())->where('product_id', $product_id)->first();
                 // nếu đã đánh giá r
                 if($existing_rating){
-                    $existing_rating->stars_rated = $stars_rated;
-                    $existing_rating->update();
-                }else{
-                    Rating::create([
-                        'user_id' => Auth::id(),
-                        'product_id' => $product_id,
-                        'stars_rated' => $stars_rated,
+                    Rating::where('user_id', Auth::id())
+                        ->where('product_id', $product_id)->update([
+                        'stars_rated'=> $stars_rated,
+                        'user_review'=> $user_review,
                     ]);
+                }
+                else{
+                    DB::transaction(function () use ($user_review, $stars_rated, $product_id) {
+                        Rating::create([
+                            'user_id' => Auth::id(),
+                            'product_id' => $product_id,
+                            'stars_rated' => $stars_rated,
+                            'user_review' => $user_review,
+                        ]);
+                    });
+                }
+                // cập nhật lại cột trung bình
+                $ratings = Rating::where('product_id', $product_id)->get();
+                $rating_sum = Rating::where('product_id', $product_id)->sum('stars_rated');
+                if($ratings->count() > 0){
+                    $rating_value = $rating_sum/$ratings->count();
+                    Product::where('id', $product_id)->update(['average_star'=>$rating_value]);
                 }
                 return redirect('/category/'.$product_check->category->slug.'/'.$product_id )->with('commit','Cảm ơn bạn đã đánh giá sản phẩm của cửa hàng chúng tôi.');
             }else{

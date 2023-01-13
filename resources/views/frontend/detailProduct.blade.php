@@ -113,19 +113,8 @@
                         </p>
                     </div>
                     <div class="product-options">
-                    {{--Mốt check lại cái name xem có nhận được giá trị hay k @@--}}
                         @if(in_array('color',$attributes_name))
                             <label >Màu sắc &nbsp;&nbsp;&nbsp;
-{{--                                <select name="id_attribute[]" class="input-select">--}}
-{{--                                    @forelse($colors as $colorItem)--}}
-{{--                                        @if($attributes and in_array($colorItem->id,$attributes))--}}
-{{--                                            <option value="{{$colorItem->id}}" style="color: {{$colorItem->id}};">▭--}}
-{{--                                                {{$colorItem->value}}--}}
-{{--                                            </option>--}}
-{{--                                        @endif--}}
-{{--                                    @empty--}}
-{{--                                    @endforelse--}}
-{{--                                </select>--}}
                                 @forelse($colors as $colorItem)
                                     @if($attributes and in_array($colorItem->id,$attributes))
                                         &nbsp;&nbsp;&nbsp;<input class="color-radio" type="radio" name="id_attribute[]" value="{{$colorItem->id}}">
@@ -237,11 +226,16 @@
                     {{--Cua hang--}}
                     <div class="row">
                         <div class="d-flex col-md-2-handmade col-xs-1">
-                            <a href="#"><img src="{{url($product->seller->logo ?? 'img/giftbox.png')}}" alt="" style="height:50px; width:50px; border-radius: 50%;"></a>
+                            <a href="#"><img src="{{url($product->seller->logo ?? 'img/giftbox.png')}}" alt=""
+                                             style="height:50px; width:50px; border-radius: 50%;"></a>
                         </div>
                         <div class="d-flex col-md-10 col-xs-11">
                             <a href="#"><p style="margin-bottom: 5px;">{{$product->seller->store_name}}</p></a>
-                            <button style="height:30px; width:100px; background-color: aquamarine; position: relative; border-radius:20px; transition: 0.2s all; border: 2px solid transparent"><i class="fa fa-shopping-cart" style="margin-right:5px;"></i>Nhắn tin</button>
+                            <a type="button" href="{{url('/chatify/'.$product->seller->id)}}" style="height:30px; width:100px;
+                            background-color: aquamarine; position: relative;
+                            border-radius:20px; transition: 0.2s all; border: 2px solid transparent">
+                                <i class="fa fa-shopping-cart" style="margin-right:5px;"></i>Nhắn tin
+                            </a>
                         </div>
 
                     </div>
@@ -257,7 +251,7 @@
                     <ul class="tab-nav">
                         <li class="active"><a data-toggle="tab" href="#tab1">Thông tin chi tiết</a></li>
                         <!-- <li><a data-toggle="tab" href="#tab2">Details</a></li> -->
-                        <li><a data-toggle="tab" href="#tab3">Reviews (3)</a></li>
+                        <li><a data-toggle="tab" href="#tab3">Đánh giá ({{$ratings->count()}})</a></li>
                     </ul>
                     <!-- /product tab nav -->
 
@@ -273,17 +267,7 @@
                         </div>
                         <!-- /tab1  -->
 
-{{--                        <!-- tab2  -->--}}
-{{--                        <div id="tab2" class="tab-pane fade in">--}}
-{{--                            <div class="row">--}}
-{{--                                <div class="col-md-12">--}}
-{{--                                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>--}}
-{{--                                </div>--}}
-{{--                            </div>--}}
-{{--                        </div>--}}
-{{--                        <!-- /tab2  -->--}}
-
-                        <!-- tab3  -->
+                        <!-- tab2  -->
                         <div id="tab3" class="tab-pane fade in">
                             <div class="row">
                                 <!-- Rating -->
@@ -369,92 +353,62 @@
                                 </div>
                                 <!-- /Rating -->
 
-                                <!-- Reviews -->
+                                <!-- Reviews - xong -->
                                 <div class="col-md-6">
                                     <div id="reviews">
                                         <ul class="reviews">
+                                            @foreach($ratings as $rating)
                                             <li>
                                                 <div class="review-heading">
-                                                    <h5 class="name">John</h5>
-                                                    <p class="date">27 DEC 2018, 8:0 PM</p>
+                                                    <h5 class="name">{{App\Models\User::where('id',$rating->user_id)->first()->name}}</h5>
+                                                    <p class="date">{{ date('d-m-Y', strtotime($rating->created_at))}}</p>
                                                     <div class="review-rating">
-                                                        <i class="fa fa-star"></i>
-                                                        <i class="fa fa-star"></i>
-                                                        <i class="fa fa-star"></i>
-                                                        <i class="fa fa-star"></i>
-                                                        <i class="fa fa-star-o empty"></i>
+                                                        @for($i = 1; $i <= $rating->stars_rated; $i++)
+                                                            <i class="fa fa-star"></i>
+                                                        @endfor
+                                                        @for($j = $rating->stars_rated + 1; $j <= 5; $j++)
+                                                            <i class="fa fa-star-o"></i>
+                                                        @endfor
                                                     </div>
                                                 </div>
                                                 <div class="review-body">
-                                                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua</p>
+                                                    @if($rating->user_review)
+                                                        <p>{{$rating->user_review}}</p>
+                                                    @else
+                                                        <p>Không có ý kiến.</p>
+                                                    @endif
                                                 </div>
                                             </li>
-                                            <li>
-                                                <div class="review-heading">
-                                                    <h5 class="name">John</h5>
-                                                    <p class="date">27 DEC 2018, 8:0 PM</p>
-                                                    <div class="review-rating">
-                                                        <i class="fa fa-star"></i>
-                                                        <i class="fa fa-star"></i>
-                                                        <i class="fa fa-star"></i>
-                                                        <i class="fa fa-star"></i>
-                                                        <i class="fa fa-star-o empty"></i>
-                                                    </div>
-                                                </div>
-                                                <div class="review-body">
-                                                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua</p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <div class="review-heading">
-                                                    <h5 class="name">John</h5>
-                                                    <p class="date">27 DEC 2018, 8:0 PM</p>
-                                                    <div class="review-rating">
-                                                        <i class="fa fa-star"></i>
-                                                        <i class="fa fa-star"></i>
-                                                        <i class="fa fa-star"></i>
-                                                        <i class="fa fa-star"></i>
-                                                        <i class="fa fa-star-o empty"></i>
-                                                    </div>
-                                                </div>
-                                                <div class="review-body">
-                                                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua</p>
-                                                </div>
-                                            </li>
+                                                <hr>
+                                            @endforeach
+
                                         </ul>
-                                        <ul class="reviews-pagination">
-                                            <li class="active">1</li>
-                                            <li><a href="#">2</a></li>
-                                            <li><a href="#">3</a></li>
-                                            <li><a href="#">4</a></li>
-                                            <li><a href="#"><i class="fa fa-angle-right"></i></a></li>
-                                        </ul>
+{{--                                        {{$data->link}}--}}
                                     </div>
                                 </div>
                                 <!-- /Reviews -->
 
-                                <!-- Review Form -->
+                                <!-- Review Form - xong -->
                                 <div class="col-md-3">
                                     <div id="review-form">
+                                        <h5>Đánh giá sản phẩm</h5>
                                         <form action="{{route('rating.store')}}" method="POST" class="review-form">
                                             @csrf
                                             <input type="hidden" name="product_id" value="{{$product->id}}">
-                                            <input class="input" type="text" placeholder="Your Name">
-                                            <input class="input" type="email" placeholder="Your Email">
-                                            <textarea class="input" placeholder="Your Review"></textarea>
+                                            <textarea name="user_review" class="input"
+                                                      placeholder="Xin mời chia sẻ một số kinh nghiệm về sản phẩm..">{{$user_rating->user_review ?? ''}}</textarea>
                                             <div class="input-rating">
-                                                <span>Your Rating: </span>
+                                                <span>Bạn thấy sản phẩm này như thế nào?</span><br>
                                                 <div class="stars"></div>
-
                                             </div>
-                                            <div class="rating-css">
+                                            <div class="rating-css" style="text-align: center; margin-bottom: 50px;">
                                                 <div class="star-icon">
                                                     @if(!$user_rating)
                                                         <input type="radio" value="1" name="rating" checked id="rating1">
                                                         <label for="rating1" class="fa fa-star"></label>
-                                                        <input type="radio" value="2" name="rating" id="rating2">
+                                                        <input type="radio" value="2" name="rating" checked id="rating2">
                                                         <label for="rating2" class="fa fa-star"></label>
-                                                        <input type="radio" value="3" name="rating" id="rating3">
+                                                        <input type="radio" value="3" name="rating" checked id="rating3">
                                                         <label for="rating3" class="fa fa-star"></label>
                                                         <input type="radio" value="4" name="rating" id="rating4">
                                                         <label for="rating4" class="fa fa-star"></label>
@@ -471,8 +425,15 @@
                                                         @endfor
                                                     @endif
                                                 </div>
+                                                @if(Auth::user())
+                                                    @if(Auth::user()->role == 'user')
+                                                        {{--Ngan admin vs seller mua hang--}}
+                                                            <button class="primary-btn" type="submit">Submit</button>
+                                                    @endif
+                                                @else
+                                                    <a type="button" class="primary-btn" href="{{route('login')}}">Đăng nhập để đánh giá</a>
+                                                @endif
                                             </div>
-                                            <button class="primary-btn" type="submit">Submit</button>
                                         </form>
                                     </div>
                                 </div>
@@ -501,37 +462,49 @@
 
             <div class="col-md-12">
                 <div class="section-title text-center">
-                    <h3 class="title">Sản phẩm liên quan</h3>
+                    <h3 class="title">Sản phẩm cùng danh mục</h3>
                 </div>
             </div>
 
-            <!-- product -->
-            <div class="col-md-2 col-xs-4">
-                <div class="product">
-                    <div class="product-img">
-                        <img src="./img/product02.png" alt="">
-                        <div class="product-label">
-                            <span class="new">NEW</span>
-                        </div>
-                    </div>
-                    <div class="product-body">
-                        <p class="product-category">Category</p>
-                        <h3 class="product-name"><a href="#">product name goes here</a></h3>
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="products-tabs">
+                        <!-- tab -->
+                        <div id="tab2" class="tab-pane fade in active">
+                            <div class="products-slick" data-nav="#slick-nav-1">
+                                @forelse($related_product->take(10)->sortByDesc('created_at') as $product)
+                                    <!-- product -->
+                                    <div class="product">
+                                        <div class="product-img">
+                                            @if($product->productImages->count() > 0)
+                                                <img src="{{url(($product->productImages[0]->image != null) ? $product->productImages[0]->image : '/img/giftbox.png')}}" alt="">
+                                            @else
+                                                <img src="{{url('/img/giftbox.png')}}" alt="">
+                                            @endif
+                                        </div>
+                                        <div class="product-body">
+                                            <p class="product-category">{{$product->category->name}}</p>
+                                            <h3 class="product-name"><a href="{{url('/category/'.$product->category->slug.'/'.$product->id)}}">{{$product->name}}</a></h3>
 
-                        <div class="product-rating">
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                        </div>
-                        <div class="product-btns">
-                            <h4 class="product-price">$980.00 <del class="product-old-price">$990.00</del></h4>
-                        </div>
-                    </div>
-                    <div class="add-to-cart">
-                        <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-                    </div>
+                                            <div class="product-rating">
+                                                @for($i = 1; $i <= number_format($product->average_star); $i++)
+                                                    <i class="fa fa-star"></i>
+                                                @endfor
+                                                @for($j = number_format($product->average_star) + 1; $j <= 5; $j++)
+                                                    <i class="fa fa-star-o"></i>
+                                                @endfor
+                                            </div>
+                                            <div class="product-btns">
+                                                <h4 class="product-price">{{number_format($product->selling_price, 0, '', '.')}}đ <br>
+                                                    <del class="product-old-price">{{number_format($product->original_price, 0, '', '.')}}đ</del>
+                                                </h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- /product -->
+                                @empty
+                                    <div class="product">Không có sản phẩm nào</div>
+                                @endforelse
                 </div>
             </div>
             <!-- /product -->
@@ -551,49 +524,62 @@
 
             <div class="col-md-12">
                 <div class="section-title text-center">
-                    <h3 class="title">Sản phẩm khác</h3>
+                    <h3 class="title">Sản phẩm khác của cửa hàng {{$related_product_seller[0]->seller->store_name}}</h3>
                 </div>
             </div>
 
             <!-- product -->
-            <div class="col-md-2 col-xs-4">
-                <div class="product">
-                    <div class="product-img">
-                        <img src="./img/product02.png" alt="">
-                        <div class="product-label">
-                            <span class="new">NEW</span>
-                        </div>
-                    </div>
-                    <div class="product-body">
-                        <p class="product-category">Category</p>
-                        <h3 class="product-name"><a href="#">product name goes here</a></h3>
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="products-tabs">
+                        <!-- tab -->
+                        <div id="tab2" class="tab-pane fade in active">
+                            <div class="products-slick" data-nav="#slick-nav-1">
+                                @forelse($related_product_seller->take(10)->sortByDesc('created_at') as $product)
+                                    <!-- product -->
+                                    <div class="product">
+                                        <div class="product-img">
+                                            @if($product->productImages->count() > 0)
+                                                <img src="{{url(($product->productImages[0]->image != null) ? $product->productImages[0]->image : '/img/giftbox.png')}}" alt="">
+                                            @else
+                                                <img src="{{url('/img/giftbox.png')}}" alt="">
+                                            @endif
+                                        </div>
+                                        <div class="product-body">
+                                            <p class="product-category">{{$product->category->name}}</p>
+                                            <h3 class="product-name"><a href="{{url('/category/'.$product->category->slug.'/'.$product->id)}}">{{$product->name}}</a></h3>
 
-                        <div class="product-rating">
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
+                                            <div class="product-rating">
+                                                @for($i = 1; $i <= number_format($product->average_star); $i++)
+                                                    <i class="fa fa-star"></i>
+                                                @endfor
+                                                @for($j = number_format($product->average_star) + 1; $j <= 5; $j++)
+                                                    <i class="fa fa-star-o"></i>
+                                                @endfor
+                                            </div>
+                                            <div class="product-btns">
+                                                <h4 class="product-price">{{number_format($product->selling_price, 0, '', '.')}}đ <br>
+                                                    <del class="product-old-price">{{number_format($product->original_price, 0, '', '.')}}đ</del>
+                                                </h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- /product -->
+                                @empty
+                                    <div class="product">Không có sản phẩm nào</div>
+                                @endforelse
+                            </div>
                         </div>
-                        <div class="product-btns">
-                            <h4 class="product-price">$980.00 <del class="product-old-price">$990.00</del></h4>
-                        </div>
-                    </div>
-                    <div class="add-to-cart">
-                        <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-                    </div>
-                </div>
-            </div>
             <!-- /product -->
 
         </div>
         <!-- /row -->
 
-        <div class="col-md-12">
-            <div class="hot-deal">
-                <a class="primary-btn cta-btn" href="#">Xem thêm</a>
-            </div>
-        </div>
+{{--        <div class="col-md-12">--}}
+{{--            <div class="hot-deal">--}}
+{{--                <a class="primary-btn cta-btn" href="#">Xem thêm</a>--}}
+{{--            </div>--}}
+{{--        </div>--}}
     </div>
     <!-- /container -->
 </div>

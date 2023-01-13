@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Máy chủ: 127.0.0.1:3306
--- Thời gian đã tạo: Th1 11, 2023 lúc 04:39 PM
+-- Thời gian đã tạo: Th1 13, 2023 lúc 06:26 PM
 -- Phiên bản máy phục vụ: 10.4.18-MariaDB
 -- Phiên bản PHP: 8.0.5
 
@@ -236,7 +236,7 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (33, '2022_12_31_999999_add_messenger_color_to_users', 6),
 (34, '2022_12_31_999999_create_favorites_table', 6),
 (35, '2022_12_31_999999_create_messages_table', 6),
-(37, '2023_01_11_133404_create_ratings_table', 7);
+(39, '2023_01_11_133404_create_ratings_table', 7);
 
 -- --------------------------------------------------------
 
@@ -355,6 +355,7 @@ CREATE TABLE `products` (
   `trending` tinyint(4) NOT NULL,
   `meta_title` mediumtext COLLATE utf8_unicode_ci NOT NULL,
   `meta_keywords` mediumtext COLLATE utf8_unicode_ci NOT NULL,
+  `average_star` int(11) NOT NULL DEFAULT 0,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
@@ -363,14 +364,14 @@ CREATE TABLE `products` (
 -- Đang đổ dữ liệu cho bảng `products`
 --
 
-INSERT INTO `products` (`id`, `name`, `tittle`, `category_id`, `seller_id`, `brand`, `description`, `original_price`, `selling_price`, `qty`, `attributes`, `status`, `trending`, `meta_title`, `meta_keywords`, `created_at`, `updated_at`) VALUES
-(3, 'iPhone 13', 'iPhone 13', 1, 4, 'Samsung', 'aaaaaaaaaaaaa000000000000000000000000000000000000000000000000011111111111111sdfsadsasdsadsadsadsadasdsadasdsadsa', 1200000, 1100000, 8, '', 1, 1, 'aaaaaaaaa', 'aaaaaaaaa', '2022-12-05 14:21:14', '2023-01-08 07:03:20'),
-(4, 'Quan ao the thao nam', 'Quan ao the thao nam', 2, 5, 'Samsung', 'Nhung lua', 149000, 139000, 118, '', 1, 1, 'Hehee', 'Yeah', '2022-12-04 14:21:21', '2022-12-29 07:42:31'),
-(5, 'Quan lot nam', 'Quan lot nam', 6, 5, 'Samsung', 'asadsasdsadsa', 145000, 135000, 12, '', 1, 1, 'assaasa', 'asasasa', '2022-12-01 15:47:59', NULL),
-(6, 'Ao so mi nam', 'Ao so mi nam', 2, 4, 'Samsung', '<p>assaassasa</p>', 120000, 110000, 2, '', 1, 0, '11wswadsada', 'sadsadsada', '2022-12-07 15:49:01', '2023-01-08 07:03:20'),
-(7, 'Ao so mi nu', 'Ao so mi nu', 9, 5, 'Samsung', 'assaassasa', 100000, 90000, 120, '', 1, 0, '11wswadsada', 'sadsadsada', '2022-12-01 15:49:01', NULL),
-(8, 'Áo lót', 'Áo lót', 2, 4, 'Samsung', 'assaassasa', 110000, 100000, 14, '', 1, 1, '11wswadsada', 'sadsadsada', '2022-11-20 15:49:01', '2023-01-07 08:08:18'),
-(9, 'IPhone 13 Pro', 'IPhone 13 Pro 12cm 128GB', 1, 6, 'Apple', '<p>Sản phẩm siêu đẹp</p>', 120000000, 10000000, 0, '[\"2\",\"11\",\"4\",\"7\"]', 1, 1, '', 'Iphone', '2022-12-10 11:05:23', '2023-01-08 07:03:20');
+INSERT INTO `products` (`id`, `name`, `tittle`, `category_id`, `seller_id`, `brand`, `description`, `original_price`, `selling_price`, `qty`, `attributes`, `status`, `trending`, `meta_title`, `meta_keywords`, `average_star`, `created_at`, `updated_at`) VALUES
+(3, 'iPhone 13', 'iPhone 13', 1, 4, 'Samsung', 'aaaaaaaaaaaaa000000000000000000000000000000000000000000000000011111111111111sdfsadsasdsadsadsadsadasdsadasdsadsa', 1200000, 1100000, 8, '', 1, 1, 'aaaaaaaaa', 'aaaaaaaaa', 0, '2022-12-05 14:21:14', '2023-01-08 07:03:20'),
+(4, 'Quan ao the thao nam', 'Quan ao the thao nam', 2, 5, 'Samsung', 'Nhung lua', 149000, 139000, 118, '', 1, 1, 'Hehee', 'Yeah', 0, '2022-12-04 14:21:21', '2022-12-29 07:42:31'),
+(5, 'Quan lot nam', 'Quan lot nam', 6, 5, 'Samsung', 'asadsasdsadsa', 145000, 135000, 12, '', 1, 1, 'assaasa', 'asasasa', 0, '2022-12-01 15:47:59', NULL),
+(6, 'Ao so mi nam', 'Ao so mi nam', 2, 4, 'Samsung', '<p>assaassasa</p>', 120000, 110000, 2, '', 1, 0, '11wswadsada', 'sadsadsada', 2, '2022-12-07 15:49:01', '2023-01-13 10:08:32'),
+(7, 'Ao so mi nu', 'Ao so mi nu', 9, 5, 'Samsung', 'assaassasa', 100000, 90000, 120, '', 1, 0, '11wswadsada', 'sadsadsada', 0, '2022-12-01 15:49:01', NULL),
+(8, 'Áo lót', 'Áo lót', 5, 4, 'Samsung', 'assaassasa', 110000, 100000, 14, '', 1, 1, '11wswadsada', 'sadsadsada', 0, '2022-11-20 15:49:01', '2023-01-07 08:08:18'),
+(9, 'IPhone 13 Pro', 'IPhone 13 Pro 12cm 128GB', 1, 6, 'Apple', '<p>Sản phẩm siêu đẹp</p>', 120000000, 10000000, 0, '[\"2\",\"11\",\"4\",\"7\"]', 1, 1, '', 'Iphone', 0, '2022-12-10 11:05:23', '2023-01-08 07:03:20');
 
 -- --------------------------------------------------------
 
@@ -429,6 +430,7 @@ CREATE TABLE `ratings` (
   `user_id` bigint(20) NOT NULL,
   `product_id` bigint(20) NOT NULL,
   `stars_rated` tinyint(4) NOT NULL,
+  `user_review` text COLLATE utf8_unicode_ci NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
@@ -437,9 +439,9 @@ CREATE TABLE `ratings` (
 -- Đang đổ dữ liệu cho bảng `ratings`
 --
 
-INSERT INTO `ratings` (`id`, `user_id`, `product_id`, `stars_rated`, `created_at`, `updated_at`) VALUES
-(1, 8, 6, 5, '2023-01-11 07:16:07', '2023-01-11 07:26:17'),
-(2, 2, 6, 4, NULL, NULL);
+INSERT INTO `ratings` (`id`, `user_id`, `product_id`, `stars_rated`, `user_review`, `created_at`, `updated_at`) VALUES
+(2, 8, 6, 2, 'Đep quá, phải mua nhiều hơn và ủng hộ shop này.', '2023-01-13 08:25:14', '2023-01-13 10:08:32'),
+(3, 2, 6, 2, 'Sản phẩm siêu hiện đại với kiến trúc thời thượng.', '2023-01-13 16:23:43', '2023-01-13 16:23:43');
 
 -- --------------------------------------------------------
 
@@ -675,7 +677,7 @@ ALTER TABLE `failed_jobs`
 -- AUTO_INCREMENT cho bảng `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=38;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=40;
 
 --
 -- AUTO_INCREMENT cho bảng `orders`
@@ -717,7 +719,7 @@ ALTER TABLE `profile_users`
 -- AUTO_INCREMENT cho bảng `ratings`
 --
 ALTER TABLE `ratings`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT cho bảng `sellers`

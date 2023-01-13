@@ -24,6 +24,7 @@ class Product extends Model
         'trending',
         'meta_title',
         'meta_keywords',
+        'average_star'
     ];
 
 

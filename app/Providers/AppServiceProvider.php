@@ -8,6 +8,7 @@ use App\Models\Cart;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\Seller;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\ServiceProvider;
 
@@ -33,6 +34,7 @@ class AppServiceProvider extends ServiceProvider
         // Using view composer to set following variables globally
         view()->composer('*',function($view) {
 //            $view->with('user', Auth::user());
+            $view->with('clients', User::where('role', 0)->count());
             // admin -> notifications -> tài khoản bán hàng cần duyệt
             $view->with('seller_isApproved', Seller::where('approved','0')->count());
 

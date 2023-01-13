@@ -10,8 +10,9 @@ class Rating extends Model
     use HasFactory;
 
     protected $fillable = [
-      'user_id',
-      'product_id',
-      'starts_rated'
+        'user_id',
+        'product_id',
+        'starts_rated',
+        'user_review'
     ];
 }

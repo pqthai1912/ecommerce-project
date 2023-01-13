@@ -18,6 +18,7 @@ return new class extends Migration
             $table->bigInteger('user_id');
             $table->bigInteger('product_id');
             $table->tinyInteger('stars_rated');
+            $table->text('user_review');
             $table->timestamps();
         });
     }

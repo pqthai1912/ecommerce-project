@@ -59,9 +59,6 @@
                                                 </h4>
                                             </div>
                                         </div>
-{{--                                        <div class="add-to-cart">--}}
-{{--                                            <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> Add to cart</button>--}}
-{{--                                        </div>--}}
                                     </div>
                                      <!-- /product -->
                                 @empty
@@ -327,7 +324,7 @@
             <p class="option-chatbox">option 2</p>
         </a>
         <div class="chat-bubble me">Hi, I am back. Welcome to our site, if you need help simply reply to this message</div>
-        
+
         <div class="chat-bubble you">Welcome to our site, if you need help simply reply to this message</div>
         <a href="#" class="bot-button" style="text-decoration: none;">
             <p class="option-chatbox">option 1</p>
