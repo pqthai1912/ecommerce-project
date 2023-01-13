@@ -32,8 +32,7 @@
                                             <div class="card">
                                                 <div class="table-responsive">
 
-                                                    <table
-                                                        class="table table-borderless table-shopping-cart cart-title">
+                                                    <table class="table table-borderless table-shopping-cart cart-title" style="margin-bottom: 0px;">
                                                         <thead class="text-muted">
                                                         <tr class="text-uppercase cart-title-product">
                                                             <th><input type="checkbox" class="check_all"
@@ -344,7 +343,7 @@
                                                                             </td>
                                                                             @if($item->process_status == '0')
                                                                                 @php $isCancel[] = true; @endphp
-                                                                                <td>Chờ xác nhận</td>
+                                                                                <td><span style="color: rgb(53, 101, 184); padding-top: 8px;">Chờ xác nhận</span></td>
                                                                             @elseif($item->process_status == '1')
                                                                                 @php $isCancel[] = false; @endphp
                                                                                 <td>Đã xác nhận</td>

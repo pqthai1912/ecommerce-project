@@ -873,6 +873,8 @@ Table OF Contents
     border-radius: 30px;
     font-size: 12px;
     margin-right: 8px;
+    border: 1px solid;
+    margin-top: 8px;
 }
 .cancel-shop-cart:hover {
     margin-left: 5px;
