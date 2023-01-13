@@ -52,7 +52,7 @@
                       <th><b>Giá tiền</b></th>
                       <th><b>Tên khách hàng</b></th>
                       <th><b>Trạng thái</b></th>
-                      <th><b></b></th>
+                      <th><b>Thao tác</b></th>
                       </thead>
                       <tbody>
                       {{--Ajax fetch data here--}}
@@ -187,6 +187,12 @@
                 }
             });
         });
+    });
+
+    $(document).ready(function() {
+        $(".tab").removeClass("active");
+        // $(".tab").addClass("active"); // instead of this do the below
+        $("#tab-6").addClass("active");
     });
 </script>
 @endsection

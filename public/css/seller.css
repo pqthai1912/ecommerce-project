@@ -1787,7 +1787,7 @@ fieldset[disabled] .btn-link.active {
 }
 
 .form-control:focus {
-  border: 1px solid #04AA6D;
+  border: 1px solid #326af9;
   -webkit-box-shadow: none;
   box-shadow: none;
   outline: 0 !important;
@@ -1798,7 +1798,7 @@ fieldset[disabled] .btn-link.active {
 .form-control:focus~.input-group-append .input-group-text,
 .form-control:focus+.input-group-prepend .input-group-text,
 .form-control:focus~.input-group-prepend .input-group-text {
-  border: 1px solid #04AA6D;
+  border: 1px solid #326af9;
   border-left: none;
   background-color: transparent;
 }
@@ -1847,7 +1847,7 @@ fieldset[disabled] .btn-link.active {
 .has-success .form-control:focus,
 .has-success.input-group-focus .input-group-append .input-group-text,
 .has-success.input-group-focus .input-group-prepend .input-group-text {
-  border-color: #1be611;
+  border-color: #04AA6D;
 }
 
 .has-danger .form-control,
@@ -2296,12 +2296,12 @@ h6 {
 }
 
 a {
-  color: #ece10f;
+  color: #ff4aab;
 }
 
 a:hover,
 a:focus {
-  color: #f96332;
+  color: #fef24b;
 }
 
 h1,
@@ -3452,7 +3452,7 @@ a[data-toggle="collapse"][aria-expanded="true"] .caret,
 }
 
 .alert.alert-success {
-  background-color: #1be611;
+  background-color: #04AA6D;
 }
 
 .alert.alert-danger {

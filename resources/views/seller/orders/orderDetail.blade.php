@@ -206,5 +206,12 @@
             </div>
         </div>
     </div>
+    <script>
+        $(document).ready(function() {
+            $(".tab").removeClass("active");
+            // $(".tab").addClass("active"); // instead of this do the below
+            $("#tab-6").addClass("active");
+        });
+    </script>
 
 @endsection

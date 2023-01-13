@@ -35,7 +35,7 @@
 
     <!-- Styles -->
     {{-- <link href="{{ asset('css/app.css') }}" rel="stylesheet"> --}}
-    <link href="{{ asset('css/admin.css') }}" rel="stylesheet" />
+    <link href="{{ asset('css/seller.css') }}" rel="stylesheet" />
 
 
 </head>
@@ -69,11 +69,11 @@
                 <li class="tab" id="tab-2">
                     <a href="{{route('profileSeller')}}">
                         <i class="fa fa-vcard"></i>
-                        <p>Hồ sơ nhà bán</p>
+                        <p>Hồ sơ nhà bán hàng</p>
                     </a>
                 </li>
                 @if(!auth()->user()->id_social)
-                    <li class="tab" id="tab-2">
+                    <li class="tab" id="tab-3">
                         <a href="{{route('changePwdSeller')}}">
                             <i class="fa fa-lock"></i>
                             <p>Đổi mật khẩu</p>
@@ -81,20 +81,20 @@
                     </li>
                 @endif
 
-                <li class="tab" id="tab-3">
+                <li class="tab" id="tab-4">
                     <a href="{{ route('productSeller.create') }}">
                         <i class="fa fa-plus-square"></i>
                         <p>Thêm sản phẩm</p>
                     </a>
                 </li>
-                <li class="tab" id="tab-4">
+                <li class="tab" id="tab-5">
                     <a href="{{route('productSeller.index')}}">
                         <i class="fa fa-shopping-bag"></i>
                         <p>Quản lý sản phẩm</p>
                     </a>
                 </li>
 
-                <li class="tab" id="tab-5">
+                <li class="tab" id="tab-6">
                    <a href="{{route('order.index')}}"> {{-- {{route('productSeller.show')}}--}}
                         <i class="fa fa-gift"></i>
                         <p>Quản lý đơn đặt hàng</p>
@@ -113,7 +113,7 @@
     <!--  Notifications Plugin    -->
     <!--<script src="../assets/js/plugins/bootstrap-notify.js"></script>-->
     <!-- Control Center for Now Ui Dashboard: parallax effects, scripts for the example pages etc -->
-    <script type="text/javascript" src="{{asset('js/admin.js')}}" defer></script><!-- Now Ui Dashboard DEMO methods, don't include it in your project! -->
+    <script type="text/javascript" src="{{asset('js/seller.js')}}" defer></script><!-- Now Ui Dashboard DEMO methods, don't include it in your project! -->
     <script type="text/javascript" src="{{asset('js/demo.js')}}" defer></script>
     <script>
         $(document).ready(function() {

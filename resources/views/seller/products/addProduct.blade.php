@@ -281,9 +281,9 @@
 </div>
 <script type="text/javascript">
     $(document).ready(function() {
-        $(".tab").removeClass("active");
-        // $(".tab").addClass("active"); // instead of this do the below
-        $("#tab-3").addClass("active");
+        //$(".tab").removeClass("active");
+        
+        //$("#tab-4").addClass("active");
 
         // $.ajaxSetup({
         //     headers: {

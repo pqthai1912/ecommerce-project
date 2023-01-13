@@ -18,7 +18,7 @@
             <span class="navbar-toggler-bar bar3"></span>
           </button>
         </div>
-        <a class="navbar-brand" href="#pablo">Đổi mật khẩu</a>
+        <a class="navbar-brand">Đổi mật khẩu</a>
       </div>
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation" aria-controls="navigation-index" aria-expanded="false" aria-label="Toggle navigation">
       </button>
@@ -32,13 +32,13 @@
           <div class="row justify-content-center">
               <div class="col-md-8">
                   <div class="card">
-                      <div class="card-header"><h5>Cập nhật mật khẩu</h5></div>
+                      <div class="card-header"><h5 class="text-primary"><b>Thay đổi mật khẩu</b></h5></div>
 
                       <form action="{{ route('changePwdSellerEdit') }}" method="POST">
                           @csrf
-                          <div class="card-body">
+                          <div class="card-body" style="font-size: 16px;">
                               @include('flash-message')
-                              <div class="mb-3">
+                              <div class="mb-3 form-group">
                                   <label for="oldPasswordInput" class="form-label">Mật khẩu cũ</label>
                                   <input name="old_password" type="password"
                                          class="form-control @error('old_password') is-invalid @enderror"
@@ -48,7 +48,7 @@
                                   <span class="text-danger">{{ $message }}</span>
                                   @enderror
                               </div>
-                              <div class="mb-3">
+                              <div class="mb-3 form-group">
                                   <label for="newPasswordInput" class="form-label">Mật khẩu mới</label>
                                   <input name="new_password" type="password"
                                          class="form-control @error('new_password') is-invalid @enderror"
@@ -58,7 +58,7 @@
                                   <span class="text-danger">{{ $message }}</span>
                                   @enderror
                               </div>
-                              <div class="mb-3">
+                              <div class="mb-3 form-group">
                                   <label for="confirmNewPasswordInput" class="form-label">Xác nhận lại mật khẩu
                                       mới</label>
                                   <input name="new_password_confirmation" type="password" class="form-control"
@@ -69,7 +69,7 @@
                           </div>
 
                           <div class="card-footer">
-                              <button class="btn btn-success">Lưu</button>
+                              <button class="btn btn-primary"><b>Lưu</b></button>
                           </div>
 
                       </form>
@@ -111,6 +111,12 @@
                 imagesPreview(this);
             });
 
+        });
+
+        $(document).ready(function() {
+            $(".tab").removeClass("active");
+            // $(".tab").addClass("active"); // instead of this do the below
+            $("#tab-3").addClass("active");
         });
     </script>
 @endsection

@@ -18,7 +18,7 @@
             <span class="navbar-toggler-bar bar3"></span>
           </button>
         </div>
-        <a class="navbar-brand" href="#pablo">Hồ sơ nhà bán</a>
+        <a class="navbar-brand" href="#pablo">HỒ SƠ NHÀ BÁN HÀNG</a>
       </div>
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation" aria-controls="navigation-index" aria-expanded="false" aria-label="Toggle navigation">
       </button>
@@ -35,6 +35,7 @@
                   <div class="card card-user m-auto">
                       <div class="card-body">
                           <div class="picture-container">
+                              <h6 class="">Ảnh tài khoản</h6>
                               <div class="picture">
                                   <input name="avatar_hidden" type="hidden" class="" value="{{ $user->avatar ?? 'default-avatar.png'}}">
                                   <img src="{{ config('app.url_image'). 'storage/users-avatar/'. $user->avatar ?? 'default-avatar.png'}}"
@@ -42,9 +43,9 @@
                                   <input name="avatar" type="file" id="gallery-photo-add" class=""
                                          accept="image/*">
                               </div>
-                              <h6 class="">Chọn ảnh</h6><br>
-                              <h6 class="profile-fullname mt-3">{{$user->name}}</h6>
-                              <h7 class="profile-username mb-3 text-muted">{{$user->email}}</h7>
+                              <p class="mt-2" style="font-size:16px;"><b>Chọn ảnh</b></p><br>
+                              <p class="profile-fullname" style="font-size:18px; margin:0px;"><b>{{$user->name}}</b></p>
+                              <p class="text-muted" style="font-size:16px;">{{$user->email}}</p>
                           </div>
                       </div>
 
@@ -52,12 +53,12 @@
               </div>
               <div class="col-md-8">
                   <div class="card">
-                      <a href="{{route('profileStore')}}" style="color: blue; float: right; font-size: 1.15em;" class="m-4">Cài đặt gian hàng</a>
+                      <a href="{{route('profileStore')}}" style="float: right; font-size: 1.15em;" class="text-primary m-4">Thông tin gian hàng</a>
                       <div class="card-header">
-                          <h5 class="title">Hồ sơ nhà bán</h5>
+                          <h5 class="title text-primary">THÔNG TIN TÀI KHOẢN</h5>
                           @include('flash-message')
                       </div>
-                      <div class="card-body">
+                      <div class="card-body" style="font-size: 16px;">
                           <div class="row">
                               <div class="col-md-12">
                                   <div class="form-group">
@@ -111,15 +112,15 @@
                               <div class="row">
                                   <div class="col-md-12">
                                       <div class="form-group">
-                                          <label>Address</label>
+                                          <label>Địa chỉ</label>
                                           <input name="address" type="text" class="form-control"
                                                  placeholder="Nhập địa chỉ" value="">
                                       </div>
                                   </div>
                               </div>
                           @endif
-                          <button type="submit" class="btn btn-success btn--m btn--inline"
-                                  aria-disabled="false">Lưu
+                          <button type="submit" class="btn btn-primary btn--m btn--inline"
+                                  aria-disabled="false"><b>Lưu</b>
                           </button>
 
                       </div>
@@ -137,6 +138,9 @@
   </footer>
 </div>
     <script>
+
+    
+
         $(document).ready(function () {
             // change image
             var imagesPreview = function (input) {
@@ -161,6 +165,12 @@
                 imagesPreview(this);
             });
 
+        });
+
+        $(document).ready(function() {
+            $(".tab").removeClass("active");
+            // $(".tab").addClass("active"); // instead of this do the below
+            $("#tab-2").addClass("active");
         });
     </script>
 @endsection

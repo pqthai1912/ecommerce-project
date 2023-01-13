@@ -43,9 +43,9 @@
                                   <input name="logo" type="file" id="gallery-photo-add" class=""
                                          accept="image/*">
                               </div>
-                              <h6 class="">Chọn ảnh</h6><br>
-                              <h7 class="profile-fullname mt-3">Cửa hàng</h7>
-                              <h6 class="profile-fullname mt-3">{{$seller->store_name}}</h6>
+                              <p class="mt-2" style="font-size:16px;"><b>Chọn ảnh</b></p><br>
+                              <p class="text-muted" style="font-size:15px; margin:0px;">Tên cửa hàng:</p>
+                              <p class="profile-fullname " style="font-size:18px;"><b>{{$seller->store_name}}</b></p>
                           </div>
                       </div>
 
@@ -53,12 +53,12 @@
               </div>
               <div class="col-md-8">
                   <div class="card">
-                      <a href="{{route('profileSeller')}}" style="color: blue; float: right; font-size: 1.15em;" class="m-4">Trở về</a>
+                      <a href="{{route('profileSeller')}}" style="float: right; font-size: 1.15em;" class="text-primary m-4"><i class="fa fa-chevron-left mr-1" aria-hidden="true"></i>Trở về</a>
                       <div class="card-header">
-                          <h5 class="title">Cài đặt gian hàng</h5>
+                          <h5 class="title text-primary">THÔNG TIN GIAN HÀNG</h5>
                           @include('flash-message')
                       </div>
-                      <div class="card-body">
+                      <div class="card-body" style="font-size: 16px;">
                           <div class="row">
                               <div class="col-md-12">
                                   <div class="form-group">
@@ -90,7 +90,7 @@
                           <div class="row">
                               <div class="col-md-12">
                                   <div class="form-group">
-                                      <label for="exampleInputEmail1">Tên miền hiển thị <span style="font-style: italic; color: red;">(* Được tạo tự động khi nhấn Lưu)</span></label>
+                                      <label for="exampleInputEmail1">Tên miền hiển thị <span style="font-style: italic; color: red; font-size: 13px;">(* Được tạo tự động khi nhấn Lưu)</span></label>
                                       <input name="slug" type="text" class="form-control" placeholder="Cửa hàng"
                                              value="{{$seller->slug}}" readonly>
                                   </div>
@@ -107,8 +107,8 @@
                               </div>
                           </div>
 
-                          <button type="submit" class="btn btn-success btn--m btn--inline"
-                                  aria-disabled="false">Lưu
+                          <button type="submit" class="btn btn-primary btn--m btn--inline"
+                                  aria-disabled="false"><b>Lưu</b>
                           </button>
 
                       </div>
@@ -150,6 +150,11 @@
                 imagesPreview(this);
             });
 
+        });
+        $(document).ready(function() {
+            $(".tab").removeClass("active");
+            // $(".tab").addClass("active"); // instead of this do the below
+            $("#tab-2").addClass("active");
         });
     </script>
 @endsection

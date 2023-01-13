@@ -24,7 +24,7 @@
                 <span class="navbar-toggler-bar bar3"></span>
               </button>
             </div>
-            <a class="navbar-brand" href="#">Quản trị sản phẩm</a>
+            <a class="navbar-brand">Quản trị sản phẩm</a>
             <ul class="nav navbar-nav" id="notify-menu">
               <!-- Messages: style can be found in dropdown.less-->
               <li class="dropdown messages-menu">
@@ -282,6 +282,11 @@
                 });
             });
 
+        });
+        $(document).ready(function() {
+          $(".tab").removeClass("active");
+          // $(".tab").addClass("active"); // instead of this do the below
+          $("#tab-5").addClass("active");
         });
     </script>
 @endsection
