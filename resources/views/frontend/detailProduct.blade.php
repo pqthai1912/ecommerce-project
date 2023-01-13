@@ -357,11 +357,11 @@
                                 <div class="col-md-6">
                                     <div id="reviews">
                                         <ul class="reviews">
-                                            @foreach($ratings as $rating)
+                                            @foreach($rating_paginate as $rating)
                                             <li>
                                                 <div class="review-heading">
                                                     <h5 class="name">{{App\Models\User::where('id',$rating->user_id)->first()->name}}</h5>
-                                                    <p class="date">{{ date('d-m-Y', strtotime($rating->created_at))}}</p>
+                                                    <p class="date">{{ date('d-m-Y H:i', strtotime($rating->created_at))}}</p>
                                                     <div class="review-rating">
                                                         @for($i = 1; $i <= $rating->stars_rated; $i++)
                                                             <i class="fa fa-star"></i>
@@ -383,7 +383,8 @@
                                             @endforeach
 
                                         </ul>
-{{--                                        {{$data->link}}--}}
+                                        {{--Phan trang, chưa bik nó tọa độ ở đâu vì k có dữ liệu--}}
+                                        {{ $rating_paginate->links() }}
                                     </div>
                                 </div>
                                 <!-- /Reviews -->

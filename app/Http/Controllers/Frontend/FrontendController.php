@@ -50,6 +50,9 @@ class FrontendController extends Controller
                 $user_rating = Rating::where('product_id', $product->id)
                     ->where('user_id', Auth::id())->first();
 
+                // paginate comment + star
+                $rating_paginate = Rating::where('product_id', $product->id)->orderBy('created_at', 'desc')->paginate(10);
+
                 // relate product by the loai
                 $related_product = Product::where('category_id',$product->category_id)->get();
 
@@ -58,7 +61,8 @@ class FrontendController extends Controller
 
                 return view('frontend.detailProduct',compact('product','attributes_name',
                     'attributes','ratings','rating_value', 'user_rating', 'rating_sum_1star', 'rating_sum_2star',
-                    'rating_sum_3star', 'rating_sum_4star','rating_sum_5star', 'related_product', 'related_product_seller'
+                    'rating_sum_3star', 'rating_sum_4star','rating_sum_5star', 'related_product', 'related_product_seller',
+                    'rating_paginate'
                 ));
             }
             else{
