@@ -314,67 +314,67 @@
             </span>
         </div>
     </div>
-    <div class="chat-body" style="overflow: scroll;">
-        <div class="chat-start">27/12/2022, 8:27 PM</div>
-        <div class="chat-bubble you">Welcome to our site, if you need help simply reply to this message</div>
-        <a href="#" class="bot-button" style="text-decoration: none;">
-            <p class="option-chatbox">option 1</p>
-        </a>
-        <a href="#" class="bot-button" style="text-decoration: none;">
-            <p class="option-chatbox">option 2</p>
-        </a>
-        <div class="chat-bubble me">Hi, I am back. Welcome to our site, if you need help simply reply to this message</div>
+{{--    <div class="chat-body" style="overflow: scroll;">--}}
+{{--        <div class="chat-start">27/12/2022, 8:27 PM</div>--}}
+{{--        <div class="chat-bubble you">Welcome to our site, if you need help simply reply to this message</div>--}}
+{{--        <a href="#" class="bot-button" style="text-decoration: none;">--}}
+{{--            <p class="option-chatbox">option 1</p>--}}
+{{--        </a>--}}
+{{--        <a href="#" class="bot-button" style="text-decoration: none;">--}}
+{{--            <p class="option-chatbox">option 2</p>--}}
+{{--        </a>--}}
+{{--        <div class="chat-bubble me">Hi, I am back. Welcome to our site, if you need help simply reply to this message</div>--}}
 
-        <div class="chat-bubble you">Welcome to our site, if you need help simply reply to this message</div>
-        <a href="#" class="bot-button" style="text-decoration: none;">
-            <p class="option-chatbox">option 1</p>
-        </a>
-        <a href="#" class="bot-button" style="text-decoration: none;">
-            <p class="option-chatbox">option 2</p>
-        </a>
-        <div class="chat-bubble me">Hi, I am back. Welcome to our site, if you need help simply reply to this message</div>
-        <div class="chat-bubble you">
-            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="margin: auto;display: block;shape-rendering: auto;width: 43px;height: 20px;" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid">
-                <circle cx="0" cy="44.1678" r="15" fill="#ffffff">
-                    <animate attributeName="cy" calcMode="spline" keySplines="0 0.5 0.5 1;0.5 0 1 0.5;0.5 0.5 0.5 0.5" repeatCount="indefinite" values="57.5;42.5;57.5;57.5" keyTimes="0;0.3;0.6;1" dur="1s" begin="-0.6s"></animate>
-                </circle> <circle cx="45" cy="43.0965" r="15" fill="#ffffff">
-                <animate attributeName="cy" calcMode="spline" keySplines="0 0.5 0.5 1;0.5 0 1 0.5;0.5 0.5 0.5 0.5" repeatCount="indefinite" values="57.5;42.5;57.5;57.5" keyTimes="0;0.3;0.6;1" dur="1s" begin="-0.39999999999999997s"></animate>
-            </circle> <circle cx="90" cy="52.0442" r="15" fill="#ffffff">
-                <animate attributeName="cy" calcMode="spline" keySplines="0 0.5 0.5 1;0.5 0 1 0.5;0.5 0.5 0.5 0.5" repeatCount="indefinite" values="57.5;42.5;57.5;57.5" keyTimes="0;0.3;0.6;1" dur="1s" begin="-0.19999999999999998s"></animate>
-            </circle></svg>
-        </div>
+{{--        <div class="chat-bubble you">Welcome to our site, if you need help simply reply to this message</div>--}}
+{{--        <a href="#" class="bot-button" style="text-decoration: none;">--}}
+{{--            <p class="option-chatbox">option 1</p>--}}
+{{--        </a>--}}
+{{--        <a href="#" class="bot-button" style="text-decoration: none;">--}}
+{{--            <p class="option-chatbox">option 2</p>--}}
+{{--        </a>--}}
+{{--        <div class="chat-bubble me">Hi, I am back. Welcome to our site, if you need help simply reply to this message</div>--}}
+{{--        <div class="chat-bubble you">--}}
+{{--            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="margin: auto;display: block;shape-rendering: auto;width: 43px;height: 20px;" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid">--}}
+{{--                <circle cx="0" cy="44.1678" r="15" fill="#ffffff">--}}
+{{--                    <animate attributeName="cy" calcMode="spline" keySplines="0 0.5 0.5 1;0.5 0 1 0.5;0.5 0.5 0.5 0.5" repeatCount="indefinite" values="57.5;42.5;57.5;57.5" keyTimes="0;0.3;0.6;1" dur="1s" begin="-0.6s"></animate>--}}
+{{--                </circle> <circle cx="45" cy="43.0965" r="15" fill="#ffffff">--}}
+{{--                <animate attributeName="cy" calcMode="spline" keySplines="0 0.5 0.5 1;0.5 0 1 0.5;0.5 0.5 0.5 0.5" repeatCount="indefinite" values="57.5;42.5;57.5;57.5" keyTimes="0;0.3;0.6;1" dur="1s" begin="-0.39999999999999997s"></animate>--}}
+{{--            </circle> <circle cx="90" cy="52.0442" r="15" fill="#ffffff">--}}
+{{--                <animate attributeName="cy" calcMode="spline" keySplines="0 0.5 0.5 1;0.5 0 1 0.5;0.5 0.5 0.5 0.5" repeatCount="indefinite" values="57.5;42.5;57.5;57.5" keyTimes="0;0.3;0.6;1" dur="1s" begin="-0.19999999999999998s"></animate>--}}
+{{--            </circle></svg>--}}
+{{--        </div>--}}
 
-    </div>
-    <div class="chat-input">
-        <input class="chat-input-border" type="text" placeholder="Nhập tin nhắn...">
-        <div class="input-action-icon">
-            <!-- <a>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-paperclip"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg></a> -->
-            <a><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-send"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></a>
-        </div>
-    </div>
-    <div class="chat-session-end hide">
-        <h5>This chat session has ended</h5>
-        <p>Thank you for chatting with us, If you can take a minute and rate this chat:</p>
-        <!-- <div class="rate-me">
-            <div class="rate-bubble great">
-                <span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-thumbs-up"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg></span>
-                Great
-            </div>
-            <div class="rate-bubble bad">
-                <span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-thumbs-down"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"></path></svg></span>
-                Bad
-            </div>
-        </div>
-        <a class="transcript-chat">Need a Transcript?</a>
-        <div class="powered-by">Powered by css3transition</div> -->
-    </div>
+{{--    </div>--}}
+{{--    <div class="chat-input">--}}
+{{--        <input class="chat-input-border" type="text" placeholder="Nhập tin nhắn...">--}}
+{{--        <div class="input-action-icon">--}}
+{{--            <!-- <a>--}}
+{{--            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-paperclip"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg></a> -->--}}
+{{--            <a><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-send"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></a>--}}
+{{--        </div>--}}
+{{--    </div>--}}
+{{--    <div class="chat-session-end hide">--}}
+{{--        <h5>This chat session has ended</h5>--}}
+{{--        <p>Thank you for chatting with us, If you can take a minute and rate this chat:</p>--}}
+{{--        <!-- <div class="rate-me">--}}
+{{--            <div class="rate-bubble great">--}}
+{{--                <span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-thumbs-up"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg></span>--}}
+{{--                Great--}}
+{{--            </div>--}}
+{{--            <div class="rate-bubble bad">--}}
+{{--                <span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-thumbs-down"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"></path></svg></span>--}}
+{{--                Bad--}}
+{{--            </div>--}}
+{{--        </div>--}}
+{{--        <a class="transcript-chat">Need a Transcript?</a>--}}
+{{--        <div class="powered-by">Powered by css3transition</div> -->--}}
+{{--    </div>--}}
 </div>
-<div class="chat-bot-icon">
-    <img src="img/we-are-here.svg"/>
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-message-square animate"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x "><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-</div>
+{{--<div class="chat-bot-icon">--}}
+{{--    <img src="img/we-are-here.svg"/>--}}
+{{--    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-message-square animate"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>--}}
+{{--    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x "><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>--}}
+{{--</div>--}}
 
 <script type="text/javascript">
     var paginate = 1;
@@ -410,28 +410,28 @@
                 alert('Something went wrong.');
             });
     }
-    $(document).ready(function () {
-				//Toggle fullscreen
-				//Đóng mở chat
-				$(".chat-bot-icon").click(function (e) {
-					$(this).children('img').toggleClass('hide');
-					$(this).children('svg').toggleClass('animate');
-					$('.chat-screen').toggleClass('show-chat');
-				});
-				//
-				// $('.chat-mail button').click(function () {
-				//     $('.chat-mail').addClass('hide');
-				//     $('.chat-body').removeClass('hide');
-				//     $('.chat-input').removeClass('hide');
-				//     $('.chat-header-option').removeClass('hide');
-				// });
-				$('.end-chat').click(function () {
-					$('.chat-body').addClass('hide');
-					$('.chat-input').addClass('hide');
-					$('.chat-session-end').removeClass('hide');
-					$('.chat-header-option').addClass('hide');
-				});
-	});
+    // $(document).ready(function () {
+	// 			//Toggle fullscreen
+	// 			//Đóng mở chat
+	// 			$(".chat-bot-icon").click(function (e) {
+	// 				$(this).children('img').toggleClass('hide');
+	// 				$(this).children('svg').toggleClass('animate');
+	// 				$('.chat-screen').toggleClass('show-chat');
+	// 			});
+	// 			//
+	// 			// $('.chat-mail button').click(function () {
+	// 			//     $('.chat-mail').addClass('hide');
+	// 			//     $('.chat-body').removeClass('hide');
+	// 			//     $('.chat-input').removeClass('hide');
+	// 			//     $('.chat-header-option').removeClass('hide');
+	// 			// });
+	// 			$('.end-chat').click(function () {
+	// 				$('.chat-body').addClass('hide');
+	// 				$('.chat-input').addClass('hide');
+	// 				$('.chat-session-end').removeClass('hide');
+	// 				$('.chat-header-option').addClass('hide');
+	// 			});
+	// });
 </script>
 
 @endsection

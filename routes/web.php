@@ -6,13 +6,13 @@ use App\Http\Controllers\Admin\CategoriesController;
 use App\Http\Controllers\Admin\ColorsController;
 use App\Http\Controllers\Admin\DimensionController;
 use App\Http\Controllers\Admin\MemoryController;
-use App\Http\Controllers\Admin\ProductColorController;
 use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\ProductsController;
 use App\Http\Controllers\Admin\SellersController;
 use App\Http\Controllers\Admin\SizeController;
 use App\Http\Controllers\Admin\UsersController;
 use App\Http\Controllers\Admin\VolumeController;
+use App\Http\Controllers\BotManController;
 use App\Http\Controllers\Frontend\CartController;
 use App\Http\Controllers\Frontend\CheckoutController;
 use App\Http\Controllers\Frontend\ConfirmController;
@@ -190,3 +190,7 @@ Route::controller(GoogleController::class)->group(function () {
     Route::get('auth/google', 'redirectToGoogle')->name('auth.google');
     Route::get('auth/google/callback', 'handleGoogleCallback');
 });
+
+Route::match(['get', 'post'], 'botman', [BotManController::class, 'handle']); // careful
+
+Route::get('chatbot', [FrontendController::class, 'chatBot'])->name('chatbot');

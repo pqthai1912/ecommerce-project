@@ -375,5 +375,21 @@
         setTimeout(fade_out, 10000);
 
     </script>
+{{--    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/botman-web-widget@0/build/assets/css/chat.min.css">--}}
+    <script>
+        var botmanWidget = {
+            frameEndpoint: '{{route('chatbot')}}',
+            aboutText: 'Chatbot',
+            title:'Hộp thoại trả lời tự động DT Chatbot',
+            introMessage: 'Xin chào, Tôi là Ariana Grande! Quý khách cần giúp gì không?',
+            mainColor:'#ff00e3',
+            bubbleBackground:'#ff00e3',
+            headerTextColor: '#fff',
+            placeholderText: 'Nhập gì đó để hỏi...',
+            dateTimeFormat: 'm/d/yy HH:MM',
+            bubbleAvatarUrl: '{{asset('img/Ariana_Grande.png')}}'
+        };
+    </script>
+    <script src='https://cdn.jsdelivr.net/npm/botman-web-widget@0/build/js/widget.js'></script>
 </body>
 </html>

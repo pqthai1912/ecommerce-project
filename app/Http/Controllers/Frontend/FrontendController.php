@@ -91,6 +91,11 @@ class FrontendController extends Controller
         }
         return redirect()->route('home');
     }
+
+    public function chatBot()
+    {
+        return view('frontend.chatbot');
+    }
 }
 
 
