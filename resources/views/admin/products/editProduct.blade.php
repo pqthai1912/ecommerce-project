@@ -26,7 +26,7 @@
             <div class="card">
                 <div class="card-body">
                     <a href="{{route('product.index')}}" class="text-success"><i class="fa fa-solid fa-2x fa-angle-left"></i></a>
-                    <h5 class="card-title text-success text-uppercase modal-header" style="padding: 0px;"><b>sản phẩm của {{$product->seller->name}}</b></h5>
+                    <h5 class="card-title text-success text-uppercase modal-header" style="padding: 0px;"><b>Sản phẩm của {{$product->seller->name}}</b></h5>
                     <form novalidate action="{{route('product.update',$product->id)}}" enctype="multipart/form-data"  method="POST">
                         @csrf
                         @method('PUT')
@@ -165,8 +165,13 @@
                                         <div class="col-md-3">
                                             <div class="p-2 border mb-3">
                                                 <label>
-                                                    <input type="radio" name="dimension" value="" {{in_array($dimensionItem->id,$attributes) ? '' : 'checked'}}/>
-                                                    Không chọn
+                                                    @if($attributes)
+                                                        <input type="radio" name="dimension" value="" {{in_array($dimensionItem->id,$attributes) ? '' : 'checked'}}/>
+                                                        Không chọn
+                                                    @else
+                                                        <input type="radio" name="dimension" value="" checked/>
+                                                        Không chọn
+                                                    @endif
                                                 </label>
                                             </div>
                                         </div>
@@ -206,8 +211,13 @@
                                         <div class="col-md-3">
                                             <div class="p-2 border mb-3">
                                                 <label>
-                                                    <input type="radio" name="memory" value="" {{in_array($memoryItem->id,$attributes) ? '' : 'checked'}}/>
-                                                    Không chọn
+                                                    @if($attributes)
+                                                        <input type="radio" name="memory" value="" {{in_array($memoryItem->id,$attributes) ? '' : 'checked'}}/>
+                                                        Không chọn
+                                                    @else
+                                                        <input type="radio" name="memory" value="" checked/>
+                                                        Không chọn
+                                                    @endif
                                                 </label>
                                             </div>
                                         </div>
@@ -245,8 +255,13 @@
                                         <div class="col-md-3">
                                             <div class="p-2 border mb-3">
                                                 <label>
-                                                    <input type="radio" name="volume" value="" {{in_array($volumeItem->id,$attributes) ? '' : 'checked'}} />
-                                                    Không chọn
+                                                    @if($attributes)
+                                                        <input type="radio" name="volume" value="" {{in_array($volumeItem->id,$attributes) ? '' : 'checked'}} />
+                                                        Không chọn
+                                                    @else
+                                                        <input type="radio" name="volume" value="" checked/>
+                                                        Không chọn
+                                                    @endif
                                                 </label>
                                             </div>
                                         </div>

@@ -31,7 +31,7 @@ return new class extends Migration
 
             $table->tinyInteger('status');
             $table->tinyInteger('trending');
-            $table->mediumText('meta_title');
+//            $table->mediumText('meta_title');
             $table->mediumText('meta_keywords');
             $table->integer('average_star')->default('0');
             // rate, đã bán dc bn

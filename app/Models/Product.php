@@ -22,7 +22,7 @@ class Product extends Model
         'attributes',
         'status',
         'trending',
-        'meta_title',
+//        'meta_title',
         'meta_keywords',
         'average_star'
     ];

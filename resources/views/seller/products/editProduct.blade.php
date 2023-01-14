@@ -135,15 +135,14 @@
                 </button>
             </div>
         </nav>
-        <!-- End Navbar -->
+    </div>
+    <div class="main-panel" id="main-panel">
         <div class="panel-header panel-header-sm">
         </div>
         <div class="content">
             <div class="card">
                 <div class="card-body">
                     <a href="{{route('productSeller.index')}}" class="text-success"><i class="fa fa-solid fa-2x fa-angle-left"></i></a>
-                    <h4 class="card-title text-success text-uppercase modal-header" style="padding: 0px"><b>Chỉnh sửa
-                            sản phẩm</b></h4>
                     <form novalidate action="{{route('productSeller.update',$product->id)}}" enctype="multipart/form-data"  method="POST">
                         @csrf
                         @method('PUT')
@@ -152,14 +151,6 @@
                         @include('flash-message')
                         <div class="row justify-content-md-center">
                             <div class="col-md col-sm col-xs">
-{{--                                <div class="form-group">--}}
-{{--                                    <label><b>Mã sản phẩm</b></label>--}}
-{{--                                    <input type="text" class="form-control" required>--}}
-{{--                                </div>--}}
-                                <div class="form-group">
-                                    <label><b>Tên sản phẩm</b></label>
-                                    <input name="name" type="text" class="form-control" value="{{$product->name}}" required>
-                                </div>
                                 <div class="form-group">
                                     <label><b>Loại sản phẩm</b></label>
                                     <select name="category_id" class="form-control">
@@ -170,10 +161,15 @@
                                     </select>
                                 </div>
                                 <div class="form-group">
-                                    <label for="meta_title">Tiêu đề hiển thị</label>
-                                    <input type="text" class="form-control" id="meta_title" name="meta_title" placeholder="Enter Meta Title" value="{{$product->meta_title}}" maxlength="50" >
+                                    <label><b>Tên sản phẩm</b></label>
+                                    <input name="name" type="text" class="form-control" value="{{$product->name}}" required>
                                 </div>
-                                <div class="form-group">
+
+                                <div class="form-group" style="padding-top: 10px;">
+                                    <label><b>Tiêu đề hiển thị</b></label>
+                                    <h4>{!! $product->tittle !!}</h4>
+                                </div>
+                                <div class="form-group" style="padding-top: 10px;">
                                     <label for="meta_title">Số lượng</label>
                                     <input type="text" class="form-control" id="meta_title" name="qty" placeholder="Enter Meta Title" value="{{$product->qty}}" maxlength="9" >
                                 </div>
@@ -212,16 +208,27 @@
                                 </div>
                             </div>
                         </div>
+                        {{--Cần xử lý được các thuộc tính name khác nhau (dạng radio) r lưu về cùng 1 mảng trc khi đưa vào csdl--}}
+                        @php
+                            $attributes = json_decode($product->attributes ?? '');
+                            //dd($attributes);
+                        @endphp
                         <div class="form-group">
                             {{--Thêm cái button show hide here--}}
-                            <label><b>Màu sắc (Nếu bạn không chọn, mặc định sẽ là màu đen)</b></label>
+                            <label><b>Màu sắc <span style="font-style: italic; color: red;">(* Nếu có)</span></b></label>
                             <div class="row">
                                 @forelse($colors as $colorItem)
                                     <div class="col-md-3">
                                         <div class="p-2 border mb-3">
-                                            Màu: <input type="checkbox" name="colors[{{ $colorItem->id }}]" value="{{ $colorItem->id }}"/>
-                                            {{ $colorItem->name }}<br>
-                                            SL: <input type="number" name="colorquantity[{{ $colorItem->id }}]" style="border: 1px solid; width: 70px;"/>
+                                            <label>
+                                                @if($attributes)
+                                                    <input type="checkbox" name="attribute[]" value="{{ $colorItem->id }}" {{in_array($colorItem->id,$attributes) ? 'checked' : ''}}/>
+                                                    <i class="fa fa-paint-brush" style="font-size:24px;color:{{$colorItem->value}};"></i>
+                                                @else
+                                                    <input type="checkbox" name="attribute[]" value="{{ $colorItem->id }}"/>
+                                                    <i class="fa fa-paint-brush" style="font-size:24px;color:{{$colorItem->value}};"></i>
+                                                @endif
+                                            </label>
                                         </div>
                                     </div>
                                 @empty
@@ -231,45 +238,175 @@
                                 @endforelse
                             </div>
                         </div>
-                        {{--Bảng CRUD product_color--}}
-                        @if(count($product->productColors) > 0)
-                        <div class="table-responsive">
-                            <div id="check-error"></div>
-                            <table class="table table-sm table-bordered">
-                                <thead>
-                                    <tr>
-                                        <th>Tên mã màu</th>
-                                        <th>Số lượng</th>
-                                        <th>Hành động</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach($product->productColors as $productColor)
-                                    <tr class="prod-color-tr">
-                                        <td>
-                                            @if($productColor->color)
-                                                {{$productColor->color->name}}
-                                            @else
-                                                Không tìm thấy màu nào.
-                                            @endif
-
-                                        </td>
-                                        <td>{{ $productColor->color->name }}</td>
-                                        <td>
-                                            <div class="input-group mb-3" style="width: 150px;">
-                                                <input  type="text" value="{{ $productColor->qty }}" class="productColorQuantity form-control form-control=sm"/>
-                                                <button type="button" value="{{ $productColor->id }}" class="updateProductColorBtn btn btn-primary btn-sm text-white">Sửa</button>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <button type="button" value="{{ $productColor->id }}" class="deleteProductColorBtn btn btn-danger btn-sm text-white">Xóa</button>
-                                        </td>
-                                    </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
+                        <div class="form-group">
+                            {{--Thêm cái button show hide here--}}
+                            <label><b>Kích cỡ <span style="font-style: italic; color: red;">(* Nếu có)</span> </b></label>
+                            <div class="row">
+                                @forelse($sizes as $sizeItem)
+                                    <div class="col-md-3">
+                                        <div class="p-2 border mb-3">
+                                            <label>
+                                                @if($attributes)
+                                                    <input type="checkbox" name="attribute[]" value="{{ $sizeItem->id }}"
+                                                        {{in_array($sizeItem->id,$attributes) ? 'checked' : ''}}
+                                                    />
+                                                    {{$sizeItem->value}}
+                                                @else
+                                                    <input type="checkbox" name="attribute[]" value="{{ $sizeItem->id }}"
+                                                    />
+                                                    {{$sizeItem->value}}
+                                                @endif
+                                            </label>
+                                        </div>
+                                    </div>
+                                @empty
+                                    <div class="col-md-12">
+                                        <p>Không có kích cỡ nào.</p>
+                                    </div>
+                                @endforelse
+                            </div>
                         </div>
-                        @endif
+                        <div class="form-group">
+                            <label><b>Kích thước <span style="font-style: italic; color: red;">(* Nếu có)</span> </b><br>
+                                <small>Kích thước sẽ tự động được thêm vào tên để dễ phân biệt</small>
+                            </label>
+
+                            <div class="row">
+                                @forelse($dimensions as $dimensionItem)
+                                    @if($loop->first)
+                                        <div class="col-md-3">
+                                            <div class="p-2 border mb-3">
+                                                @if($attributes)
+                                                    <label>
+                                                        <input type="radio" name="dimension" value="" {{in_array($dimensionItem->id,$attributes) ? '' : 'checked'}}/>
+                                                        Không chọn
+                                                    </label>
+                                                @else
+                                                    <label>
+                                                        <input type="radio" name="dimension" value="" checked/>
+                                                        Không chọn
+                                                    </label>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    @endif
+
+                                    <div class="col-md-3">
+                                        <div class="p-2 border mb-3">
+                                            <label>
+                                                @if($attributes)
+                                                    <input class="text" type="hidden" name="name_dimension" value="{{$dimensionItem->value}}">
+                                                    <input type="radio" name="dimension" value="{{ $dimensionItem->id }}"
+                                                        {{in_array($dimensionItem->id,$attributes) ? 'checked' : ''}}
+                                                    /> {{$dimensionItem->value}}
+                                                @else
+                                                    <input class="text" type="hidden" name="name_dimension" value="{{$dimensionItem->value}}">
+                                                    <input type="radio" name="dimension" value="{{ $dimensionItem->id }}"/>
+                                                    {{$dimensionItem->value}}
+                                                @endif
+                                            </label>
+                                        </div>
+                                    </div>
+                                @empty
+                                    <div class="col-md-12">
+                                        <p>Không có kích thước nào.</p>
+                                    </div>
+                                @endforelse
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label><b>Bộ nhớ <span style="font-style: italic; color: red;">(* Nếu có)</span> </b>
+                                <br>
+                                <small>Bộ nhớ sẽ tự động được thêm vào tên để dễ phân biệt</small>
+                            </label>
+                            <div class="row">
+                                @forelse($memories as $memoryItem)
+                                    @if($loop->first)
+                                        <div class="col-md-3">
+                                            <div class="p-2 border mb-3">
+                                                @if($attributes)
+                                                    <label>
+                                                        <input type="radio" name="memory" value="" {{in_array($memoryItem->id,$attributes) ? '' : 'checked'}}/>
+                                                        Không chọn
+                                                    </label>
+                                                @else
+                                                    <label>
+                                                        <input type="radio" name="memory" value="" checked/>
+                                                        Không chọn
+                                                    </label>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    @endif
+                                    <div class="col-md-3">
+                                        <div class="p-2 border mb-3">
+                                            <label>
+                                                @if($attributes)
+                                                    <input class="text" type="hidden" name="name_memory" value="{{$memoryItem->value}}">
+                                                    <input type="radio" name="memory" value="{{ $memoryItem->id }}"
+                                                        {{in_array($memoryItem->id,$attributes) ? 'checked' : ''}}
+                                                    /> {{$memoryItem->value}}
+                                                @else
+                                                    <input type="radio" name="memory" value="{{ $memoryItem->id }}"
+                                                    /> {{$memoryItem->value}}
+                                                @endif
+                                            </label>
+                                        </div>
+                                    </div>
+                                @empty
+                                    <div class="col-md-12">
+                                        <p>Không có bộ nhớ nào.</p>
+                                    </div>
+                                @endforelse
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label><b>Thể tích/trọng lượng/diện tích <span style="font-style: italic; color: red;">(* Nếu có)</span></b>
+                                <br>
+                                <small>Thể tích/trọng lượng/diện tích sẽ tự động được thêm vào tên để dễ phân biệt</small>
+                            </label>
+                            <div class="row">
+                                @forelse($volumes as $volumeItem)
+                                    @if($loop->first)
+                                        <div class="col-md-3">
+                                            <div class="p-2 border mb-3">
+                                                @if($attributes)
+                                                    <label>
+                                                        <input type="radio" name="volume" value="" {{in_array($volumeItem->id,$attributes) ? '' : 'checked'}} />
+                                                        Không chọn
+                                                    </label>
+                                                @else
+                                                    <label>
+                                                        <input type="radio" name="volume" value="" checked/>
+                                                        Không chọn
+                                                    </label>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    @endif
+                                    <div class="col-md-3">
+                                        <div class="p-2 border mb-3">
+                                            <label>
+                                                @if($attributes)
+                                                    <input class="text" type="hidden" name="name_volume" value="{{$volumeItem->value}}">
+                                                    <input type="radio" name="volume" value="{{ $volumeItem->id }}"
+                                                        {{in_array($volumeItem->id,$attributes) ? 'checked' : ''}}
+                                                    /> {!! $volumeItem->value  !!}
+                                                @else
+                                                    <input class="text" type="hidden" name="name_volume" value="{{$volumeItem->value}}">
+                                                    <input type="radio" name="volume" value="{{ $volumeItem->id }}"
+                                                    /> {!! $volumeItem->value  !!}
+                                                @endif
+                                            </label>
+                                        </div>
+                                    </div>
+                                @empty
+                                    <div class="col-md-12">
+                                        <p>Không có giá trị nào.</p>
+                                    </div>
+                                @endforelse
+                            </div>
+                        </div>
                         {{--Fix chỗ này dùm cho giao diện đẹp--}}
                         {{--2. Mô tả chi tiết--}}
                         <div class="mb-3">
@@ -284,7 +421,7 @@
                                         <div class="col-md-2">
                                             <img src="{{url($image->image)}}" alt='Img'
                                                  width="80px" height="80px" class="me-4"/>
-                                            <a href="{{route('productSellerImageDel',$image->id)}}" class="d-block text-danger">Xóa</a>
+                                            <a href="{{route('productImageDelSeller',$image->id)}}" class="d-block text-danger">Xóa</a>
                                         </div>
                                     @endforeach
                                 </div>
@@ -308,91 +445,4 @@
         </div>
     </div>
 
-    <script type="text/javascript">
-        $(document).ready(function () {
-            $.ajaxSetup({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                }
-            });
-            $(document).on('click', '.updateProductColorBtn', function () {
-                var product_id = {{$product->id}};
-                var prod_color_id = $(this).val();
-                var qty_color = $(this).closest('.prod-color-tr').find('.productColorQuantity').val();
-                // alert(prod_color_id);
-
-                if(qty_color <= 0){
-                    alert("Số lượng không được để trống");
-                    return false;
-                }else if(!$.isNumeric(qty_color)){
-                    alert("Số lượng không đúng định dạng");
-                    return false;
-                }
-
-                var data = {
-                    'product_id': product_id,
-                    'prod_color_id': prod_color_id,
-                    'qty': qty_color
-                }// chua phai json format
-
-                var url = "{{route('productSellerColorEdit', ':prod_color_id')}}";
-                url = url.replace(':prod_color_id', prod_color_id);
-                {{--    "{{ route('product.index') }}"+"/product-color/"+prod_color_id--}}
-                $.ajax({
-                    type: "POST",
-                    url: url,
-                    contentType: 'application/json; charset=utf-8',
-                    data: JSON.stringify(data), // đưa về đúng format
-                    processData: false,
-                    success: function (response) {
-                        // alert("Số lượng màu này của sản phẩm đã đươc cập nhật!");
-                        // console.log('Đã xóa');
-                        if(response.status === 200){
-                            html = `<div class="alert alert-success alert-block">`;
-                            html +=  `<span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>`;
-                            html += `<strong>`+response.message+`</strong></div>`;
-                            $('#check-error').html(html);
-                        }else{
-                            html = `<div class="alert alert-danger alert-block">`;
-                            html +=  `<span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>`;
-                            html += `<strong>`+'Đã có lỗi xảy ra. Vui lòng thử lại.'+`</strong></div>`;
-                            $('#check-error').html(html);
-                        }
-                        var fade_out = function() {
-                            $("#check-error").html('');
-
-                        };
-                        setTimeout(fade_out, 10000);
-
-                    },
-                    error: function (response) {
-                        console.log('Error:', response);
-                    }
-                })
-            });
-
-            $(document).on('click', '.deleteProductColorBtn', function () {
-                var prod_color_id = $(this).val();
-                var thisClick = $(this);
-                var result = confirm("Bạn thật sự muốn xóa?");
-                if (!result) {
-                    return false;
-                }
-                var url = "{{route('productSellerColorDel', ':prod_color_id')}} ";
-                url = url.replace(':prod_color_id', prod_color_id);
-                {{--"{{ route('product.index') }}"+"/product-color/"+prod_color_id+"/delete"--}}
-
-                $.ajax({
-                    type: "GET",
-                    url: url,
-                    success: function (response) {
-                        // alert(response.message);
-                        thisClick.closest('.prod-color-tr').remove();
-                    },error: function (response) {
-                        console.log('Error:', response);
-                    }
-                })
-            });
-        })
-    </script>
 @endsection

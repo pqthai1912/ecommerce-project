@@ -11,6 +11,7 @@ use App\Models\Product;
 use App\Models\ProductImage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Mews\Purifier\Facades\Purifier;
 use Yajra\DataTables\Facades\DataTables;
@@ -125,6 +126,28 @@ class ProductsController extends Controller
      */
     public function update(Request $request, int $product_id)
     {
+        // custom lỗi
+        $messages = [
+            'name.required' => 'Tên sản phẩm không được để trống',
+            'qty.required' => 'Số lượng không được để trống',
+            'original_price.required' => 'Giá gốc không được để trống',
+            'selling_price.required' => 'Giá sau khi giảm không được để trống'
+        ];
+        $rules = [
+            'name' => 'required',
+            'qty' => 'required',
+            'original_price' => 'required',
+            'selling_price' => 'required',
+        ];
+
+        // check input
+        $validator = Validator::make($request->all(),$rules,$messages);
+
+        if ($validator->fails()){
+            return redirect()->back()->with('error', $validator->errors()->first());
+
+        }
+
         // cần lưu các name của các radio về 1 array để đưa vào csdl !!!
         $attributes_checkbox = $request->attribute;
         $attributes_radio = [];
@@ -145,7 +168,15 @@ class ProductsController extends Controller
             $attributes_radio[] = $volume;
             $name_product .= ' '.$request->name_memory;
         }
-        $attributes_arr = array_merge($attributes_checkbox, $attributes_radio);
+
+        $attributes_arr = [];
+        if ($attributes_checkbox && $attributes_radio)
+            $attributes_arr = array_merge($attributes_checkbox, $attributes_radio);
+        elseif ($attributes_checkbox)
+            $attributes_arr = $attributes_checkbox;
+        elseif ($attributes_radio)
+            $attributes_arr = $attributes_radio;
+
 
         $product = Category::findOrFail($request->input('category_id'))->products()->where('id',$product_id)->first();
         if($product){
@@ -161,7 +192,7 @@ class ProductsController extends Controller
                 'selling_price'=> $request->input('selling_price'),
                 'status' => $request->input('status') ? '1' : '0',
                 'trending' => $request->input('trending') ? '1' : '0',
-                'meta_title' => $request->input('meta_title'),
+//                'meta_title' => $request->input('meta_title'),
                 'meta_keywords' => $request->input('meta_keywords')
             ]);
             if($request->hasFile('image')){

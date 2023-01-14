@@ -19,6 +19,7 @@ use App\Http\Controllers\Frontend\ConfirmController;
 use App\Http\Controllers\Frontend\FrontendController;
 use App\Http\Controllers\Frontend\RatingController;
 use App\Http\Controllers\Seller\OrderController;
+use App\Http\Controllers\Seller\ProductImageSellerController;
 use App\Http\Controllers\Seller\ProductsSellerController;
 use App\Http\Controllers\ChangePasswordController;
 use App\Http\Controllers\FacebookController;
@@ -103,6 +104,7 @@ Route::group(['prefix' => 'seller'], function () {
 
         // https://localhost/ecommerce/public/seller/productSeller
         Route::resource('productSeller', ProductsSellerController::class);
+        Route::get('product-image/{product_image_id}/delete', [ProductImageSellerController::class, 'destroyImage'])->name('productImageDelSeller');
 
 //        Route::get('product-image/{product_image_id}/delete',[ProductImageSellerController::class, 'destroyImage'])->name('productSellerImageDel');
 //        Route::post('product/product-color/{prod_color_id}',[ProductColorSellerController::class, 'updateProdColorQty'])->name('productSellerColorEdit');
