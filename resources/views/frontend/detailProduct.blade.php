@@ -226,11 +226,11 @@
                     {{--Cua hang--}}
                     <div class="row">
                         <div class="d-flex col-md-2-handmade col-xs-1">
-                            <a href="#"><img src="{{url($product->seller->logo ?? 'img/giftbox.png')}}" alt=""
+                            <a href="{{route('showStall',$product->seller->id)}}"><img src="{{url($product->seller->logo ?? 'img/giftbox.png')}}" alt=""
                                              style="height:50px; width:50px; border-radius: 50%;"></a>
                         </div>
                         <div class="d-flex col-md-10 col-xs-11">
-                            <a href="#"><p style="margin-bottom: 5px;">{{$product->seller->store_name}}</p></a>
+                            <a href="{{route('showStall',$product->seller->id)}}"><p style="margin-bottom: 5px;">{{$product->seller->store_name}}</p></a>
                             <a type="button" href="{{url('/chatify/'.$product->seller->id)}}" style="height:30px; width:100px;
                             background-color: aquamarine; position: relative;
                             border-radius:20px; transition: 0.2s all; border: 2px solid transparent">

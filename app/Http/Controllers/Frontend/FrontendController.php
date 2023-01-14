@@ -92,9 +92,16 @@ class FrontendController extends Controller
         return redirect()->route('home');
     }
 
+    // hiển thi chat bot
     public function chatBot()
     {
         return view('frontend.chatbot');
+    }
+
+    // hiển thị gian hàng
+    public function showStall()
+    {
+        return view('frontend.stall');
     }
 }
 

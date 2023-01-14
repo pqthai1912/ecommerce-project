@@ -51,6 +51,7 @@ Route::get('/', function () {
 // route user
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 Route::get('/category/{cate_slug}/{prod_slug}', [FrontendController::class, 'productView']);
+Route::get('/stall/{seller_id}', [FrontendController::class, 'showStall'])->name('showStall');
 
 // https://localhost/ecommerce/public/cart
 //Route::resource('cart',CartController::class);
