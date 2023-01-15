@@ -103,6 +103,115 @@ class FrontendController extends Controller
     {
         return view('frontend.stall');
     }
+
+    //search
+    public function search()
+    {
+        $products_search = Product::where('status','1');
+        if(Session::has('search_key')){
+            $search_key = Session::get('search_key');
+
+            $products_search = $products_search->where("tittle", "LIKE", "%$search_key%") // search theo title
+                ->orWhere("name", "LIKE", "%$search_key%");
+
+        }
+        if(Session::has('category_filter')){
+            $category_filter = Session::get('category_filter');
+//            dd($category_filter);
+            $products_search = $products_search->whereIn("category_id", $category_filter);
+
+        }
+        if(Session::has('brand_filter')){
+            $brand_filter = Session::get('brand_filter');
+
+            $products_search = $products_search->whereIn("brand", $brand_filter);
+        }
+
+        // query min value
+        if(Session::has('price_min')){
+            $price_min = (int) Session::get('price_min');
+            $products_search = $products_search->where("selling_price", '>=' ,$price_min);
+        }
+
+        // query max value
+        if(Session::has('price_max')){
+            $price_max = (int) Session::get('price_max');
+
+            $products_search = $products_search->where("selling_price", '<=' ,$price_max);
+        }
+
+        // sort by selected sort
+        if(Session::has('sort_filter')){
+            $sort_filter = Session::get('sort_filter');
+            if($sort_filter == 'low-to-high'){
+                $products_search = $products_search->orderBy('selling_price', 'ASC');
+            }elseif($sort_filter == 'high-to-low'){
+                $products_search = $products_search->orderBy('selling_price', 'DESC');
+            }else{
+                $products_search = $products_search->orderBy('average_star', 'Desc');
+            }
+        }else{
+            $products_search = $products_search->orderBy('average_star', 'Desc');
+        }
+
+        $products_search = $products_search->paginate(10);
+
+        return view('frontend.search', compact('products_search'));
+    }
+    public function searchPost(Request $request)
+    {
+        // có thể xử lý những thứ khác như catogry ở đây
+        $searched_product = $request->product_name;
+
+        Session::put('search_key',$searched_product);
+        Session::put('category_filter',$request->category_checked);
+        Session::put('price_min',$request->price_min);
+        Session::put('price_max',$request->price_max);
+        Session::put('brand_filter',$request->brand_checked);
+
+        return redirect()->route('search');
+    }
+
+    public function clearSearch()
+    {
+        // clear tat ca tim kiem
+        Session::forget('search_key');
+        Session::forget('category_filter');
+        Session::forget('price_min');
+        Session::forget('price_max');
+        Session::forget('brand_filter');
+        Session::forget('sort_filter');
+
+        return redirect()->route('search');
+    }
+
+    public function getProductList()
+    {
+        $products = Product::select('tittle')->where('status', '1')->get();
+        $data = [];
+
+        foreach ($products as $product){
+            $data[] = $product['tittle'];
+        }
+        return response()->json($data);
+    }
+
+    public function sort(Request $request)
+    {
+        // có thể xử lý những thứ khác như catogry ở đây
+        $sortValue= $request->sort;
+
+        Session::put('sort_filter',$sortValue);
+
+        return redirect()->route('search');
+    }
+
+    public function getByCategory($id){
+        // set session before go search
+        Session::put('category_filter', [$id]); // neu an qua the loai khac, no se replace lai biến này
+        return redirect()->route('search');
+    }
+
 }
 
 

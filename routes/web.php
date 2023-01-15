@@ -51,7 +51,16 @@ Route::get('/', function () {
 // route user
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 Route::get('/category/{cate_slug}/{prod_slug}', [FrontendController::class, 'productView']);
+
 Route::get('/stall/{seller_id}', [FrontendController::class, 'showStall'])->name('showStall');
+
+//relate search
+Route::get('/product-list', [FrontendController::class,'getProductList']);
+Route::get('/search', [FrontendController::class,'search'])->name('search');
+Route::post('/search', [FrontendController::class,'searchPost'])->name('searchPost');
+Route::get('/clear', [FrontendController::class,'clearSearch'])->name('clear');
+Route::post('/sort', [FrontendController::class,'sort'])->name('sort');
+Route::get('/getByCategory/{id}', [FrontendController::class,'getByCategory'])->name('getByCategory');
 
 // https://localhost/ecommerce/public/cart
 //Route::resource('cart',CartController::class);
