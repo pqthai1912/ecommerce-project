@@ -378,7 +378,8 @@
 {{--    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/botman-web-widget@0/build/assets/css/chat.min.css">--}}
     <script>
         var botmanWidget = {
-            frameEndpoint: '{{route('chatbot')}}',
+            chatServer: '{{url('botman')}}', // kênh chat->k dc đổi tên
+            frameEndpoint: '{{route('chatbot')}}', // giao diện chat -> k đc đổi tên
             aboutText: 'Chatbot',
             title:'Hộp thoại trả lời tự động DT Chatbot',
             introMessage: 'Xin chào, Tôi là Ariana Grande! Quý khách cần giúp gì không?',
