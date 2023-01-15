@@ -196,6 +196,7 @@ class FrontendController extends Controller
         return response()->json($data);
     }
 
+    //filter
     public function sort(Request $request)
     {
         // có thể xử lý những thứ khác như catogry ở đây
@@ -206,6 +207,7 @@ class FrontendController extends Controller
         return redirect()->route('search');
     }
 
+    // nav header
     public function getByCategory($id){
         // set session before go search
         Session::put('category_filter', [$id]); // neu an qua the loai khac, no se replace lai biến này

@@ -234,9 +234,10 @@ class ProductsSellerController extends Controller
      * @param  \App\Models\Product  $product
      * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
      */
-    public function show(Product $product)
+    public function show($id)
     {
         //
+        $product = Product::where('id',$id)->first();
         $attributes = json_decode($product->attributes ?? '');
 
         $attributes_name = [];
@@ -324,7 +325,6 @@ class ProductsSellerController extends Controller
 //        }else{
 //            return redirect()->back()->with('error', 'Không tìm thấy sản phẩm với Id này');
 //        }
-        // custom lỗi
         // custom lỗi
         $messages = [
             'name.required' => 'Tên sản phẩm không được để trống',

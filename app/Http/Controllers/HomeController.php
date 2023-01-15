@@ -48,7 +48,14 @@ class HomeController extends Controller
                 $html .= '<div class="product-label"><span class="new">NEW</span></div></div><div class="product-body">';
                 $html .= '<p class="product-category">'.$product->category->name.'</p>';
                 $html .= '<h3 class="product-name"><a href="'.url('/category/'.$product->category->slug.'/'.$product->id).'">'.$product->name.'</a></h3>';
-                $html .= '<div class="product-rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>';
+                $html .= '<div class="product-rating">';
+                for($i = 1; $i <= number_format($product->average_star); $i++){
+                    $html .= '<i class="fa fa-star"></i>';
+                }
+                for($j = number_format($product->average_star) + 1; $j <= 5; $j++){
+                    $html .= '<i class="fa fa-star-o"></i>';
+                }
+                $html .=  '</div>';
                 $html .= '<div class="product-btns">';
                 $html .= '<h4 class="product-price">'.number_format($product->selling_price, 0, '', '.').'đ<br>';
                 $html .= '<del class="product-old-price">'.number_format($product->original_price, 0, '', '.').'đ</del></h4></div></div>';

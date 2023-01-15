@@ -21,8 +21,8 @@
                             <a class="mess-shop-cart" href="#"><i class="icon fa fa-commenting" style="margin-right: 3px"></i>Nhắn tin</a>
                         </div>
                     </div>
-                    
-                    
+
+
                 </div>
             </div>
             <div class="col-xs-6 col-md-7 stall-info" style="padding: 1.5vw 0 0 5vw; margin: 20px 0 10px 0;">
@@ -30,7 +30,7 @@
                     <p> Tham gia vào: <b>29/12/2022</b></p>
                     <p> Tổng số sản phẩm: <b>29</b></p>
                 </div>
-                
+
             </div>
             <div class="col-xs-12 col-md-12" style="padding: 0 0 0 5vw;">
                 <ul class="nav nav-tabs" style="margin-top: 20px;">
@@ -64,189 +64,52 @@
                     <!-- /section title -->
 
                     <!-- Products tab & slick -->
-                    <div class="col-md-12">
-                        <div class="row">
-                            <div class="products-tabs">
-                                <!-- tab -->
-                                <div id="tab2" class="tab-pane fade in active">
-                                    <div class="products-slick" data-nav="#slick-nav-2">
-                                        <!-- product -->
-                                        <div class="product">
-                                            <div class="product-img">
-                                                <img src="{{asset('img/product06.png')}}" alt="">
-                                                <div class="product-label">
-                                                    <span class="sale">-30%</span>
-                                                    <span class="new">NEW</span>
-                                                </div>
-                                            </div>
-                                            <div class="product-body">
-                                                <p class="product-category">Category</p>
-                                                <h3 class="product-name"><a href="#">product name goes here</a></h3>
-                                                
-                                                <div class="product-rating">
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                </div>
-                                                <div class="product-btns">
-                                                    <h4 class="product-price">$980.00 <del class="product-old-price">$990.00</del></h4>
-                                                </div>
-                                            </div>
-                                            <div class="add-to-cart">
-                                                <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-                                            </div>
-                                        </div>
-                                        <!-- /product -->
-
-                                        <!-- product -->
-                                        <div class="product">
-                                            <div class="product-img">
-                                                <img src="{{asset('img/product06.png')}}" alt="">
-                                                <div class="product-label">
-                                                    <span class="new">NEW</span>
-                                                </div>
-                                            </div>
-                                            <div class="product-body">
-                                                <p class="product-category">Category</p>
-                                                <h3 class="product-name"><a href="#">product name goes here</a></h3>
-                                                
-                                                <div class="product-rating">
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star-o"></i>
-                                                </div>
-                                                <div class="product-btns">
-                                                    <h4 class="product-price">$980.00 <del class="product-old-price">$990.00</del></h4>
-                                                </div>
-                                            </div>
-                                            <div class="add-to-cart">
-                                                <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-                                            </div>
-                                        </div>
-                                        <!-- /product -->
-
-                                        <!-- product -->
-                                        <div class="product">
-                                            <div class="product-img">
-                                                <img src="{{asset('img/product06.png')}}" alt="">
-                                                <div class="product-label">
-                                                    <span class="new">NEW</span>
-                                                </div>
-                                            </div>
-                                            <div class="product-body">
-                                                <p class="product-category">Category</p>
-                                                <h3 class="product-name"><a href="#">product name goes here</a></h3>
-                                                
-                                                <div class="product-rating">
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star-o"></i>
-                                                </div>
-                                                <div class="product-btns">
-                                                    <h4 class="product-price">$980.00 <del class="product-old-price">$990.00</del></h4>
-                                                </div>
-                                            </div>
-                                            <div class="add-to-cart">
-                                                <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-                                            </div>
-                                        </div>
-                                        <!-- /product -->
-
-                                        <!-- product -->
-                                        <div class="product">
-                                            <div class="product-img">
-                                                <img src="{{asset('img/product06.png')}}" alt="">
-                                                <div class="product-label">
-                                                    <span class="new">NEW</span>
-                                                </div>
-                                            </div>
-                                            <div class="product-body">
-                                                <p class="product-category">Category</p>
-                                                <h3 class="product-name"><a href="#">product name goes here</a></h3>
-                                                
-                                                <div class="product-rating">
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star-o"></i>
-                                                </div>
-                                                <div class="product-btns">
-                                                    <h4 class="product-price">$980.00 <del class="product-old-price">$990.00</del></h4>
-                                                </div>
-                                            </div>
-                                            <div class="add-to-cart">
-                                                <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-                                            </div>
-                                        </div>
-                                        <!-- /product -->
-                                        <div class="product">
-                                            <div class="product-img">
-                                                <img src="{{asset('img/product06.png')}}" alt="">
-                                                <div class="product-label">
-                                                    <span class="new">NEW</span>
-                                                </div>
-                                            </div>
-                                            <div class="product-body">
-                                                <p class="product-category">Category</p>
-                                                <h3 class="product-name"><a href="#">product name goes here</a></h3>
-                                                
-                                                <div class="product-rating">
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star-o"></i>
-                                                </div>
-                                                <div class="product-btns">
-                                                    <h4 class="product-price">$980.00 <del class="product-old-price">$990.00</del></h4>
-                                                </div>
-                                            </div>
-                                            <div class="add-to-cart">
-                                                <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-                                            </div>
-                                        </div>
-                                        <!-- /product -->
-                                        <div class="product">
-                                            <div class="product-img">
-                                                <img src="{{asset('img/product06.png')}}" alt="">
-                                                <div class="product-label">
-                                                    <span class="new">NEW</span>
-                                                </div>
-                                            </div>
-                                            <div class="product-body">
-                                                <p class="product-category">Category</p>
-                                                <h3 class="product-name"><a href="#">product name goes here</a></h3>
-                                                
-                                                <div class="product-rating">
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star-o"></i>
-                                                </div>
-                                                <div class="product-btns">
-                                                    <h4 class="product-price">$980.00 <del class="product-old-price">$990.00</del></h4>
-                                                </div>
-                                            </div>
-                                            <div class="add-to-cart">
-                                                <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>
-                                            </div>
-                                        </div>
-                                        <!-- /product -->
-                    
-                                    </div>
-                                    
-                                </div>
-                                <!-- /tab -->
-                            </div>
-                        </div>
+{{--                    <div class="col-md-12">--}}
+{{--                        <div class="row">--}}
+{{--                            <div class="products-tabs">--}}
+{{--                                <!-- tab -->--}}
+{{--                                <div id="tab2" class="tab-pane fade in active">--}}
+{{--                                    <div class="products-slick" data-nav="#slick-nav-2">--}}
+{{--                                        <!-- product -->--}}
+{{--                                        <div class="product">--}}
+{{--                                            <div class="product-img">--}}
+{{--                                                <img src="{{asset('img/product06.png')}}" alt="">--}}
+{{--                                                <div class="product-label">--}}
+{{--                                                    <span class="sale">-30%</span>--}}
+{{--                                                    <span class="new">NEW</span>--}}
+{{--                                                </div>--}}
+{{--                                            </div>--}}
+{{--                                            <div class="product-body">--}}
+{{--                                                <p class="product-category">Category</p>--}}
+{{--                                                <h3 class="product-name"><a href="#">product name goes here</a></h3>--}}
+{{--                                                --}}
+{{--                                                <div class="product-rating">--}}
+{{--                                                    <i class="fa fa-star"></i>--}}
+{{--                                                    <i class="fa fa-star"></i>--}}
+{{--                                                    <i class="fa fa-star"></i>--}}
+{{--                                                    <i class="fa fa-star"></i>--}}
+{{--                                                    <i class="fa fa-star"></i>--}}
+{{--                                                </div>--}}
+{{--                                                <div class="product-btns">--}}
+{{--                                                    <h4 class="product-price">$980.00 <del class="product-old-price">$990.00</del></h4>--}}
+{{--                                                </div>--}}
+{{--                                            </div>--}}
+{{--                                            <div class="add-to-cart">--}}
+{{--                                                <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> add to cart</button>--}}
+{{--                                            </div>--}}
+{{--                                        </div>--}}
+{{--                                        <!-- /product -->--}}
+{{--                                    </div>--}}
+{{--                                    --}}
+{{--                                </div>--}}
+{{--                                <!-- /tab -->--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+                    <!-- /Products tab & slick -->
+                    <!-- Products tab & slick -->
+                    <div id="product-more">
+                        <!-- Ajax here -->
                     </div>
                     <!-- /Products tab & slick -->
                 </div>
@@ -256,21 +119,21 @@
         </div>
         <!-- /SECTION -->
       </main>
-      
+
     </div>
 
     <div id="type1" class="tab-pane fade">
         <main class="main-content">
             <p>1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
         </main>
-        
+
     </div>
 
     <div id="type2" class="tab-pane fade">
         <main class="main-content">
             <p>2bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</p>
         </main>
-        
+
     </div>
   </div>
 
