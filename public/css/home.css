@@ -38,6 +38,27 @@ Table OF Contents
 /*=========================================================
 	01 -> GENERAL
 ===========================================================*/
+.stall-avatar{
+    width: 100px; 
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid rgb(237, 237, 237);
+    
+  }
+  .stall-name{
+    color: #ffffff;
+    margin: 20px 0 0 8px;
+    font-size: 18px;
+    vertical-align: top;
+    font-weight: bold;
+  }
+  .stall-info {
+    font-size: 14px;
+    margin: 20px 0 0 8px;
+    color: #ffffff;
+  }
+
+
 .option-chatbox{
   margin: 0px;
 }
@@ -991,6 +1012,9 @@ dl[class="row"] {
 }
 .text-sale {
     color:rgb(255, 20, 59);
+}
+.text-warning {
+    color: #ecd315;
 }
 .dlist-align dt {
     width: 120px;

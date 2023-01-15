@@ -220,7 +220,7 @@
 
                     <ul class="product-links add-to-cart">
                         <li>Thể loại:</li>
-                        <li><a href="#">{{$product->category->name}}</a></li>
+                        <li><a href="#" class="text-info">{{$product->category->name}}</a></li>
                     </ul>
 
                     {{--Cua hang--}}
@@ -230,12 +230,13 @@
                                              style="height:50px; width:50px; border-radius: 50%;"></a>
                         </div>
                         <div class="d-flex col-md-10 col-xs-11">
-                            <a href="{{route('showStall',$product->seller->id)}}"><p style="margin-bottom: 5px;">{{$product->seller->store_name}}</p></a>
-                            <a type="button" href="{{url('/chatify/'.$product->seller->id)}}" style="height:30px; width:100px;
+                            <a href="{{route('showStall',$product->seller->id)}}"><p style="margin-bottom: 5px; margin-left: 5px;">{{$product->seller->store_name}}</p></a>
+                            {{-- <a type="button" href="{{url('/chatify/'.$product->seller->id)}}" style="height:30px; width:100px;
                             background-color: aquamarine; position: relative;
                             border-radius:20px; transition: 0.2s all; border: 2px solid transparent">
                                 <i class="fa fa-shopping-cart" style="margin-right:5px;"></i>Nhắn tin
-                            </a>
+                            </a> --}}
+                            <a type="button" href="{{url('/chatify/'.$product->seller->id)}}" class="mess-shop-cart"><i class="icon fa fa-commenting" style="margin-right: 3px; margin-left: 0px"></i>Nhắn tin</a>
                         </div>
 
                     </div>
@@ -392,18 +393,18 @@
                                 <!-- Review Form - xong -->
                                 <div class="col-md-3">
                                     <div id="review-form">
-                                        <h5>Đánh giá sản phẩm</h5>
+                                        <h4>ĐÁNH GIÁ SẢN PHẨM</h4>
                                         <form action="{{route('rating.store')}}" method="POST" class="review-form">
                                             @csrf
                                             <input type="hidden" name="product_id" value="{{$product->id}}">
                                             <textarea name="user_review" class="input"
                                                       placeholder="Xin mời chia sẻ một số kinh nghiệm về sản phẩm..">{{$user_rating->user_review ?? ''}}</textarea>
-                                            <div class="input-rating">
+                                            <div class="input-rating" style="margin: 0px; padding: 0px;">
                                                 <span>Bạn thấy sản phẩm này như thế nào?</span><br>
                                                 <div class="stars"></div>
                                             </div>
-                                            <div class="rating-css" style="text-align: center; margin-bottom: 50px;">
-                                                <div class="star-icon">
+                                            <div class="rating-css" style="text-align: center; margin-bottom: 50px; padding-top: 0px;">
+                                                <div class="star-icon" style="padding-top: 0px;">
                                                     @if(!$user_rating)
                                                         <input type="radio" value="1" name="rating" checked id="rating1">
                                                         <label for="rating1" class="fa fa-star"></label>
