@@ -298,7 +298,7 @@
                                         <option value="11">Sách</option>
                                         <option value="12">Truyện</option>-->
                     <ul class="main-nav nav navbar-nav">
-                        <li class="active"><a href="{{route('home')}}">Trang chủ</a></li>
+                        <li class=""><a href="{{route('home')}}">Trang chủ</a></li>
 {{--                        <li><a href="#">Hot Deals</a></li>--}}
                         @foreach($categories as $category)
                             <li><a href="{{route('getByCategory',$category->id)}}">{{ $category->name }}</a></li>

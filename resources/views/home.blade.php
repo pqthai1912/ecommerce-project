@@ -47,11 +47,12 @@
                                             <h3 class="product-name"><a href="{{url('/category/'.$product->category->slug.'/'.$product->id)}}">{{$product->name}}</a></h3>
 
                                             <div class="product-rating">
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star"></i>
+                                                @for($i = 1; $i <= number_format($product->average_star); $i++)
+                                                    <i class="fa fa-star"></i>
+                                                @endfor
+                                                @for($j = number_format($product->average_star) + 1; $j <= 5; $j++)
+                                                    <i class="fa fa-star-o"></i>
+                                                @endfor
                                             </div>
                                             <div class="product-btns">
                                                 <h4 class="product-price">{{number_format($product->selling_price, 0, '', '.')}}đ <br>
@@ -161,11 +162,12 @@
                                             <h3 class="product-name"><a href="{{url('/category/'.$product->category->slug.'/'.$product->id)}}">{{$product->name}}</a></h3>
 
                                             <div class="product-rating">
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star"></i>
-                                                <i class="fa fa-star"></i>
+                                                @for($i = 1; $i <= number_format($product->average_star); $i++)
+                                                    <i class="fa fa-star"></i>
+                                                @endfor
+                                                @for($j = number_format($product->average_star) + 1; $j <= 5; $j++)
+                                                    <i class="fa fa-star-o"></i>
+                                                @endfor
                                             </div>
                                             <div class="product-btns">
                                                 <h4 class="product-price">{{number_format($product->selling_price, 0, '', '.')}}đ <br>
@@ -218,7 +220,7 @@
                     </div>
                     <div class="shop-body">
                         <h4>{{$category->name}}<br>Collection</h4>
-                        <a href="#" class="cta-btn">Shop now <i class="fa fa-arrow-circle-right"></i></a>
+                        <a href="{{route('getByCategory',$category->id)}}" class="cta-btn">Shop now <i class="fa fa-arrow-circle-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -232,20 +234,6 @@
             </div>
             <!-- /shop -->
         @endforelse
-
-{{--            <!-- shop -->--}}
-{{--            <div class="col-md-3 col-xs-4">--}}
-{{--                <div class="shop">--}}
-{{--                    <div class="shop-img">--}}
-{{--                        <img src="./img/shop03.png" alt="">--}}
-{{--                    </div>--}}
-{{--                    <div class="shop-body">--}}
-{{--                        <h4>Cameras<br>Collection</h4>--}}
-{{--                        <a href="#" class="cta-btn">Shop now <i class="fa fa-arrow-circle-right"></i></a>--}}
-{{--                    </div>--}}
-{{--                </div>--}}
-{{--            </div>--}}
-{{--            <!-- /shop -->--}}
 
         </div>
         <!-- /row -->
