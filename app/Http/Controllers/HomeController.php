@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\OrderItem;
 use App\Models\Product;
 use App\Models\Seller;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Session;
+use Yajra\DataTables\Facades\DataTables;
 
 class HomeController extends Controller
 {
@@ -84,11 +87,52 @@ class HomeController extends Controller
     /**
      * Show the application dashboard.
      *
-     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function sellerHome()
+    public function sellerHome(Request $request)
     {
         $this->middleware(['auth','verified']);
+
+        // statistic ??
+        if ($request->ajax()) {
+
+            $data = Product::join('order_items', 'order_items.product_id', '=', 'products.id')
+                ->join('sellers','sellers.id', '=',  'products.seller_id')
+                // 1 where de loc don hang nao da hoan tat
+                ->where('sellers.id', Auth::user()->profileSeller->id) // tim dung id cua seller
+                ->where('order_items.process_status', '3');
+
+            // nếu có session
+            if(Session::get('start_date') || Session::get('end_date')){
+                if($start = Session::get('start_date')){
+                    $data = $data->where('order_items.created_at', '>=',  date('Y-m-d', strtotime($start))); // format lại cho tương ứng do jquery là dmy còn đây là ymd
+                }
+                if($end = Session::get('end_date')){
+                    $data = $data->where('order_items.created_at', '<=', date('Y-m-d', strtotime($end)));
+                }
+            }else{
+                // hiển thị khoảng thời gian bán hàng trong 1 tuần
+                $data = $data->where('order_items.created_at', '>=', date('Y-m-d', strtotime("-1 week")));
+                $data = $data->where('order_items.created_at', '<=', date("Y-m-d"));
+            }
+            $data = $data->selectRaw('DATE(order_items.created_at) as date, sum(order_items.qty*products.selling_price) as sum, count(*) as bill')
+                ->groupBy('date')
+                ->get('date', 'sum', 'bill'); // show date(y/m/d), sum_price, bill_count
+            return Datatables::of($data)
+                ->addIndexColumn() // đánh số tự động từ 1
+                ->addColumn('date', function($row){
+                    return  date('d-m-Y', strtotime($row->date));
+                })
+                ->addColumn('sum', function($row){
+                    return '(<b style="color:green">+</b>) ' . number_format($row->sum, 0, '', '.'). 'đ';
+                })
+                ->addColumn('bill', function($row){
+                    return $row->bill;
+                })
+                ->rawColumns(['date','sum','bill'])
+                ->make();
+        }
+
         return view('seller.sellerHome');
     }
 

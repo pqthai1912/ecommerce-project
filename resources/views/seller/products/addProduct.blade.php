@@ -377,4 +377,11 @@
         </div>
     </div>
 </div>
+<script>
+    $(document).ready(function() {
+        $(".tab").removeClass("active");
+        // $(".tab").addClass("active"); // instead of this do the below
+        $("#tab-4").addClass("active");
+    });
+</script>
 @endsection

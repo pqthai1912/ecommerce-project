@@ -28,6 +28,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RegisterStoreController;
 use App\Http\Controllers\Seller\ProfileStoreController;
+use App\Http\Controllers\Seller\StatisticsController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -132,6 +133,13 @@ Route::group(['prefix' => 'seller'], function () {
 
         // https://localhost/ecommerce/public/seller/productSeller
         Route::resource('order', OrderController::class);
+
+        //statistic
+        Route::post('/dashboard', [StatisticsController::class,'statistic'])->name('statistic');
+
+        Route::get('/clear', [StatisticsController::class,'clearStatistic'])->name('clearStatistic');
+
+
     });
 });
 
