@@ -156,18 +156,19 @@ class ProductsController extends Controller
         if($request->dimension){
             $dimension = $request->dimension;
             $attributes_radio[] = $dimension;
-            $name_product .= ' '. $request->name_dimension;
+            $name_product .= ' '. Attribute::where(['status' => '1'])->where('id',$dimension)->first()->value;
         }
         if($request->memory){
             $memory = $request->memory;
             $attributes_radio[] = $memory;
-            $name_product .= ' '.$request->name_memory;
+            $name_product .= ' '. Attribute::where(['status' => '1'])->where('id',$memory)->first()->value;
         }
         if($request->volume){
             $volume = $request->volume;
             $attributes_radio[] = $volume;
-            $name_product .= ' '.$request->name_memory;
+            $name_product .= ' ' . Attribute::where(['status' => '1'])->where('id',$volume)->first()->value;
         }
+
         if($request->other_attribute)
         {
             $name_product .= ' '.$request->other_attribute;
