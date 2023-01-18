@@ -444,5 +444,12 @@
             </div>
         </div>
     </div>
+    <script>
+        $(document).ready(function() {
+            $(".tab").removeClass("active");
+            // $(".tab").addClass("active"); // instead of this do the below
+            $("#tab-5").addClass("active");
+        });
+    </script>
 
 @endsection
