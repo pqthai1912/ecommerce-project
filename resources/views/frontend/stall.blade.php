@@ -12,12 +12,12 @@
                 </div>
                 <div class="col-xs-6 col-md-8" style="margin: 0px; padding: 0px;">
                     <div class="row">
-                        <div class="col-xs-12" style="margin: 5px 0px 10px 0;">
+                        <div class="col-xs-12" style="margin: 5px 0px 5px 0;">
                             <a class="stall-name">{{$seller->store_name}}</a>
                         </div>
-{{--                        <div class="col-xs-12">--}}
-{{--                            <img src="{{asset('img/logo-stall.png')}}" style="width: 100px; height: 20px; margin: 0 0 10px 5px;"/>--}}
-{{--                        </div>--}}
+                       <div class="col-xs-12">
+                            <img src="{{asset('img/logo-stall.png')}}" style="width: 100px; height: 20px; margin: 0 0 10px 5px;"/>
+                       </div>
                         <div class="col-xs-12">
                             <a class="mess-shop-cart" href="{{url('/chatify/'.$seller->id)}}">
                                 <i class="icon fa fa-commenting" style="margin-right: 3px"></i>Nhắn tin</a>

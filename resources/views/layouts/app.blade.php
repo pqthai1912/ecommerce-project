@@ -435,7 +435,7 @@
             frameEndpoint: '{{route('chatbot')}}', // giao diện chat -> k đc đổi tên
             aboutText: 'Chatbot',
             title:'Hộp thoại trả lời tự động DT Chatbot',
-            introMessage: 'Xin chào, Tôi là Ariana Grande! Quý khách cần giúp gì không?',
+            introMessage: 'Xin chào, Tôi là Ari Ecommerce! Quý khách cần giúp gì không ạ?',
             mainColor:'#ff00e3',
             bubbleBackground:'#ff00e3',
             headerTextColor: '#fff',
