@@ -78,14 +78,12 @@ class ProductsSellerController extends Controller
         $messages = [
             'name.required' => 'Tên sản phẩm không được để trống',
             'qty.required' => 'Số lượng không được để trống',
-            'description.required' => 'Mô tả không được để trống',
             'original_price.required' => 'Giá gốc không được để trống',
             'selling_price.required' => 'Giá sau khi giảm không được để trống'
         ];
         $rules = [
             'name' => 'required',
             'qty' => 'required',
-            'description' => 'required',
             'original_price' => 'required',
             'selling_price' => 'required',
         ];
@@ -98,49 +96,6 @@ class ProductsSellerController extends Controller
 
         }
 
-//        //thêm sql post
-//        $category = Category::findOrFail($request->input('category_id'))->first();
-//        if($category){
-////            $user = User::findOrFail(Auth::user()->id);
-////            $seller = Seller::where(['user_id'=>Auth::user()->id])->first();
-//            $product = $category->products()->create([
-//                'category_id'=> $request->input('category_id'),
-//                'seller_id' => $request->input('seller_id'),
-//                'name' => $request->input('name'),
-////                'slug' => Str::slug($request->input('slug')),
-//                'brand' => $request->input('brand'),
-//                'qty'=> $request->input('qty'),
-//                'description' => Purifier::clean($request->input('description'),'youtube'), // chống xss
-//                'original_price'=> $request->input('original_price'),
-//                'selling_price'=> $request->input('selling_price'),
-//                'status' => $request->input('status') ? '1' : '0',
-//                'trending' => $request->input('trending') ? '1' : '0',
-//                'meta_keywords' => $request->input('meta_keywords')
-//            ]);
-//            if($request->hasFile('image')){
-//                $uploadPath = 'assets/uploads/product/';
-//                $i = 1;
-//                foreach ($request->file('image') as $imageFile){
-//                    $extension = $imageFile->getClientOriginalExtension();
-//
-//                    $fileName = date('YmdHis').$i++ . "." . $extension;
-//
-//                    $imageFile->move($uploadPath, $fileName);
-//                    $finalImagePathName = $uploadPath.$fileName;
-//
-//                    // them vao db
-//                    $product->productImages()->create([
-//                        'product_id' =>$product->id,
-//                        'image' => $finalImagePathName
-//                    ]);
-//                }
-//            }else{
-//                $product->productImages()->create([
-//                    'product_id' =>$product->id,
-//                    'image' => 'img/giftbox.png'
-//                ]);
-//            }
-//
 //            if($request->input('colors')){
 //                foreach ($request->input('colors')as $key => $color){
 //                    $product->productColors()->create([
@@ -175,6 +130,10 @@ class ProductsSellerController extends Controller
             $attributes_radio[] = $volume;
             $name_product .= ' '.$request->name_memory;
         }
+        if($request->other_attribute)
+        {
+            $name_product .= ' '.$request->other_attribute;
+        }
         $attributes_arr = [];
         if ($attributes_checkbox && $attributes_radio)
             $attributes_arr = array_merge($attributes_checkbox, $attributes_radio);
@@ -198,7 +157,8 @@ class ProductsSellerController extends Controller
                 'selling_price'=> $request->input('selling_price'),
                 'status' => $request->input('status') ? '1' : '0',
                 'trending' => $request->input('trending') ? '1' : '0',
-                'meta_keywords' => $request->input('meta_keywords')
+//                'meta_keywords' => $request->input('meta_keywords')
+                'other_attribute' => $request->input('other_attribute'),
             ]);
             if($request->hasFile('image')){
 
@@ -276,41 +236,7 @@ class ProductsSellerController extends Controller
      */
     public function update(Request $request, int $product_id)
     {
-        //
 //        $product = Category::findOrFail($request->input('category_id'))->products()->where('id',$product_id)->first();
-//        if($product){
-//            $product->update([
-//                'category_id'=> $request->input('category_id'), // phải giống vs select?
-//                'name' => $request->input('name'),
-////                'slug' => Str::slug($request->input('slug')),
-//                'brand' => $request->input('brand'),
-//                'qty'=> $request->input('qty'),
-//                'description' => Purifier::clean($request->input('description'),'youtube'), // chống xss
-//                'original_price'=> $request->input('original_price'),
-//                'selling_price'=> $request->input('selling_price'),
-//                'status' => $request->input('status') ? '1' : '0',
-//                'trending' => $request->input('trending') ? '1' : '0',
-//                'meta_keywords' => $request->input('meta_keywords')
-//            ]);
-//            if($request->hasFile('image')){
-//
-//                $uploadPath = 'assets/uploads/product/';
-//                $i = 1;
-//                foreach ($request->file('image') as $imageFile){
-//                    $extension = $imageFile->getClientOriginalExtension();
-//
-//                    $fileName = date('YmdHis').$i++ . "." . $extension;
-//
-//                    $imageFile->move($uploadPath, $fileName);
-//                    $finalImagePathName = $uploadPath.$fileName;
-//
-//                    // them vao db
-//                    $product->productImages()->create([
-//                        'product_id' =>$product->id,
-//                        'image' => $finalImagePathName
-//                    ]);
-//                }
-//            }
 //            if($request->input('colors')){
 //                foreach ($request->input('colors')as $key => $color){
 //                    $product->productColors()->create([
@@ -329,14 +255,12 @@ class ProductsSellerController extends Controller
         $messages = [
             'name.required' => 'Tên sản phẩm không được để trống',
             'qty.required' => 'Số lượng không được để trống',
-            'description.required' => 'Mô tả không được để trống',
             'original_price.required' => 'Giá gốc không được để trống',
             'selling_price.required' => 'Giá sau khi giảm không được để trống'
         ];
         $rules = [
             'name' => 'required',
             'qty' => 'required',
-            'description' => 'required',
             'original_price' => 'required',
             'selling_price' => 'required',
         ];
@@ -369,6 +293,10 @@ class ProductsSellerController extends Controller
             $attributes_radio[] = $volume;
             $name_product .= ' '.$request->name_memory;
         }
+        if($request->other_attribute)
+        {
+            $name_product .= ' '.$request->other_attribute;
+        }
 
         $attributes_arr = [];
         if ($attributes_checkbox && $attributes_radio)
@@ -393,7 +321,7 @@ class ProductsSellerController extends Controller
                 'selling_price'=> $request->input('selling_price'),
                 'status' => $request->input('status') ? '1' : '0',
                 'trending' => $request->input('trending') ? '1' : '0',
-                'meta_keywords' => $request->input('meta_keywords')
+                'other_attribute' => $request->input('other_attribute'),
             ]);
             if($request->hasFile('image')){
 

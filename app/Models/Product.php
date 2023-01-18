@@ -23,7 +23,8 @@ class Product extends Model
         'status',
         'trending',
 //        'meta_title',
-        'meta_keywords',
+//        'meta_keywords',
+        'other_attribute',
         'average_star'
     ];
 

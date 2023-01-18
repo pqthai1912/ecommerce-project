@@ -161,39 +161,6 @@
                                     </select>
                                 </div>
                                 <div class="form-group">
-                                    <label><b>Tên sản phẩm</b></label>
-                                    <input name="name" type="text" class="form-control" value="{{$product->name}}" required>
-                                </div>
-
-                                <div class="form-group" style="padding-top: 10px;">
-                                    <label><b>Tiêu đề hiển thị</b></label>
-                                    <h4>{!! $product->tittle !!}</h4>
-                                </div>
-                                <div class="form-group" style="padding-top: 10px;">
-                                    <label for="meta_title">Số lượng</label>
-                                    <input type="text" class="form-control" id="meta_title" name="qty" placeholder="Enter Meta Title" value="{{$product->qty}}" maxlength="9" >
-                                </div>
-                                <div class="form-group">
-                                    <label for="status">Trạng thái</label>
-                                    <input type="checkbox" name="status" {{$product->status === 1 ? 'checked':''}}>
-
-                                    <label for="trending">Xu hướng</label>
-                                    <input type="checkbox" name="trending" {{$product->trending === 1 ? 'checked':''}}>
-                                </div>
-                            </div>
-                            <div style="border-left: 1px solid rgb(114, 114, 114); height: 310px;">
-                            </div>
-                            <div class="col-md col-sm col-xs">
-
-                                <div class="form-group">
-                                    <label class="form-label"><b>Giá bán ban đầu</b></label>
-                                    <input name="original_price" type="number" class="form-control" value="{{$product->original_price}}" required>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label"><b>Giá bán khi giảm</b></label>
-                                    <input name="selling_price" type="number" class="form-control" value="{{$product->selling_price}}" required>
-                                </div>
-                                <div class="form-group">
                                     <label><b>Thương hiệu</b></label>
                                     <select name="brand" class="form-control">
                                         @foreach($brands as $brand)
@@ -203,9 +170,41 @@
                                     </select>
                                 </div>
                                 <div class="form-group">
-                                    <label for="meta_keywords">Từ khóa tìm kiếm (vd: áo đẹp, giày xanh,...)</label>
-                                    <input type="text" class="form-control" id="meta_keywords" name="meta_keywords" placeholder="Enter Meta Keywords" value="{{$product->meta_keywords}}" />
+                                    <label><b>Tên sản phẩm</b></label>
+                                    <input name="name" type="text" class="form-control" value="{{$product->name}}" required placeholder="Tên sản phẩm">
                                 </div>
+
+                                <div class="form-group" style="padding-top: 10px;">
+                                    <label><b>Tiêu đề hiển thị</b></label>
+                                    <h6>{!! $product->tittle !!}</h6>
+                                </div>
+                            </div>
+                            <div style="border-left: 1px solid rgb(114, 114, 114); height: 310px;">
+                            </div>
+                            <div class="col-md col-sm col-xs">
+                                <div class="form-group">
+                                    <label class="form-label"><b>Giá bán ban đầu</b></label>
+                                    <input name="original_price" placeholder="Giá bán ban đầu" type="number" class="form-control" value="{{$product->original_price}}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label"><b>Giá bán khi giảm</b></label>
+                                    <input name="selling_price" placeholder="Giá bán khi giảm" type="number" class="form-control" value="{{$product->selling_price}}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="meta_title"><b>Số lượng</b></label>
+                                    <input type="text" class="form-control" id="meta_title" name="qty" placeholder="Số lượng" value="{{$product->qty}}" maxlength="9" >
+                                </div>
+                                <div class="form-group">
+                                    <label for="status">Trạng thái</label>
+                                    <input type="checkbox" name="status" {{$product->status === 1 ? 'checked':''}}>
+
+                                    <label for="trending">Xu hướng</label>
+                                    <input type="checkbox" name="trending" {{$product->trending === 1 ? 'checked':''}}>
+                                </div>
+{{--                                <div class="form-group">--}}
+{{--                                    <label for="meta_keywords">Từ khóa tìm kiếm (vd: áo đẹp, giày xanh,...)</label>--}}
+{{--                                    <input type="text" class="form-control" id="meta_keywords" name="meta_keywords" placeholder="Từ khóa tìm kiếm" value="{{$product->meta_keywords}}" />--}}
+{{--                                </div>--}}
                             </div>
                         </div>
                         {{--Cần xử lý được các thuộc tính name khác nhau (dạng radio) r lưu về cùng 1 mảng trc khi đưa vào csdl--}}
@@ -366,6 +365,19 @@
                                 <small>Thể tích/trọng lượng/diện tích sẽ tự động được thêm vào tên để dễ phân biệt</small>
                             </label>
                             <div class="row">
+{{--                                <select name="id_attribute[]" class="input-select">--}}
+{{--                                    @forelse($volumes as $volumeItem)--}}
+{{--                                        @if($attributes and in_array($volumeItem->id,$attributes))--}}
+{{--                                            <option value="{{$volumeItem->id}}">--}}
+{{--                                                {{$volumeItem->value}}--}}
+{{--                                            </option>--}}
+{{--                                        @endif--}}
+{{--                                    @empty--}}
+{{--                                        <option value="">--}}
+{{--                                            Không có giá trị nào--}}
+{{--                                        </option>--}}
+{{--                                    @endforelse--}}
+{{--                                </select>--}}
                                 @forelse($volumes as $volumeItem)
                                     @if($loop->first)
                                         <div class="col-md-3">
@@ -407,7 +419,11 @@
                                 @endforelse
                             </div>
                         </div>
-                        {{--Fix chỗ này dùm cho giao diện đẹp--}}
+                        <div class="form-group">
+                            <label><b>Thuộc tính khác <span style="font-style: italic; color: red;">(* Nếu có)</span></b></label><br>
+                            <small>Mỗi sản phẩm chỉ được nhập một "Thuộc tính khác", thuộc tính này mặc định luôn có trong sản phẩm.</small><br>
+                            <input name="other_attribute" type="text" class="form-control" placeholder="Thuộc tính khác" value="{{$product->other_attribute}}">
+                        </div>
                         {{--2. Mô tả chi tiết--}}
                         <div class="mb-3">
                             <label class="form-label"><b>Hình ảnh</b></label>

@@ -22,7 +22,7 @@ return new class extends Migration
             $table->unsignedBigInteger('seller_id'); //ai bán
 //            $table->foreignId('brand_id')->constrained('brands')->onDelete('cascade'); // nhập tay chuỗi
             $table->string('brand');
-            $table->longText('description');
+            $table->longText('description')->nullable();
 
             $table->bigInteger('original_price');
             $table->bigInteger('selling_price');
@@ -32,7 +32,8 @@ return new class extends Migration
             $table->tinyInteger('status');
             $table->tinyInteger('trending');
 //            $table->mediumText('meta_title');
-            $table->mediumText('meta_keywords');
+//            $table->mediumText('meta_keywords');
+            $table->string('other_attribute')->nullable();
             $table->integer('average_star')->default('0');
             // rate, đã bán dc bn
 

@@ -168,6 +168,10 @@ class ProductsController extends Controller
             $attributes_radio[] = $volume;
             $name_product .= ' '.$request->name_memory;
         }
+        if($request->other_attribute)
+        {
+            $name_product .= ' '.$request->other_attribute;
+        }
 
         $attributes_arr = [];
         if ($attributes_checkbox && $attributes_radio)
@@ -192,8 +196,9 @@ class ProductsController extends Controller
                 'selling_price'=> $request->input('selling_price'),
                 'status' => $request->input('status') ? '1' : '0',
                 'trending' => $request->input('trending') ? '1' : '0',
+                'other_attribute' => $request->input('other_attribute'),
 //                'meta_title' => $request->input('meta_title'),
-                'meta_keywords' => $request->input('meta_keywords')
+//                'meta_keywords' => $request->input('meta_keywords')
             ]);
             if($request->hasFile('image')){
 
