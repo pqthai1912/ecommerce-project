@@ -25,7 +25,7 @@ return new class extends Migration
             $table->string('address');
             $table->string('city');
             $table->string('ward');
-            $table->string('message');
+            $table->string('message')->nullable();
             $table->bigInteger('price');
             $table->tinyInteger('payed')->default('0'); // thanh toán chưa?
             $table->timestamps();

@@ -107,7 +107,7 @@ class FrontendController extends Controller
 //        $product_all = Product::where('trending','1')
 //            ->where('status', '1')->take(10)->get();
 
-        $products_lazy = Product::where('trending','1')->where('seller_id', $id)
+        $products_lazy = Product::where('seller_id', $id) // where('trending','1')->
             ->where('status', '1')
             ->orderBy('created_at', 'desc')->paginate(6); // khi chạy vòng for khi gọi 1 lần sẽ giảm 1 lenghth xuống
 

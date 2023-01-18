@@ -103,12 +103,12 @@
                                                                                 @endif
                                                                                 Thương hiệu: {{$cart->products->brand}}
                                                                             </p> <br>
-                                                                            <a href="#" class="text-success"><i
+                                                                            <a href="{{route('showStall',$cart->products->seller->id)}}" class="text-success"><i
                                                                                     class="icon text-success fa fa-shopping-basket"></i> {{$cart->products->seller->store_name}}
                                                                             </a> <br> <br>
-                                                                            <span class="mess-shop-cart"><i
-                                                                                    class="icon fa fa-commenting"
-                                                                                    style="margin-right: 3px"></i></span>
+{{--                                                                            <span class="mess-shop-cart"><i--}}
+{{--                                                                                    class="icon fa fa-commenting"--}}
+{{--                                                                                    style="margin-right: 3px"></i></span>--}}
                                                                         </figcaption>
                                                                     </figure>
                                                                 </td>
@@ -183,11 +183,6 @@
                                             </div> <!-- card.// -->
                                         </aside> <!-- col.// -->
                                         <!-- table-responsive.// -->
-
-                                        {{--<div class="shop-cart text-right">--}}
-                                        {{--<a href="#" class="text-success"><i class="icon text-success fa fa-shopping-basket"></i> Tên Shop</a>--}}
-                                        {{--<span class="mess-shop-cart"><i class="icon fa fa-commenting" style="margin-right: 3px"></i>Chat</span>--}}
-                                        {{--</div> <!-- card-body.// -->--}}
 
                                     @else
                                         <div class="table-responsive text-center">
@@ -310,13 +305,13 @@
                                                                                             Thương
                                                                                             hiệu: {{$item->products->brand}}
                                                                                         </p> <br>
-                                                                                        <a href="#"
+                                                                                        <a href="{{route('showStall',$item->products->seller->id)}}"
                                                                                            class="text-success"><i
                                                                                                 class="icon text-success fa fa-shopping-basket"></i> {{$item->products->seller->store_name}}
                                                                                         </a> <br> <br>
-                                                                                        <span class="mess-shop-cart"><i
-                                                                                                class="icon fa fa-commenting"
-                                                                                                style="margin-right: 3px"></i></span>
+{{--                                                                                        <span class="mess-shop-cart"><i--}}
+{{--                                                                                                class="icon fa fa-commenting"--}}
+{{--                                                                                                style="margin-right: 3px"></i></span>--}}
                                                                                     </figcaption>
                                                                                 </figure>
                                                                             </td>
@@ -497,12 +492,12 @@
                                                                                         Thương
                                                                                         hiệu: {{$item->products->brand}}
                                                                                     </p> <br>
-                                                                                    <a href="#" class="text-success"><i
+                                                                                    <a href="{{route('showStall',$item->products->seller->id)}}" class="text-success"><i
                                                                                             class="icon text-success fa fa-shopping-basket"></i> {{$item->products->seller->store_name}}
                                                                                     </a> <br> <br>
-                                                                                    <span class="mess-shop-cart"><i
-                                                                                            class="icon fa fa-commenting"
-                                                                                            style="margin-right: 3px"></i></span>
+{{--                                                                                    <span class="mess-shop-cart"><i--}}
+{{--                                                                                            class="icon fa fa-commenting"--}}
+{{--                                                                                            style="margin-right: 3px"></i></span>--}}
                                                                                 </figcaption>
                                                                             </figure>
                                                                         </td>
@@ -524,10 +519,12 @@
                                                                                             đ / sản phẩm</small>
                                                                                     @endif
                                                                                 </div> <!-- price-wrap .// -->
-                                                                                {{--                                                                    <del class="text-muted">{{number_format($order->products->original_price, 0, '', '.')}}đ</del>--}}
                                                                             </div> <!-- price-wrap .// -->
                                                                         </td>
-                                                                        <td>Đã giao</td>
+                                                                        <td>
+                                                                            Đã giao <br><br><br>
+                                                                            <span><a type="button" class="btn btn-warning" href="{{url('/category/'.$item->products->category->slug.'/'.$item->products->id)}}">Đánh giá</a></span>
+                                                                        </td>
                                                                     </tr>
                                                                 @endif
                                                             @endforeach
@@ -536,15 +533,6 @@
 
                                                     </table>
                                                 </div> <!-- table-responsive.// -->
-                                                {{--                                                    <div class="shop-cart">--}}
-                                                {{--                                                        <div class="row">--}}
-                                                {{--                                                            <div class="col-lg-6 col-xs-6" style="margin-top: 12px;">--}}
-                                                {{--                                                            </div>--}}
-                                                {{--                                                            <div class="col-lg-6 col-xs-6 text-right">--}}
-                                                {{--                                                                <span class="total-cart">Tổng tiền: {{number_format($order->price, 0, '', '.')}}đ</span>--}}
-                                                {{--                                                            </div>--}}
-                                                {{--                                                        </div>--}}
-                                                {{--                                                    </div> <!-- card-body.// -->--}}
                                             </div> <!-- card.// -->
 
                                         </aside> <!-- col.// -->
@@ -559,166 +547,6 @@
                         </section>
                     </main>
                 </div>
-                {{--                <div id="history" class="tab-pane fade">--}}
-                {{--                    <main class="main-content">--}}
-                {{--                        <section class="summary-cart">--}}
-                {{--                            <div class="container">--}}
-                {{--                                <div class="row">--}}
-                {{--                                    <aside class="col-lg-9 col-sm-12 no-padding">--}}
-                {{--                                        <div class="card">--}}
-                {{--                                            <div class="table-responsive">--}}
-                {{--                                                <table class="table table-borderless table-shopping-cart cart-title">--}}
-                {{--                                                    <thead class="text-muted">--}}
-                {{--                                                    <tr class="small text-uppercase">--}}
-                {{--                                                        <th scope="col">Product</th>--}}
-                {{--                                                        <th scope="col" width="100">Quantity</th>--}}
-                {{--                                                        <th scope="col" width="120" class="text-right d-none d-md-block">Price</th>--}}
-                {{--                                                    </tr>--}}
-                {{--                                                    </thead>--}}
-                {{--                                                    <tbody>--}}
-                {{--                                                    <tr>--}}
-                {{--                                                        <td>--}}
-                {{--                                                            <figure class="itemside align-items-center">--}}
-                {{--                                                                <div class="aside">--}}
-                {{--                                                                    <img src="./img/product01.png" class="img-sm">--}}
-                {{--                                                                </div>--}}
-                {{--                                                                <figcaption class="info">--}}
-                {{--                                                                    <a href="#" class="title text-dark">Camera Canon EOS M50 Kit</a>--}}
-                {{--                                                                    <p class="text-muted small">Matrix: 25 Mpx <br> Brand: Canon</p>--}}
-                {{--                                                                </figcaption>--}}
-                {{--                                                            </figure>--}}
-                {{--                                                        </td>--}}
-                {{--                                                        <td>--}}
-                {{--                                                            <input type="number" class="form-control" value="1" disabled>--}}
-                {{--                                                        </td>--}}
-                {{--                                                        <td>--}}
-                {{--                                                            <div class="price-wrap text-right">--}}
-                {{--                                                                <var class="price">$1156.00</var>--}}
-                {{--                                                                <small class="text-muted"> $315.20 each</small>--}}
-                {{--                                                            </div> <!-- price-wrap .// -->--}}
-                {{--                                                        </td>--}}
-                {{--                                                    </tr>--}}
-
-                {{--                                                    <tr>--}}
-                {{--                                                        <td>--}}
-                {{--                                                            <figure class="itemside align-items-center">--}}
-                {{--                                                                <div class="aside">--}}
-                {{--                                                                    <img src="./img/product08.png" class="img-sm">--}}
-                {{--                                                                </div>--}}
-                {{--                                                                <figcaption class="info">--}}
-                {{--                                                                    <a href="#" class="title text-dark">Gamepad Sony DualShock 4</a>--}}
-                {{--                                                                    <p class="small text-muted">Version: CUH-ZCT2E <br> Brand: Sony</p>--}}
-                {{--                                                                </figcaption>--}}
-                {{--                                                            </figure>--}}
-                {{--                                                        </td>--}}
-                {{--                                                        <td>--}}
-                {{--                                                            <input type="number" class="form-control" value="1" disabled>--}}
-                {{--                                                        </td>--}}
-                {{--                                                        <td>--}}
-                {{--                                                            <div class="price-wrap text-right">--}}
-                {{--                                                                <var class="price">$98.0000</var>--}}
-                {{--                                                                <small class="text-muted"> $578.00 each</small>--}}
-                {{--                                                            </div> <!-- price-wrap .// -->--}}
-                {{--                                                        </td>--}}
-                {{--                                                    </tr>--}}
-                {{--                                                    </tbody>--}}
-                {{--                                                </table>--}}
-                {{--                                            </div> <!-- table-responsive.// -->--}}
-                {{--                                            <div class="shop-cart">--}}
-                {{--                                                <div class="row">--}}
-                {{--                                                    <div class="col-lg-8 col-xs-8">--}}
-                {{--                                                        <a href="#" class="text-success"><i class="icon text-success fa fa-shopping-basket"></i> Tên Shop</a>--}}
-                {{--                                                        <span class="mess-shop-cart"><i class="icon fa fa-commenting" style="margin-right: 3px"></i>Chat</span>--}}
-                {{--                                                        <span style="font-size: 12px;">Ngày đặt: 02/12/2022</span>--}}
-                {{--                                                    </div>--}}
-                {{--                                                    <div class="col-lg-4 ol-xs-4 text-right">--}}
-                {{--                                                        <p class="total-cart">Tổng tiền: 1950165</p>--}}
-                {{--                                                    </div>--}}
-                {{--                                                </div>--}}
-
-
-
-                {{--                                            </div> <!-- card-body.// -->--}}
-                {{--                                        </div> <!-- card.// -->--}}
-
-                {{--                                        <div class="card">--}}
-                {{--                                            <div class="table-responsive">--}}
-                {{--                                                <table class="table table-borderless">--}}
-                {{--                                                    <thead class="text-muted">--}}
-                {{--                                                    <tr class="small text-uppercase">--}}
-                {{--                                                        <th scope="col"></th>--}}
-                {{--                                                        <th scope="col" width="100"></th>--}}
-                {{--                                                        <th scope="col" width="120" class="text-right d-none d-md-block"></th>--}}
-                {{--                                                    </tr>--}}
-                {{--                                                    </thead>--}}
-                {{--                                                    <tbody>--}}
-                {{--                                                    <tr>--}}
-                {{--                                                        <td>--}}
-                {{--                                                            <figure class="itemside align-items-center">--}}
-                {{--                                                                <div class="aside">--}}
-                {{--                                                                    <img src="./img/product01.png" class="img-sm">--}}
-                {{--                                                                </div>--}}
-                {{--                                                                <figcaption class="info">--}}
-                {{--                                                                    <a href="#" class="title text-dark">Camera Canon EOS M50 Kit</a>--}}
-                {{--                                                                    <p class="text-muted small">Matrix: 25 Mpx <br> Brand: Canon</p>--}}
-                {{--                                                                </figcaption>--}}
-                {{--                                                            </figure>--}}
-                {{--                                                        </td>--}}
-                {{--                                                        <td>--}}
-                {{--                                                            <input type="number" class="form-control" value="1" disabled>--}}
-                {{--                                                        </td>--}}
-                {{--                                                        <td>--}}
-                {{--                                                            <div class="price-wrap text-right">--}}
-                {{--                                                                <var class="price">$1156.00</var>--}}
-                {{--                                                                <small class="text-muted"> $315.20 each</small>--}}
-                {{--                                                            </div> <!-- price-wrap .// -->--}}
-                {{--                                                        </td>--}}
-                {{--                                                    </tr>--}}
-
-                {{--                                                    <tr>--}}
-                {{--                                                        <td>--}}
-                {{--                                                            <figure class="itemside align-items-center">--}}
-                {{--                                                                <div class="aside">--}}
-                {{--                                                                    <img src="./img/product08.png" class="img-sm">--}}
-                {{--                                                                </div>--}}
-                {{--                                                                <figcaption class="info">--}}
-                {{--                                                                    <a href="#" class="title text-dark">Gamepad Sony DualShock 4</a>--}}
-                {{--                                                                    <p class="small text-muted">Version: CUH-ZCT2E <br> Brand: Sony</p>--}}
-                {{--                                                                </figcaption>--}}
-                {{--                                                            </figure>--}}
-                {{--                                                        </td>--}}
-                {{--                                                        <td>--}}
-                {{--                                                            <input type="number" class="form-control" value="1" disabled>--}}
-                {{--                                                        </td>--}}
-                {{--                                                        <td>--}}
-                {{--                                                            <div class="price-wrap text-right">--}}
-                {{--                                                                <var class="price">$98.0000</var>--}}
-                {{--                                                                <small class="text-muted"> $578.00 each</small>--}}
-                {{--                                                            </div> <!-- price-wrap .// -->--}}
-                {{--                                                        </td>--}}
-                {{--                                                    </tr>--}}
-                {{--                                                    </tbody>--}}
-                {{--                                                </table>--}}
-                {{--                                            </div> <!-- table-responsive.// -->--}}
-                {{--                                            <div class="shop-cart">--}}
-                {{--                                                <div class="row">--}}
-                {{--                                                    <div class="col-lg-8 col-xs-8">--}}
-                {{--                                                        <a href="#" class="text-success"><i class="icon text-success fa fa-shopping-basket"></i> Tên Shop</a>--}}
-                {{--                                                        <span class="mess-shop-cart"><i class="icon fa fa-commenting" style="margin-right: 3px"></i>Chat</span>--}}
-                {{--                                                        <span style="font-size: 12px;">Ngày đặt: 02/12/2022</span>--}}
-                {{--                                                    </div>--}}
-                {{--                                                    <div class="col-lg-4 ol-xs-4 text-right">--}}
-                {{--                                                        <p class="total-cart">Tổng tiền: 1950165</p>--}}
-                {{--                                                    </div>--}}
-                {{--                                                </div>--}}
-                {{--                                            </div> <!-- card-body.// -->--}}
-                {{--                                        </div> <!-- card.// -->--}}
-                {{--                                    </aside> <!-- col.// -->--}}
-                {{--                                </div> <!-- row.// -->--}}
-                {{--                            </div>--}}
-                {{--                        </section>--}}
-                {{--                    </main>--}}
-                {{--                </div>--}}
             </div>
         </div>
         <!-- /container -->

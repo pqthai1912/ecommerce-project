@@ -50,7 +50,9 @@ class RatingController extends Controller
             // ktra san pham da dc mua boi user nay hay chua
             $verified_purchase = Order::where('orders.user_id', Auth::id())
                 ->join('order_items', 'orders.id', 'order_items.order_id')
-                ->where('order_items.product_id', $product_id)->get();
+                ->where('order_items.product_id', $product_id)
+                ->where('order_items.process_status', '3') // phải mua hàng rồi
+                ->get();
             if ($verified_purchase->count() > 0) {
                 $existing_rating = Rating::where('user_id', Auth::id())->where('product_id', $product_id)->first();
                 // nếu đã đánh giá r
@@ -62,14 +64,13 @@ class RatingController extends Controller
                     ]);
                 }
                 else{
-                    DB::transaction(function () use ($user_review, $stars_rated, $product_id) {
-                        Rating::create([
-                            'user_id' => Auth::id(),
-                            'product_id' => $product_id,
-                            'stars_rated' => $stars_rated,
-                            'user_review' => $user_review,
-                        ]);
-                    });
+                    Rating::create([
+                        'user_id' => Auth::id(),
+                        'product_id' => $product_id,
+                        'stars_rated' => $stars_rated,
+                        'user_review' => $user_review,
+                    ]);
+
                 }
                 // cập nhật lại cột trung bình
                 $ratings = Rating::where('product_id', $product_id)->get();
