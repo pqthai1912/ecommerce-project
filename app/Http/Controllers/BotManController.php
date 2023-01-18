@@ -16,51 +16,31 @@ class BotManController extends Controller
     {
         $botman = app('botman');
 
-        $botman->hears('{message}', function($botman, $message) {
-
-            $searchValues = explode(" ", $message); // lọc 1 chuỗi thành các từ
-            $removeEmptyArray = array_filter($searchValues, fn($value) => !is_null($value) && $value !== ''); // lọc ra các mảng có khoảng trắng
-            $searchValues = array_values($removeEmptyArray); //reset key
-//            dd($removeEmptyArray);
-            $message = Ontology::where(function ($q) use ($searchValues) {
-                foreach ($searchValues as $value) {
-                    $q->where('ask','like', "%".strtolower($value)."%");
-//                    $q->whereRaw('ask like N%"'.strtolower($value).'"%');
-                }
-            })->first();
-//            $message = new Ontology();
-//            foreach ($searchValues as $value) {
-//                $message->whereRaw('ask like N"%'.strtolower($value).'%"');
-//            }
-            if ($message != null) {
+        $botman->hears('{message}', function($bot, $message) {
+            $bot->typesAndWaits(2);
+            $message1 = Ontology::where('ask',[strtolower($message)])->first();
+            if($message == 'Xin chào' || $message == 'Hi' || $message == 'Hello'){
+                $bot->reply('Chào bạn. Bạn cần giúp gì không?');
+            }
+            elseif ($message1) {
 //                dd($answer);
-                $this->ToAnswer($botman,$message);
+                $reply = json_decode($message1->answer);
+                $bot->reply($reply[0]);
+                $bot->typesAndWaits(2);
+                $bot->reply('Bạn có thắc mắc gì nữa không?');
+//                $bot->ask('Bạn có thắc mắc gì nữa không?', function() {
+//                    $this->listen();
+//                });
+            }
+            elseif($message == 'Cảm ơn' || $message == 'Không'){
+                $bot->reply('Rất vui khi được giúp đỡ bạn.');
             }
             else{
-                $botman->reply("Rất tiếc. Tôi không hiểu yêu cầu của quý khách. Hãy nhập một số câu như: Bán gì, Liên hệ, Giúp đỡ,...");
+                $bot->reply("Rất tiếc. Tôi không hiểu yêu cầu của quý khách. Hãy nhập một số câu như gợi ý đã cung cấp.");
             }
 
         });
 
         $botman->listen();
-    }
-
-    /**
-     * Place your BotMan logic here.
-     */
-    public function ToAnswer($botman,$queryAsk)
-    {
-        // answer cho ask
-        $reply = json_decode($queryAsk->answer);
-        $one_reply = $reply[rand(0, count($reply) - 1)];
-
-        $botman->ask($one_reply, function() use ($queryAsk) {
-
-//            $name = $answer->getText();
-            // trả lời cho cái ask trong đây
-            $reply = json_decode($queryAsk->answer);
-            $one_reply = $reply[rand(0, count($reply) - 1)];
-            $this->say($one_reply);
-        });
     }
 }
