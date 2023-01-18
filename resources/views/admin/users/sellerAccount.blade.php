@@ -48,6 +48,59 @@
         </div>
       </div>
     </div>
+    <div class="modal fade" id="ajaxModel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="modelHeading"></h4>
+                </div>
+                <div class="modal-body">
+                    <form id="categoryForm" name="categoryForm" class="form-horizontal" enctype="multipart/form-data" >
+                        <div id="error" class="alert alert-danger alert-block d-none">
+                        </div>
+                        {{--                        Dùng cái này vì nó tương ứng id trên csdl--}}
+
+                        <input type="hidden" name="category_id" id="category_id">
+                        <div class="form-group">
+                            <label for="name">Tên thể loại</label>
+                            <input type="text" class="form-control" id="name" name="name" placeholder="Enter Name" value="" maxlength="50" >
+                        </div>
+                        <div class="form-group">
+                            <label for="slug">Tên miền URI</label>
+                            {{--                            Thêm cái span ví dụ /electronics--}}
+                            <input type="text" class="form-control" id="slug" name="slug" placeholder="Enter Slug" value="" maxlength="50" >
+                        </div>
+                        <div class="form-group">
+                            <label for="meta_title">Tiêu đề hiển thị</label>
+                            <input type="text" class="form-control" id="meta_title" name="meta_title" placeholder="Enter Meta Title" value="" maxlength="50" >
+
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Mô tả</label>
+                            <textarea class="form-control" id="description" name="description" placeholder="Enter Description" ></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="status">Trạng thái</label>
+                            <input type="checkbox" name="status" id="status">
+
+                            <label for="popular">Phổ biến</label>
+                            <input type="checkbox" name="popular" id="popular">
+                        </div>
+                        <div>
+                            <input id="image" type="file" placeholder="Choose image" name="image" accept="image/*" onchange="readURL(this);">
+                            <input type="hidden" name="hidden_image" id="hidden_image">
+                        </div>
+                        <img id="modal-preview" src="{{ url('/img/default_category.jpg') }}" alt="Preview" class="form-group hidden mt-1" width="50" height="50">
+                        <div class="col-sm-offset-2">
+                            <button type="submit" class="btn btn-primary" id="saveBtn" value="create">Lưu lại
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
     <script>
       $(document).ready(function() {
           /*------------------------------------------
@@ -103,9 +156,24 @@
               order: [[4, 'asc']]
           });
 
-          $(".tab").removeClass("active");
-          // $(".tab").addClass("active"); // instead of this do the below
-          $("#tab-4").addClass("active");
+          $('body').on('click', '.deleteSeller', function () {
+
+              var seller_id = $(this).data("id");
+              if(!confirm("Bạn thật sự muốn hủy bỏ quyền bán hàng của tài khoản này?")){
+                  return false;
+              } // để ngăn việc delete nếu ấn cancel
+
+              $.ajax({
+                  type: "DELETE",
+                  url: "{{ route('seller.store') }}"+'/'+seller_id,
+                  success: function (response) {
+                      table.draw();
+                  },
+                  error: function (response) {
+                      console.log('Error:', response);
+                  }
+              });
+          });
       });
     </script>
 @endsection

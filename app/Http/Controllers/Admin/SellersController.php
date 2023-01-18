@@ -7,6 +7,7 @@ use App\Mail\ApprovedMail;
 use App\Models\Seller;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -42,7 +43,8 @@ class SellersController extends Controller
                     if (!$row->profileSeller->approved)
                         return  '<a href="'.route('seller.index').'/' . $row->profileSeller->id.'" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="View" class="view btn btn-danger btn-sm viewProduct">Xem để duyệt</a>'; //dùng id này để sửa
 
-                    return  '<a href="'.route('seller.index').'/' . $row->profileSeller->id.'" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="View" class="view btn btn-primary btn-sm viewProduct">Xem</a>'; //dùng id này để sửa
+                    $btn = '<a href="'.route('seller.index').'/' . $row->profileSeller->id.'" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="View" class="view btn btn-primary btn-sm viewProduct">Xem</a>'; //dùng id này để sửa
+                    return  $btn . '<a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->profileSeller->id.'" data-original-title="Delete" class="btn btn-danger btn-sm deleteSeller">Hủy quyền</a>';
 
                 }) // mai bắt đầu bổ sung view vs trang cửa hàng
                 ->rawColumns(['store','name','phone','approved','action'])
@@ -129,22 +131,29 @@ class SellersController extends Controller
      * @param  \App\Models\Seller  $seller
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
-        // thực hiện xóa
-        $seller = Seller::where('id',$id)->first();
-        Seller::where('id',$id)->delete();
+        if($request->ajax()){
+            DB::transaction(function () use ($id) {
+                $seller = Seller::where('id',$id)->first(); // k dc gộp chung cái code 143 ở dưới
+                Seller::where('id',$id)->delete(); // khi xóa thì những bảng có khóa người là id này cũng bị xóa theo lun
+                User::where('id', $seller->user_id)->update(['role'=>'0']);
+            });
+            return response()->json(['success'=>'Đã xóa quyền bán hàng của tài khoản này.']);
+        }
+        // thực hiện xóa - chưa check vs DB transaction
+        DB::transaction(function () use ($id) {
+            $seller = Seller::where('id',$id)->first();
+            Seller::where('id',$id)->delete();
+            $seller->user()->update(['role'=>'0']);
 
-        $seller->user()->update(['role'=>'0']);
-
-        $mailData = [
-            'title' => 'Mail từ DT Ecommerce',
-            'body' => 'Chúng  không đồng ý cho tài khoản của bạn được bán hàng. Do thông tin của bạn không chính xác. Vui lòng kiểm tra lại và làm lại tờ đăng ký mới.'
-        ];
-        // gửi mail từ chối
-
-        Mail::to($seller->user->email)->send(new ApprovedMail($mailData));
-
+            $mailData = [
+                'title' => 'Mail từ DT Ecommerce',
+                'body' => 'Chúng tôi không đồng ý cho tài khoản của bạn được bán hàng. Do thông tin của bạn không chính xác. Vui lòng kiểm tra lại và làm lại tờ đăng ký mới.'
+            ];
+            // gửi mail từ chối
+            Mail::to($seller->user->email)->send(new ApprovedMail($mailData));
+        });
         return redirect()->route('seller.index');
     }
 }

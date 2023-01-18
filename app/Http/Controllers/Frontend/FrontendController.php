@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\Rating;
+use App\Models\Seller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
@@ -99,10 +100,161 @@ class FrontendController extends Controller
     }
 
     // hiển thị gian hàng
-    public function showStall()
+    public function showStall(Request $request, $id)
     {
-        return view('frontend.stall');
+        $seller = Seller::where('id', $id)->first();
+        $count_products = Product::where('seller_id', $id)->where('status', '1')->count();
+//        $product_all = Product::where('trending','1')
+//            ->where('status', '1')->take(10)->get();
+
+        $products_lazy = Product::where('trending','1')->where('seller_id', $id)
+            ->where('status', '1')
+            ->orderBy('created_at', 'desc')->paginate(6); // khi chạy vòng for khi gọi 1 lần sẽ giảm 1 lenghth xuống
+
+        if ($request->ajax()) {
+            $html = '<div class="col-md-12"><div class="row">';
+            foreach ($products_lazy as $product) {
+                $html .= '<div class="col-md-2 col-sm-3 col-xs-6"><div class="product"><div class="product-img">';
+                if($product->productImages->count() > 0)
+                    $html .=  '<img src="'.url(($product->productImages[0]->image != null) ? $product->productImages[0]->image : '/img/giftbox.png').'" alt="">';
+                else
+                    $html .=  '<img src="'.url('/img/giftbox.png').'" alt="">';
+
+                $html .= '<div class="product-label"><span class="new">NEW</span></div></div><div class="product-body">';
+                $html .= '<p class="product-category">'.$product->category->name.'</p>';
+                $html .= '<h3 class="product-name"><a href="'.url('/category/'.$product->category->slug.'/'.$product->id).'">'.$product->name.'</a></h3>';
+                $html .= '<div class="product-rating">';
+                for($i = 1; $i <= number_format($product->average_star); $i++){
+                    $html .= '<i class="fa fa-star"></i>';
+                }
+                for($j = $product->average_star + 1; $j <= 5; $j++){
+                    $html .= '<i class="fa fa-star-o"></i>';
+                }
+                $html .=  '</div>';
+                $html .= '<div class="product-btns">';
+                $html .= '<h4 class="product-price">'.number_format($product->selling_price, 0, '', '.').'đ<br>';
+                $html .= '<del class="product-old-price">'.number_format($product->original_price, 0, '', '.').'đ</del></h4></div></div>';
+                $html .= '</div></div>';
+            }
+
+            $html .= '</div></div>';
+
+            return response()->json(['data'=>$html, 'count_data'=> count($products_lazy)]);
+        }
+
+        return view('frontend.stall', compact('seller', 'count_products'));
     }
+
+    //search
+    public function search()
+    {
+        $products_search = Product::where('status','1');
+        if(Session::has('search_key')){
+            $search_key = Session::get('search_key');
+
+            $products_search = $products_search->where("tittle", "LIKE", "%$search_key%") // search theo title
+                ->orWhere("name", "LIKE", "%$search_key%");
+
+        }
+        if(Session::has('category_filter')){
+            $category_filter = Session::get('category_filter');
+//            dd($category_filter);
+            $products_search = $products_search->whereIn("category_id", $category_filter);
+
+        }
+        if(Session::has('brand_filter')){
+            $brand_filter = Session::get('brand_filter');
+
+            $products_search = $products_search->whereIn("brand", $brand_filter);
+        }
+
+        // query min value
+        if(Session::has('price_min')){
+            $price_min = (int) Session::get('price_min');
+            $products_search = $products_search->where("selling_price", '>=' ,$price_min);
+        }
+
+        // query max value
+        if(Session::has('price_max')){
+            $price_max = (int) Session::get('price_max');
+
+            $products_search = $products_search->where("selling_price", '<=' ,$price_max);
+        }
+
+        // sort by selected sort
+        if(Session::has('sort_filter')){
+            $sort_filter = Session::get('sort_filter');
+            if($sort_filter == 'low-to-high'){
+                $products_search = $products_search->orderBy('selling_price', 'ASC');
+            }elseif($sort_filter == 'high-to-low'){
+                $products_search = $products_search->orderBy('selling_price', 'DESC');
+            }else{
+                $products_search = $products_search->orderBy('average_star', 'Desc');
+            }
+        }else{
+            $products_search = $products_search->orderBy('average_star', 'Desc');
+        }
+
+        $products_search = $products_search->paginate(10);
+
+        return view('frontend.search', compact('products_search'));
+    }
+    public function searchPost(Request $request)
+    {
+        // có thể xử lý những thứ khác như catogry ở đây
+        $searched_product = $request->product_name;
+
+        Session::put('search_key',$searched_product);
+        Session::put('category_filter',$request->category_checked);
+        Session::put('price_min',$request->price_min);
+        Session::put('price_max',$request->price_max);
+        Session::put('brand_filter',$request->brand_checked);
+
+        return redirect()->route('search');
+    }
+
+    public function clearSearch()
+    {
+        // clear tat ca tim kiem
+        Session::forget('search_key');
+        Session::forget('category_filter');
+        Session::forget('price_min');
+        Session::forget('price_max');
+        Session::forget('brand_filter');
+        Session::forget('sort_filter');
+
+        return redirect()->route('search');
+    }
+
+    public function getProductList()
+    {
+        $products = Product::select('tittle')->where('status', '1')->get();
+        $data = [];
+
+        foreach ($products as $product){
+            $data[] = $product['tittle'];
+        }
+        return response()->json($data);
+    }
+
+    //filter
+    public function sort(Request $request)
+    {
+        // có thể xử lý những thứ khác như catogry ở đây
+        $sortValue= $request->sort;
+
+        Session::put('sort_filter',$sortValue);
+
+        return redirect()->route('search');
+    }
+
+    // nav header
+    public function getByCategory($id){
+        // set session before go search
+        Session::put('category_filter', [$id]); // neu an qua the loai khac, no se replace lai biến này
+        return redirect()->route('search');
+    }
+
 }
 
 

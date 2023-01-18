@@ -47,7 +47,7 @@
           </div>
         </div>
       </div>
-    Modal box CRD
+{{--    Modal box CRD--}}
     <div class="modal fade" id="ajaxModel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -87,15 +87,6 @@
                             <label for="popular">Phổ biến</label>
                             <input type="checkbox" name="popular" id="popular">
                         </div>
-{{--                        <div class="form-group">--}}
-{{--                            <label for="meta_keywords">Từ khóa tìm kiếm</label>--}}
-{{--                            <textarea class="form-control" id="meta_keywords" name="meta_keywords" placeholder="Enter Meta Keywords" ></textarea>--}}
-{{--                        </div>--}}
-{{--                        <div class="form-group">--}}
-{{--                            <label for="meta_description">Mô tả chi tiết</label>--}}
-{{--                             <textarea id="meta_description" name="meta_description"  placeholder="Enter Meta Description" class="form-control"></textarea>--}}
-{{--                        </div>--}}
-
                         <div>
                             <input id="image" type="file" placeholder="Choose image" name="image" accept="image/*" onchange="readURL(this);">
                             <input type="hidden" name="hidden_image" id="hidden_image">

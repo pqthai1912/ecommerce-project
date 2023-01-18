@@ -1,139 +1,16 @@
 @extends('seller.layouts.app')
 @push('javascript')
     {{--    <script src="https://cdn.tiny.cloud/1/4r7wne3vt2vooka291s9beziyj4dij9bxso4ftvmg81k1t6t/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>--}}
-    <script src="https://cdn.tiny.cloud/1/my8zhyguk47rqiux3lrs487f3mjf3rcp3met27x2qaw266b9/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <script src="{{config('app.key_tiny')}}" referrerpolicy="origin"></script>
     <script>
         tinymce.init({
             selector: 'textarea',
-            plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount checklist mediaembed casechange export formatpainter pageembed linkchecker a11ychecker tinymcespellchecker permanentpen powerpaste advtable advcode editimage tinycomments tableofcontents footnotes mergetags autocorrect',
-            toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table mergetags | addcomment showcomments | spellcheckdialog a11ycheck | align lineheight | checklist numlist bullist indent outdent | emoticons charmap | removeformat',
-            tinycomments_mode: 'embedded',
-            tinycomments_author: 'Author name',
-            mergetags_list: [
-                { value: 'First.Name', title: 'First Name' },
-                { value: 'Email', title: 'Email' },
-            ]
+            plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
+            toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat',
         });
     </script>
 @endpush
 @section('content')
-{{--<div class="main-panel" id="main-panel">--}}
-{{--  <!-- Navbar -->--}}
-{{--  <nav class="navbar navbar-expand-lg navbar-transparent  bg-primary  navbar-absolute">--}}
-{{--    <div class="container-fluid">--}}
-{{--      <div class="navbar-wrapper">--}}
-{{--        <div class="navbar-toggle">--}}
-{{--          <button type="button" class="navbar-toggler">--}}
-{{--                <span class="navbar-toggler-bar bar1"></span>--}}
-{{--                <span class="navbar-toggler-bar bar2"></span>--}}
-{{--                <span class="navbar-toggler-bar bar3"></span>--}}
-{{--          </button>--}}
-{{--        </div>--}}
-{{--        <a class="navbar-brand" href="#pablo">Thêm sản phẩm</a>--}}
-
-{{--        <ul class="nav navbar-nav" id="notify-menu">--}}
-{{--          <!-- Messages: style can be found in dropdown.less-->--}}
-{{--          <li class="dropdown messages-menu">--}}
-{{--            <a href="#" class="dropdown-toggle" data-toggle="dropdown">--}}
-{{--              <i class="fa fa-envelope-o fa-lg"></i>--}}
-{{--              <span class="label label-success label-float">4</span>--}}
-{{--            </a>--}}
-{{--            <ul class="dropdown-menu">--}}
-{{--              <li class="header">You have 4 messages</li>--}}
-{{--              <li>--}}
-{{--                <!-- inner menu: contains the actual data -->--}}
-{{--                <ul class="menu">--}}
-{{--                  <li><!-- start message -->--}}
-{{--                    <a href="#" class="lineMessage">--}}
-{{--                      <div class="pull-left">--}}
-{{--                        <img src="./img/user2-160x160.jpg" class="img-circle" alt="User Image">--}}
-{{--                      </div>--}}
-{{--                      <h4>--}}
-{{--                        Support Team--}}
-{{--                        <small><i class="fa fa-clock-o"></i> 5 mins</small>--}}
-{{--                      </h4>--}}
-{{--                      <p>Why not buy a new awesome theme?</p>--}}
-{{--                    </a>--}}
-{{--                  </li>--}}
-{{--                  <!-- end message -->--}}
-{{--                  <li>--}}
-{{--                    <a href="#" class="lineMessage">--}}
-{{--                      <div class="pull-left">--}}
-{{--                        <img src="./img/user3-128x128.jpg" class="img-circle" alt="User Image">--}}
-{{--                      </div>--}}
-{{--                      <h4>--}}
-{{--                        AdminLTE Team--}}
-{{--                        <small><i class="fa fa-clock-o"></i> 2 hours</small>--}}
-{{--                      </h4>--}}
-{{--                      <p>Why not buy a new awesome theme?</p>--}}
-{{--                    </a>--}}
-{{--                  </li>--}}
-{{--                  <li>--}}
-{{--                    <a href="#" class="lineMessage">--}}
-{{--                      <div class="pull-left">--}}
-{{--                        <img src="./img/user4-128x128.jpg" class="img-circle" alt="User Image">--}}
-{{--                      </div>--}}
-{{--                      <h4>--}}
-{{--                        Developers--}}
-{{--                        <small><i class="fa fa-clock-o"></i> Today</small>--}}
-{{--                      </h4>--}}
-{{--                      <p>Why not buy a new awesome theme?</p>--}}
-{{--                    </a>--}}
-{{--                  </li>--}}
-{{--                  <li>--}}
-{{--                    <a href="#" class="lineMessage">--}}
-{{--                      <div class="pull-left">--}}
-{{--                        <img src="./img/user4-128x128.jpg" class="img-circle" alt="User Image">--}}
-{{--                      </div>--}}
-{{--                      <h4>--}}
-{{--                        Developers--}}
-{{--                        <small><i class="fa fa-clock-o"></i> Today</small>--}}
-{{--                      </h4>--}}
-{{--                      <p>Why not buy a new awesome theme?</p>--}}
-{{--                    </a>--}}
-{{--                  </li>--}}
-{{--                </ul>--}}
-{{--              </li>--}}
-{{--              <li class="SeeAll footer"><a href="#">See All Messages</a></li>--}}
-{{--            </ul>--}}
-{{--          </li>--}}
-{{--          <!-- Notifications: style can be found in dropdown.less -->--}}
-{{--          <li class="dropdown notifications-menu">--}}
-{{--            <a href="#" class="dropdown-toggle" data-toggle="dropdown">--}}
-{{--              <i class="fa fa-bell-o fa-lg"></i>--}}
-{{--              <span class="label label-warning">9</span>--}}
-{{--            </a>--}}
-{{--            <ul class="dropdown-menu">--}}
-{{--              <li class="header">You have 10 notifications</li>--}}
-{{--              <li>--}}
-{{--                <!-- inner menu: contains the actual data -->--}}
-{{--                <ul class="menu">--}}
-{{--                  <li>--}}
-{{--                    <a href="#" class="lineMessage">--}}
-{{--                      <i class="fa fa-users text-aqua"></i> 5 new members joined today--}}
-{{--                    </a>--}}
-{{--                  </li>--}}
-{{--                </ul>--}}
-{{--              </li>--}}
-{{--              <li class="SeeAll footer"><a href="#">View all</a></li>--}}
-{{--            </ul>--}}
-{{--          </li>--}}
-{{--          <!-- Tasks: style can be found in dropdown.less -->--}}
-
-{{--          <!-- User Account: style can be found in dropdown.less -->--}}
-{{--          <!-- Control Sidebar Toggle Button -->--}}
-{{--        </ul>--}}
-
-{{--      </div>--}}
-{{--      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation" aria-controls="navigation-index" aria-expanded="false" aria-label="Toggle navigation">--}}
-{{--      </button>--}}
-{{--    </div>--}}
-{{--  </nav>--}}
-{{--  <!-- End Navbar -->--}}
-{{--  <div class="panel-header panel-header-sm">--}}
-{{--  </div>--}}
-
-
 {{--</div>--}}
 <div class="main-panel" id="main-panel">
     <div class="panel-header panel-header-sm">
@@ -164,25 +41,23 @@
                                             </select>
                                         </div>
                                         <div class="form-group">
-                                            <label><b>Tên sản phẩm</b></label>
-                                            <input name="name" type="text" class="form-control" value="{{old('name')}}" required>
-                                        </div>
-
-                                        <div class="form-group" style="padding-top: 10px;">
-                                            <label><b>Tiêu đề hiển thị</b></label>
-                                            <h6>(Sẽ được cập nhật khi tạo sản phẩm)</h6>
-                                        </div>
-                                        <div class="form-group" style="padding-top: 10px;">
-                                            <label for="meta_title">Số lượng</label>
-                                            <input type="text" class="form-control" id="meta_title" name="qty" placeholder="Enter Meta Title" value="{{old('qty')}}" maxlength="9" >
+                                            <label><b>Thương hiệu</b></label>
+                                            <select name="brand" class="form-control">
+                                                @foreach($brands as $brand)
+                                                    <option value="{{$brand->name}}" {{$brand->name == old('brand')? 'selected':''}}>
+                                                        {{$brand->name}}</option>
+                                                @endforeach
+                                            </select>
                                         </div>
                                         <div class="form-group">
-                                            <label for="status">Trạng thái</label>
-                                            <input type="checkbox" name="status" {{old('status') ? 'checked':''}}>
-
-                                            <label for="trending">Xu hướng</label>
-                                            <input type="checkbox" name="trending" {{old('trending') ? 'checked':''}}>
+                                            <label><b>Tên sản phẩm</b></label>
+                                            <input name="name" type="text"  placeholder="Tên sản phẩm" class="form-control" value="{{old('name')}}" required>
                                         </div>
+                                        <div class="form-group" style="padding-top: 10px;">
+                                            <label><b>Tiêu đề hiển thị</b></label>
+                                            <h6>(Sẽ được cập nhật sau khi tạo sản phẩm)</h6>
+                                        </div>
+
                                     </div>
                                     <div style="border-left: 1px solid rgb(114, 114, 114); height: 310px;">
                                     </div>
@@ -197,18 +72,20 @@
                                             <input name="selling_price" type="number" class="form-control" value="{{old('selling_price')}}" required>
                                         </div>
                                         <div class="form-group">
-                                            <label><b>Thương hiệu</b></label>
-                                            <select name="brand" class="form-control">
-                                                @foreach($brands as $brand)
-                                                    <option value="{{$brand->name}}" {{$brand->name == old('brand')? 'selected':''}}>
-                                                        {{$brand->name}}</option>
-                                                @endforeach
-                                            </select>
+                                            <label for="meta_title">Số lượng</label>
+                                            <input type="text" class="form-control" id="meta_title" name="qty" placeholder="Số lượng" value="{{old('qty')}}" maxlength="9" >
                                         </div>
                                         <div class="form-group">
-                                            <label for="meta_keywords">Từ khóa tìm kiếm (vd: áo đẹp, giày xanh,...)</label>
-                                            <input type="text" class="form-control" id="meta_keywords" name="meta_keywords" placeholder="Enter Meta Keywords" value="{{old('meta_keywords')}}" />
+                                            <label for="status">Trạng thái</label>
+                                            <input type="checkbox" name="status" {{old('status') ? 'checked':''}}>
+
+                                            <label for="trending">Xu hướng</label>
+                                            <input type="checkbox" name="trending" {{old('trending') ? 'checked':''}}>
                                         </div>
+{{--                                        <div class="form-group">--}}
+{{--                                            <label for="meta_keywords">Từ khóa tìm kiếm (vd: áo đẹp, giày xanh,...)</label>--}}
+{{--                                            <input type="text" class="form-control" id="meta_keywords" name="meta_keywords" placeholder="Từ khóa tìm kiếm" value="{{old('meta_keywords')}}" />--}}
+{{--                                        </div>--}}
                                     </div>
                                 </div>
                                 {{--Cần xử lý được các thuộc tính name khác nhau (dạng radio) r lưu về cùng 1 mảng trc khi đưa vào csdl--}}
@@ -259,32 +136,22 @@
                                     </label>
 
                                     <div class="row">
-                                        @forelse($dimensions as $dimensionItem)
-                                            @if($loop->first)
-                                                <div class="col-md-3">
-                                                    <div class="p-2 border mb-3">
-                                                        <label>
-                                                            <input type="radio" name="dimension" value=""/>
-                                                            Không chọn
-                                                        </label>
-                                                    </div>
-                                                </div>
-                                            @endif
-
-                                            <div class="col-md-3">
-                                                <div class="p-2 border mb-3">
-                                                    <label>
-                                                        <input class="text" type="hidden" name="name_dimension" value="{{$dimensionItem->value}}">
-                                                        <input type="radio" name="dimension" value="{{ $dimensionItem->id }}"/>
-                                                        {{$dimensionItem->value}}
-                                                    </label>
-                                                </div>
-                                            </div>
-                                        @empty
-                                            <div class="col-md-12">
-                                                <p>Không có kích thước nào.</p>
-                                            </div>
-                                        @endforelse
+                                        <div class="col-md-3">
+                                            <select name="dimension" class="input-select">
+                                                <option value="">
+                                                    Chọn Kích thước
+                                                </option>
+                                                @forelse($dimensions as $dimensionItem)
+                                                    <option value="{{$dimensionItem->id}}" {{$dimensionItem->id == old('dimension') ? 'selected' : ''}}>
+                                                        {!! $dimensionItem->value !!}
+                                                    </option>
+                                                @empty
+                                                    <option value="">
+                                                        Không có giá trị nào
+                                                    </option>
+                                                @endforelse
+                                            </select>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="form-group">
@@ -293,30 +160,22 @@
                                         <small><b>Bộ nhớ</b> sẽ tự động được thêm vào tên để dễ phân biệt</small>
                                     </label>
                                     <div class="row">
-                                        @forelse($memories as $memoryItem)
-                                            @if($loop->first)
-                                                <div class="col-md-3">
-                                                    <div class="p-2 border mb-3">
-                                                        <label>
-                                                            <input type="radio" name="memory" value=""/>
-                                                            Không chọn
-                                                        </label>
-                                                    </div>
-                                                </div>
-                                            @endif
-                                            <div class="col-md-3">
-                                                <div class="p-2 border mb-3">
-                                                    <label>
-                                                        <input type="radio" name="memory" value="{{ $memoryItem->id }}"
-                                                        /> {{$memoryItem->value}}
-                                                    </label>
-                                                </div>
-                                            </div>
-                                        @empty
-                                            <div class="col-md-12">
-                                                <p>Không có bộ nhớ nào.</p>
-                                            </div>
-                                        @endforelse
+                                        <div class="col-md-3">
+                                            <select name="memory" class="input-select">
+                                                <option value="">
+                                                    Chọn Bộ nhớ
+                                                </option>
+                                                @forelse($memories as $memoryItem)
+                                                    <option value="{{$memoryItem->id}}" {{$memoryItem->id == old('memory') ? 'selected' : ''}}>
+                                                        {!! $memoryItem->value !!}
+                                                    </option>
+                                                @empty
+                                                    <option value="">
+                                                        Không có giá trị nào
+                                                    </option>
+                                                @endforelse
+                                            </select>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="form-group">
@@ -325,32 +184,30 @@
                                         <small><b>Thể tích/trọng lượng/diện tích</b> sẽ tự động được thêm vào tên để dễ phân biệt</small>
                                     </label>
                                     <div class="row">
-                                        @forelse($volumes as $volumeItem)
-                                            @if($loop->first)
-                                                <div class="col-md-3">
-                                                    <div class="p-2 border mb-3">
-                                                        <label>
-                                                            <input type="radio" name="volume" value=""/>
-                                                            Không chọn
-                                                        </label>
-                                                    </div>
-                                                </div>
-                                            @endif
-                                            <div class="col-md-3">
-                                                <div class="p-2 border mb-3">
-                                                    <label>
-                                                        <input class="text" type="hidden" name="name_volume" value="{{$volumeItem->value}}">
-                                                        <input type="radio" name="volume" value="{{ $volumeItem->id }}"
-                                                        /> {!! $volumeItem->value  !!}
-                                                    </label>
-                                                </div>
-                                            </div>
-                                        @empty
-                                            <div class="col-md-12">
-                                                <p>Không có giá trị nào.</p>
-                                            </div>
-                                        @endforelse
+                                        <div class="col-md-3">
+                                            <select name="volume" class="input-select">
+                                                <option value="">
+                                                    Chọn Thể tích/trọng lượng/diện tích
+                                                </option>
+                                                @forelse($volumes as $volumeItem)
+                                                    <option value="{{$volumeItem->id}}" {{$volumeItem->id == old('volume') ? 'selected' : ''}}>
+                                                        {!! $volumeItem->value !!}
+                                                    </option>
+                                                @empty
+                                                    <option value="">
+                                                        Không có giá trị nào
+                                                    </option>
+                                                @endforelse
+                                            </select>
+                                        </div>
+
                                     </div>
+                                </div>
+                                <div class="form-group">
+                                    <label><b>Thuộc tính khác <span style="font-style: italic; color: red;">(* Nếu có)</span></b></label><br>
+                                    <small>Mỗi sản phẩm chỉ được nhập một "Thuộc tính khác", thuộc tính này sẽ được hiển thị trực tiếp trong "Tiêu đề hiển thị".</small><br>
+                                    <input name="other_attribute" type="text" class="form-control" value="" placeholder="Thuộc tính khác"
+                                           value="{{old('other_attribute')}}">
                                 </div>
                                 {{--2. Mô tả chi tiết--}}
                                 <div class="mb-3">

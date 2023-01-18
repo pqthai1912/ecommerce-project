@@ -28,6 +28,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RegisterStoreController;
 use App\Http\Controllers\Seller\ProfileStoreController;
+use App\Http\Controllers\Seller\StatisticsController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -51,7 +52,16 @@ Route::get('/', function () {
 // route user
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 Route::get('/category/{cate_slug}/{prod_slug}', [FrontendController::class, 'productView']);
+
 Route::get('/stall/{seller_id}', [FrontendController::class, 'showStall'])->name('showStall');
+
+//relate search
+Route::get('/product-list', [FrontendController::class,'getProductList']);
+Route::get('/search', [FrontendController::class,'search'])->name('search');
+Route::post('/search', [FrontendController::class,'searchPost'])->name('searchPost');
+Route::get('/clear', [FrontendController::class,'clearSearch'])->name('clear');
+Route::post('/sort', [FrontendController::class,'sort'])->name('sort');
+Route::get('/getByCategory/{id}', [FrontendController::class,'getByCategory'])->name('getByCategory');
 
 // https://localhost/ecommerce/public/cart
 //Route::resource('cart',CartController::class);
@@ -123,6 +133,13 @@ Route::group(['prefix' => 'seller'], function () {
 
         // https://localhost/ecommerce/public/seller/productSeller
         Route::resource('order', OrderController::class);
+
+        //statistic
+        Route::post('/dashboard', [StatisticsController::class,'statistic'])->name('statistic');
+
+        Route::get('/clear', [StatisticsController::class,'clearStatistic'])->name('clearStatistic');
+
+
     });
 });
 

@@ -13,18 +13,6 @@
     <!-- Scripts -->
     <script src="{{ asset('js/app.js') }}" defer></script>
 
-    <!-- Fonts -->
-    {{-- <link rel="dns-prefetch" href="//fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet"> --}}
-
-    {{-- <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.0.0-alpha/css/bootstrap.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto|Varela+Round">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script> --}}
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <!-- Bootstrap -->
@@ -34,6 +22,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <!-- Styles -->
     {{-- <link href="{{ asset('css/app.css') }}" rel="stylesheet"> --}}
+{{--    <link rel="stylesheet" href="/resources/demos/style.css">--}}
     <link href="{{ asset('css/home.css') }}" rel="stylesheet">
     <style>
         /* rating */
@@ -60,6 +49,73 @@
         .rating-css label:active {
             transform: scale(0.8);
             transition: 0.3s ease;
+        }
+        #search-form {
+            color: #555;
+            display: flex;
+            /*padding: 2px;*/
+            /*border: 1px solid currentColor;*/
+            border-radius: 5px;
+            padding-right: 20px;
+        }
+        input[type="search"] {
+            border: none;
+            background: transparent;
+            margin: 0;
+            padding: 7px 8px;
+            font-size: 14px;
+            color: inherit;
+            border: 1px solid transparent;
+            border-radius: inherit;
+        }
+
+        #search-form input[type="search"]::placeholder {
+            color: #bbb;
+        }
+        #search-form button[type="submit"] {
+            text-indent: -999px;
+            overflow: hidden;
+            width: 40px;
+            padding: 0;
+            margin: 0;
+            border: 1px solid transparent;
+            border-radius: inherit;
+            background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' class='bi bi-search' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'%3E%3C/path%3E%3C/svg%3E") no-repeat center;
+            cursor: pointer;
+            opacity: 0.7;
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+        }
+
+        #search-form button[type="submit"]:hover {
+            opacity: 1;
+        }
+        #search-form button[type="submit"]:focus,
+        #search-form input[type="search"]:focus {
+            box-shadow: 0 0 3px 0 #1183d6;
+            border-color: #1183d6;
+            outline: none;
+        }
+        #ui-id-1{
+            background-color: white;
+            width: 100px;
+            height: 200px;
+            border-radius: 20px;
+        }
+        .ui-menu-item {
+            color: black;
+            margin-left: 10px;
+            padding-top: 10px;
+        }
+        .ui-menu{
+            z-index: 3500 !important;
+        }
+
+        .product-name {
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
         }
     </style>
 
@@ -96,25 +152,27 @@
 
                         <!-- SEARCH BAR -->
                         <div class="col-md-6">
-                            <div class="header-search">
-                                <form>
-                                    <select class="input-select">
-                                        <option value="0">Danh mục</option>
-                                        @foreach($categories as $category)
-                                            <option value="{{$category->id}}">{{$category->name}}</option>
-                                        @endforeach
-                                        <!-- <option value="4">Nhà cửa</option>
-                                        <option value="5">Mẹ và bé</option>
-                                        <option value="6">Bách hóa</option>
-                                        <option value="7">Sức khỏe</option>
-                                        <option value="8">Làm đẹp</option>
-                                        <option value="9">Thể thao</option>
-                                        <option value="10">Phụ kiện</option>
-                                        <option value="11">Sách</option>
-                                        <option value="12">Truyện</option>-->
-                                    </select>
-                                    <input class="input" id="input-search" placeholder="Search here">
-                                    <button class="search-btn">Search</button>
+                            <div class="header-search ">
+                                <form id="search-form" method="Post" action="{{route('searchPost')}}">
+                                    @csrf
+{{--                                    <select class="input-select">--}}
+{{--                                        <option value="0">Danh mục</option>--}}
+{{--                                        @foreach($categories as $category)--}}
+{{--                                            <option value="{{$category->id}}">{{$category->name}}</option>--}}
+{{--                                        @endforeach--}}
+{{--                                        <!-- <option value="4">Nhà cửa</option>--}}
+{{--                                        <option value="5">Mẹ và bé</option>--}}
+{{--                                        <option value="6">Bách hóa</option>--}}
+{{--                                        <option value="7">Sức khỏe</option>--}}
+{{--                                        <option value="8">Làm đẹp</option>--}}
+{{--                                        <option value="9">Thể thao</option>--}}
+{{--                                        <option value="10">Phụ kiện</option>--}}
+{{--                                        <option value="11">Sách</option>--}}
+{{--                                        <option value="12">Truyện</option>-->--}}
+{{--                                    </select>--}}
+                                    <input class="form-control" id="input-search" name="product_name"
+                                           placeholder="Nhập gì đó để tìm kiếm.." style="width: 100%;">
+                                    <button type="submit">Search</button>
                                 </form>
                             </div>
                         </div>
@@ -240,18 +298,11 @@
                                         <option value="11">Sách</option>
                                         <option value="12">Truyện</option>-->
                     <ul class="main-nav nav navbar-nav">
-                        <li class="active"><a href="{{route('home')}}">Trang chủ</a></li>
-                        <li><a href="#">Hot Deals</a></li>
+                        <li class=""><a href="{{route('home')}}">Trang chủ</a></li>
+{{--                        <li><a href="#">Hot Deals</a></li>--}}
                         @foreach($categories as $category)
-                            <li><a href="#">{{$category->name}}</a></li>
+                            <li><a href="{{route('getByCategory',$category->id)}}">{{ $category->name }}</a></li>
                         @endforeach
-{{--                        <li><a href="#">Mẹ và bé</a></li>--}}
-{{--                        <li><a href="#">Bách hóa</a></li>--}}
-{{--                        <li><a href="#">Sức khỏe</a></li>--}}
-{{--                        <li><a href="#">Làm đẹp</a></li>--}}
-{{--                        <li><a href="#">Thể thao</a></li>--}}
-{{--                        <li><a href="#">Phụ kiện</a></li>--}}
-{{--                        <li><a href="#">Sách</a></li>--}}
                     </ul>
                     <!-- /NAV -->
                 </div>
@@ -366,7 +417,9 @@
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js" integrity="sha512-aVKKRRi/Q/YV+4mjoKBsE4x3H+BkegoM/em46NNlCqNTmUYADjBbeNefNxYV7giUp0VxICtqdrbqU7iVaeZNXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js" integrity="sha512-XtmMtDEcNz2j7ekrtHvOVR4iwwaD6o/FUJe6+Zq+HgcCsk3kj4uSQQR8weQ2QVj1o0Pk6PwYLohm206ZzNfubg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-	<script src="{{ asset('js/home.js') }}"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+
+    <script src="{{ asset('js/home.js') }}"></script>
     <script type="text/javascript">
         var fade_out = function() {
             $(".alert-block").hide(1000);
@@ -392,5 +445,27 @@
         };
     </script>
     <script src='https://cdn.jsdelivr.net/npm/botman-web-widget@0/build/js/widget.js'></script>
+    <script>
+        // $.ajaxSetup({
+        //     headers: {
+        //         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        //     }
+        // });
+        $( function() {
+            $.ajax({
+                method: "GET",
+                url: '{{url('/product-list')}}',
+                success: function(response){
+                    completeSearch(response);
+                }
+            })
+
+            function completeSearch(availableTags){
+                $( "#input-search" ).autocomplete({
+                    source: availableTags
+                });
+            }
+        } );
+    </script>
 </body>
 </html>

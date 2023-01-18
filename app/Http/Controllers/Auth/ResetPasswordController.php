@@ -39,6 +39,7 @@ class ResetPasswordController extends Controller
     {
         return [
             'password.required' => 'Vui lòng nhập mật khẩu',
+            'password.string' => 'Password phải là 1 chuỗi',
             'password.min' => 'Mật khẩu phải tối thiểu 8 ký tự',
             'password.confirmed' => 'Xác nhận mật khẩu không khớp với mật khẩu',
         ];

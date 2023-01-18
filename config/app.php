@@ -69,7 +69,7 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => 'Asia/Ho_Chi_Minh',
 
     /*
     |--------------------------------------------------------------------------
@@ -82,7 +82,7 @@ return [
     |
     */
 
-    'locale' => 'en',
+    'locale' => 'vn',
 
     /*
     |--------------------------------------------------------------------------
@@ -213,5 +213,6 @@ return [
         'Purifier' => Mews\Purifier\Facades\Purifier::class,
     ])->toArray(),
 
-    'url_image' => env('URL_IMAGE','https://localhost/ecommerce/public')
+    'url_image' => env('URL_IMAGE','https://localhost/ecommerce/public'),
+    'key_tiny' => "https://cdn.tiny.cloud/1/4r7wne3vt2vooka291s9beziyj4dij9bxso4ftvmg81k1t6t/tinymce/6/tinymce.min.js",
 ];
