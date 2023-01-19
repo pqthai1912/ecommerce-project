@@ -19,15 +19,15 @@ class BotManController extends Controller
         $botman->hears('{message}', function($bot, $message) {
             $bot->typesAndWaits(2);
             $message1 = Ontology::where('ask',[strtolower($message)])->first();
-            if($message == 'Xin chào' || $message == 'Hi' || $message == 'Hello'){
-                $bot->reply('Chào bạn. Bạn cần giúp gì không?');
+            if($message == 'Xin chào' || $message == 'Hi' || $message == 'Hello' || $message == 'Chào' || $message == 'xin chào' || $message == 'hi' || $message == 'hello' || $message == 'chào'){
+                $bot->reply('Xin chào bạn. Bạn cần giúp gì ạ?');
             }
             elseif ($message1) {
 //                dd($answer);
                 $reply = json_decode($message1->answer);
                 $bot->reply($reply[0]);
                 $bot->typesAndWaits(2);
-                $bot->reply('Bạn có thắc mắc gì nữa không?');
+                $bot->reply('Bạn có thắc mắc gì nữa không ạ?');
 //                $bot->ask('Bạn có thắc mắc gì nữa không?', function() {
 //                    $this->listen();
 //                });
