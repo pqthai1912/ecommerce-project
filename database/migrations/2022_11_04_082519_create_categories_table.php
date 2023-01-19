@@ -21,9 +21,7 @@ return new class extends Migration
             $table->longText('description');
             $table->tinyInteger('status')->default('0');
             $table->tinyInteger('popular')->default('0');
-            $table->string('meta_title');
-            $table->string('meta_description');
-            $table->string('meta_keywords');
+            $table->string('meta_title')->nullable();
             $table->timestamps();
         });
     }

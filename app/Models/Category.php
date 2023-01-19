@@ -22,8 +22,6 @@ class Category extends Model
         'status',
         'popular',
         'meta_title',
-        'meta_description',
-        'meta_keywords',
     ];
 
     public function products()
