@@ -407,7 +407,7 @@
             aboutText: 'Chatbot',
             title:'Hộp thoại trả lời tự động DT Chatbot',
             introMessage: 'Xin chào, Tôi là Ari Ecommerce! Quý khách cần giúp gì ạ?',
-            mainColor:'#ff00e3',
+            mainColor:'#ff6b6b',
             bubbleBackground:'#00b894',
             headerTextColor: '#fff',
             placeholderText: 'Nhập gì đó để hỏi...',

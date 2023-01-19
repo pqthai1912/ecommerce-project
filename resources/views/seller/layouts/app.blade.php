@@ -51,7 +51,7 @@
     <div class="sidebar" data-color="blue">
         <div class="logo">
             <a class="simple-text logo-mini">
-                <img class="avatar border-gray" src="{{url($product->seller->logo ?? 'img/giftbox.png')}}" alt="avatar">
+                <img class="avatar border-gray" src="{{(isset(Auth::user()->avatar)) ? (config('app.url_image'). 'storage/users-avatar/'. Auth::user()->avatar) : url('img/giftbox.png')}}" alt="avatar">
             </a>
             <span class="simple-text logo-normal">
             <a class="admin-home" href="#"><b title="Trang chủ">{{Auth::user()->profileSeller->name}}</b></a>&nbsp; &nbsp;
