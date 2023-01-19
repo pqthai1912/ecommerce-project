@@ -23,7 +23,7 @@
                 <div class="content">
                     <div class="card">
                         <div class="card-body">
-                            <a href="{{route('productSeller.index')}}" class="text-success"><i class="fa fa-solid fa-2x fa-angle-left"></i></a>
+                            
                             <form novalidate action="{{route('productSeller.store')}}" enctype="multipart/form-data"  method="POST">
                                 @csrf
                                 {{--Chia ra làm 3 part--}}
@@ -76,11 +76,12 @@
                                             <input type="text" class="form-control" id="meta_title" name="qty" placeholder="Số lượng" value="{{old('qty')}}" maxlength="9" >
                                         </div>
                                         <div class="form-group">
-                                            <label for="status">Trạng thái</label>
+                                            
                                             <input type="checkbox" name="status" {{old('status') ? 'checked':''}}>
-
-                                            <label for="trending">Xu hướng</label>
+                                            <label for="status">Trạng thái</label>
+                                            <br>
                                             <input type="checkbox" name="trending" {{old('trending') ? 'checked':''}}>
+                                            <label for="trending">Xu hướng</label>
                                         </div>
 {{--                                        <div class="form-group">--}}
 {{--                                            <label for="meta_keywords">Từ khóa tìm kiếm (vd: áo đẹp, giày xanh,...)</label>--}}
@@ -94,7 +95,7 @@
                                     <label><b>Màu sắc <span style="font-style: italic; color: red;">(* Nếu có)</span></b></label>
                                     <div class="row">
                                         @forelse($colors as $colorItem)
-                                            <div class="col-md-3">
+                                            <div class="col-md-1">
                                                 <div class="p-2 border mb-3">
                                                     <label>
                                                         <input type="checkbox" name="attribute[]" value="{{ $colorItem->id }}"/>
@@ -114,7 +115,7 @@
                                     <label><b>Kích cỡ <span style="font-style: italic; color: red;">(* Nếu có)</span> </b></label>
                                     <div class="row">
                                         @forelse($sizes as $sizeItem)
-                                            <div class="col-md-3">
+                                            <div class="col-md-1">
                                                 <div class="p-2 border mb-3">
                                                     <label>
                                                         <input type="checkbox" name="attribute[]" value="{{ $sizeItem->id }}"
@@ -130,7 +131,98 @@
                                         @endforelse
                                     </div>
                                 </div>
-                                <div class="form-group">
+
+                                <div class="row justify-content-md-center">
+                                    <div class="col-md col-sm col-xs">
+                                        <div class="form-group">
+                                            <label><b>Kích thước <span style="font-style: italic; color: red;">(* Nếu có)</span> </b><br>
+                                                <small>Kích thước sẽ tự động được thêm vào tên để dễ phân biệt</small>
+                                            </label>
+        
+                                            <div class="row">
+                                                <div class="col-md-3">
+                                                    <select name="dimension" class="input-select">
+                                                        <option value="">
+                                                            Chọn Kích thước
+                                                        </option>
+                                                        @forelse($dimensions as $dimensionItem)
+                                                            <option value="{{$dimensionItem->id}}" {{$dimensionItem->id == old('dimension') ? 'selected' : ''}}>
+                                                                {!! $dimensionItem->value !!}
+                                                            </option>
+                                                        @empty
+                                                            <option value="">
+                                                                Không có giá trị nào
+                                                            </option>
+                                                        @endforelse
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+        
+                                        <div class="form-group">
+                                            <label><b>Bộ nhớ <span style="font-style: italic; color: red;">(* Nếu có)</span> </b>
+                                                <br>
+                                                <small><b>Bộ nhớ</b> sẽ tự động được thêm vào tên để dễ phân biệt</small>
+                                            </label>
+                                            <div class="row">
+                                                <div class="col-md-3">
+                                                    <select name="memory" class="input-select">
+                                                        <option value="">
+                                                            Chọn Bộ nhớ
+                                                        </option>
+                                                        @forelse($memories as $memoryItem)
+                                                            <option value="{{$memoryItem->id}}" {{$memoryItem->id == old('memory') ? 'selected' : ''}}>
+                                                                {!! $memoryItem->value !!}
+                                                            </option>
+                                                        @empty
+                                                            <option value="">
+                                                                Không có giá trị nào
+                                                            </option>
+                                                        @endforelse
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div style="border-left: 1px solid rgb(114, 114, 114); height: 220px;">
+                                    </div>
+                                    <div class="col-md col-sm col-xs">
+                                        <div class="form-group">
+                                            <label><b>Thể tích/trọng lượng/diện tích <span style="font-style: italic; color: red;">(* Nếu có)</span></b>
+                                                <br>
+                                                <small><b>Thể tích/trọng lượng/diện tích</b> sẽ tự động được thêm vào tên để dễ phân biệt</small>
+                                            </label>
+                                            <div class="row">
+                                                <div class="col-md-3">
+                                                    <select name="volume" class="input-select">
+                                                        <option value="">
+                                                            Chọn Thể tích/trọng lượng/diện tích
+                                                        </option>
+                                                        @forelse($volumes as $volumeItem)
+                                                            <option value="{{$volumeItem->id}}" {{$volumeItem->id == old('volume') ? 'selected' : ''}}>
+                                                                {!! $volumeItem->value !!}
+                                                            </option>
+                                                        @empty
+                                                            <option value="">
+                                                                Không có giá trị nào
+                                                            </option>
+                                                        @endforelse
+                                                    </select>
+                                                </div>
+        
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label><b>Thuộc tính khác <span style="font-style: italic; color: red;">(* Nếu có)</span></b></label><br>
+                                            <small>Mỗi sản phẩm chỉ được nhập một "Thuộc tính khác", thuộc tính này sẽ được hiển thị trực tiếp trong "Tiêu đề hiển thị".</small><br>
+                                            <input name="other_attribute" type="text" class="form-control" value="" placeholder="Thuộc tính khác"
+                                                   value="{{old('other_attribute')}}">
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                                {{-- <div class="form-group">
                                     <label><b>Kích thước <span style="font-style: italic; color: red;">(* Nếu có)</span> </b><br>
                                         <small>Kích thước sẽ tự động được thêm vào tên để dễ phân biệt</small>
                                     </label>
@@ -154,6 +246,7 @@
                                         </div>
                                     </div>
                                 </div>
+
                                 <div class="form-group">
                                     <label><b>Bộ nhớ <span style="font-style: italic; color: red;">(* Nếu có)</span> </b>
                                         <br>
@@ -178,6 +271,7 @@
                                         </div>
                                     </div>
                                 </div>
+
                                 <div class="form-group">
                                     <label><b>Thể tích/trọng lượng/diện tích <span style="font-style: italic; color: red;">(* Nếu có)</span></b>
                                         <br>
@@ -208,7 +302,9 @@
                                     <small>Mỗi sản phẩm chỉ được nhập một "Thuộc tính khác", thuộc tính này sẽ được hiển thị trực tiếp trong "Tiêu đề hiển thị".</small><br>
                                     <input name="other_attribute" type="text" class="form-control" value="" placeholder="Thuộc tính khác"
                                            value="{{old('other_attribute')}}">
-                                </div>
+                                </div> --}}
+
+
                                 {{--2. Mô tả chi tiết--}}
                                 <div class="mb-3">
                                     <label class="form-label"><b>Hình ảnh</b></label>

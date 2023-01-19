@@ -24,7 +24,18 @@
                             <span class="navbar-toggler-bar bar3"></span>
                         </button>
                     </div>
-                    <a class="navbar-brand" href="#pablo">Chỉnh sửa sản phẩm</a>
+                    <a class="navbar-brand" href="#pablo" style="font-size: 17px;"><i class="fa fa-home fa-lg" aria-hidden="true"></i></a>
+                    
+                    <ul class="nav navbar-nav" id="notify-menu">
+                        <!-- Messages: style can be found in dropdown.less-->
+                        <li class="dropdown messages-menu">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" style="font-size: 17px;">
+                                <i class="fa fa-comments-o fa-lg" aria-hidden="true"></i>
+                                <span class="label label-success label-float">4</span>
+                            </a>
+                            
+                        </li>
+                    </ul>
 
                     <ul class="nav navbar-nav" id="notify-menu">
                         <!-- Messages: style can be found in dropdown.less-->
@@ -136,7 +147,7 @@
         <div class="content">
             <div class="card">
                 <div class="card-body">
-                    <a href="{{route('productSeller.index')}}" class="text-success"><i class="fa fa-solid fa-2x fa-angle-left"></i></a>
+                    <a href="{{route('productSeller.index')}}" class="text-primary"><i class="fa fa-solid fa-2x fa-angle-left"></i></a>
                     <form novalidate action="{{route('productSeller.update',$product->id)}}" enctype="multipart/form-data"  method="POST">
                         @csrf
                         @method('PUT')

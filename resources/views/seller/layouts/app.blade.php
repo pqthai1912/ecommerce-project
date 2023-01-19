@@ -69,7 +69,7 @@
                 <li class="tab" id="tab-1">
                     <a href="{{ route('sellerHome') }}">
                         <i class="fa fa-dashboard"></i>
-                        <p>Dashboard</p>
+                        <p>Thống kê</p>
                     </a>
                 </li>
                 <li class="tab" id="tab-2">
