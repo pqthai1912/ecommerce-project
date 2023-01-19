@@ -11,13 +11,41 @@
 @endpush
 
 @section('content')
+    <nav class="navbar navbar-expand-lg navbar-transparent  bg-primary  navbar-absolute">
+            <div class="container-fluid">
+                <div class="navbar-wrapper">
+                    <div class="navbar-toggle">
+                        <button type="button" class="navbar-toggler">
+                            <span class="navbar-toggler-bar bar1"></span>
+                            <span class="navbar-toggler-bar bar2"></span>
+                            <span class="navbar-toggler-bar bar3"></span>
+                        </button>
+                    </div>
+                    <a class="navbar-brand" href="#pablo" style="font-size: 17px;"><i class="fa fa-home fa-lg" aria-hidden="true"></i></a>
+                    
+                    <ul class="nav navbar-nav" id="notify-menu">
+                        <!-- Messages: style can be found in dropdown.less-->
+                        <li class="dropdown messages-menu">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" style="font-size: 17px;">
+                                <i class="fa fa-comments-o fa-lg" aria-hidden="true"></i>
+                                <span class="label label-success label-float">4</span>
+                            </a>
+                            
+                        </li>
+                    </ul>
+                </div>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation"
+                        aria-controls="navigation-index" aria-expanded="false" aria-label="Toggle navigation">
+                </button>
+            </div>
+        </nav>
     <div class="main-panel" id="main-panel">
         <div class="panel-header panel-header-sm">
         </div>
 
         <div class="content">
             <div class="card">
-                <a href="{{route('productSeller.index')}}" class="text-success "><i class="fa fa-solid fa-2x fa-angle-left mb-3"></i></a>
+                <a href="{{route('productSeller.index')}}" class="text-primary"><i class="fa fa-solid fa-2x fa-angle-left mb-3"></i></a>
 
                 <div class="container-fluid ">
                     <div class="wrapper row">
@@ -146,7 +174,7 @@
                 </div>
             </div>
         </div>
-<<<<<<< HEAD
+
     </div>
 </div>
 <script>

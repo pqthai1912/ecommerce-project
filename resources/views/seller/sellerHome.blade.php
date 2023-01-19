@@ -22,11 +22,15 @@
                             <span class="navbar-toggler-bar bar3"></span>
                         </button>
                     </div>
-                    <a class="navbar-brand" href="#pablo">Dashboard</a>
-
+                    <a class="navbar-brand" href="#pablo" style="font-size: 17px;"><i class="fa fa-home fa-lg" aria-hidden="true"></i></a>
+                    
                     <ul class="nav navbar-nav" id="notify-menu">
                         <!-- Messages: style can be found in dropdown.less-->
                         <li class="dropdown messages-menu">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <i class="fa fa-envelope-o fa-lg"></i>
+                                <span class="label label-success label-float">4</span>
+                            </a>
                             <a href="{{url('/chatify')}}">
                                 <i class="fa fa-envelope-o fa-lg"></i>
                                     @if($wait_mess = \App\Models\ChMessage::where(['to_id'=>Auth::user()->id, 'seen'=> '0'])->count())
@@ -37,94 +41,91 @@
                                         @endif
                                     @endif
                             </a>
-{{--                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">--}}
-{{--                                <i class="fa fa-envelope-o fa-lg"></i>--}}
-{{--                                <span class="label label-success label-float">4</span>--}}
-{{--                            </a>--}}
-{{--                            <ul class="dropdown-menu">--}}
-{{--                                <li class="header">You have 4 messages</li>--}}
-{{--                                <li>--}}
-{{--                                    <!-- inner menu: contains the actual data -->--}}
-{{--                                    <ul class="menu">--}}
-{{--                                        <li><!-- start message -->--}}
-{{--                                            <a href="#" class="lineMessage">--}}
-{{--                                                <div class="pull-left">--}}
-{{--                                                    <img src="./img/user2-160x160.jpg" class="img-circle"--}}
-{{--                                                         alt="User Image">--}}
-{{--                                                </div>--}}
-{{--                                                <h4>--}}
-{{--                                                    Support Team--}}
-{{--                                                    <small><i class="fa fa-clock-o"></i> 5 mins</small>--}}
-{{--                                                </h4>--}}
-{{--                                                <p>Why not buy a new awesome theme?</p>--}}
-{{--                                            </a>--}}
-{{--                                        </li>--}}
-{{--                                        <!-- end message -->--}}
-{{--                                        <li>--}}
-{{--                                            <a href="#" class="lineMessage">--}}
-{{--                                                <div class="pull-left">--}}
-{{--                                                    <img src="./img/user3-128x128.jpg" class="img-circle"--}}
-{{--                                                         alt="User Image">--}}
-{{--                                                </div>--}}
-{{--                                                <h4>--}}
-{{--                                                    AdminLTE Team--}}
-{{--                                                    <small><i class="fa fa-clock-o"></i> 2 hours</small>--}}
-{{--                                                </h4>--}}
-{{--                                                <p>Why not buy a new awesome theme?</p>--}}
-{{--                                            </a>--}}
-{{--                                        </li>--}}
-{{--                                        <li>--}}
-{{--                                            <a href="#" class="lineMessage">--}}
-{{--                                                <div class="pull-left">--}}
-{{--                                                    <img src="./img/user4-128x128.jpg" class="img-circle"--}}
-{{--                                                         alt="User Image">--}}
-{{--                                                </div>--}}
-{{--                                                <h4>--}}
-{{--                                                    Developers--}}
-{{--                                                    <small><i class="fa fa-clock-o"></i> Today</small>--}}
-{{--                                                </h4>--}}
-{{--                                                <p>Why not buy a new awesome theme?</p>--}}
-{{--                                            </a>--}}
-{{--                                        </li>--}}
-{{--                                        <li>--}}
-{{--                                            <a href="#" class="lineMessage">--}}
-{{--                                                <div class="pull-left">--}}
-{{--                                                    <img src="./img/user4-128x128.jpg" class="img-circle"--}}
-{{--                                                         alt="User Image">--}}
-{{--                                                </div>--}}
-{{--                                                <h4>--}}
-{{--                                                    Developers--}}
-{{--                                                    <small><i class="fa fa-clock-o"></i> Today</small>--}}
-{{--                                                </h4>--}}
-{{--                                                <p>Why not buy a new awesome theme?</p>--}}
-{{--                                            </a>--}}
-{{--                                        </li>--}}
-{{--                                    </ul>--}}
-{{--                                </li>--}}
-{{--                                <li class="SeeAll footer"><a href="#">See All Messages</a></li>--}}
-{{--                            </ul>--}}
+
+                            <ul class="dropdown-menu">
+                                <li class="header">You have 4 messages</li>
+                                <li>
+                                    <!-- inner menu: contains the actual data -->
+                                    <ul class="menu">
+                                        <li><!-- start message -->
+                                            <a href="#" class="lineMessage">
+                                                <div class="pull-left">
+                                                    <img src="./img/user2-160x160.jpg" class="img-circle"
+                                                         alt="User Image">
+                                                </div>
+                                                <h4>
+                                                    Support Team
+                                                    <small><i class="fa fa-clock-o"></i> 5 mins</small>
+                                                </h4>
+                                                <p>Why not buy a new awesome theme?</p>
+                                            </a>
+                                        </li>
+                                        <!-- end message -->
+                                        <li>
+                                            <a href="#" class="lineMessage">
+                                                <div class="pull-left">
+                                                    <img src="./img/user3-128x128.jpg" class="img-circle"
+                                                         alt="User Image">
+                                                </div>
+                                                <h4>
+                                                    AdminLTE Team
+                                                    <small><i class="fa fa-clock-o"></i> 2 hours</small>
+                                                </h4>
+                                                <p>Why not buy a new awesome theme?</p>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#" class="lineMessage">
+                                                <div class="pull-left">
+                                                    <img src="./img/user4-128x128.jpg" class="img-circle"
+                                                         alt="User Image">
+                                                </div>
+                                                <h4>
+                                                    Developers
+                                                    <small><i class="fa fa-clock-o"></i> Today</small>
+                                                </h4>
+                                                <p>Why not buy a new awesome theme?</p>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#" class="lineMessage">
+                                                <div class="pull-left">
+                                                    <img src="./img/user4-128x128.jpg" class="img-circle"
+                                                         alt="User Image">
+                                                </div>
+                                                <h4>
+                                                    Developers
+                                                    <small><i class="fa fa-clock-o"></i> Today</small>
+                                                </h4>
+                                                <p>Why not buy a new awesome theme?</p>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="SeeAll footer"><a href="#">See All Messages</a></li>
+                            </ul>
                         </li>
                         <!-- Notifications: style can be found in dropdown.less -->
-{{--                        <li class="dropdown notifications-menu">--}}
-{{--                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">--}}
-{{--                                <i class="fa fa-bell-o fa-lg"></i>--}}
-{{--                                <span class="label label-warning">9</span>--}}
-{{--                            </a>--}}
-{{--                            <ul class="dropdown-menu">--}}
-{{--                                <li class="header">You have 10 notifications</li>--}}
-{{--                                <li>--}}
-{{--                                    <!-- inner menu: contains the actual data -->--}}
-{{--                                    <ul class="menu">--}}
-{{--                                        <li>--}}
-{{--                                            <a href="#" class="lineMessage">--}}
-{{--                                                <i class="fa fa-users text-aqua"></i> 5 new members joined today--}}
-{{--                                            </a>--}}
-{{--                                        </li>--}}
-{{--                                    </ul>--}}
-{{--                                </li>--}}
-{{--                                <li class="SeeAll footer"><a href="#">View all</a></li>--}}
-{{--                            </ul>--}}
-{{--                        </li>--}}
+                        <li class="dropdown notifications-menu">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <i class="fa fa-bell-o fa-lg"></i>
+                                <span class="label label-warning">9</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="header">You have 10 notifications</li>
+                                <li>
+                                    <!-- inner menu: contains the actual data -->
+                                    <ul class="menu">
+                                        <li>
+                                            <a href="#" class="lineMessage">
+                                                <i class="fa fa-users text-aqua"></i> 5 new members joined today
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="SeeAll footer"><a href="#">View all</a></li>
+                            </ul>
+                        </li>
                     </ul>
 
                 </div>
@@ -148,7 +149,7 @@
                             <table width="68%" border="0" align="center" cellpadding="0" cellspacing="6" class="float-left">
                                     <tr>
 
-                                        <td>
+                                        <td style="padding-right: 9px;">
                                             Từ ngày: <br><small>(mm/dd/yyyy)</small>
                                         </td>
                                         <td>
@@ -156,19 +157,19 @@
                                                    value="{{Session::get('start_date') ?? '' }}"/>
 
                                         </td>
-                                        <td>
-                                            &nbsp;
+                                        <td style="margin-right: 10px;">
+                                            &nbsp; &nbsp; &nbsp; &nbsp;
                                         </td>
-                                        <td>
+                                        <td style="padding-right: 9px;">
                                             Đến ngày: <br><small>(mm/dd/yyyy)</small>
                                         </td>
-                                        <td>
+                                        <td style="padding-right: 9px;">
                                             <input type="text" name="end_date" id="end_date" class="filter-textfields" placeholder="Đến ngày"
                                                    value="{{Session::get('end_date') ?? '' }}"/>
                                         </td>
                                         <td>
-                                            <button class="btn btn-primary">Áp dụng</button>
-                                            <a type="button" href="{{route('clearStatistic')}}" class="btn btn-danger">Xóa lọc</a>
+                                            <button class="btn btn-success" style="font-size: 13px; padding: 9px; margin-bottom: 0px;"><b>Áp dụng</b></button>
+                                            <a type="button" href="{{route('clearStatistic')}}" class="btn btn-danger" style="font-size: 13px; padding: 9px;"><b>Xóa lọc</b></a>
                                         </td>
                                     </tr>
                                 </table>
@@ -183,7 +184,7 @@
                             <div class="table-responsive">
                                 <table class="table table-bordered data-table" width="99%">
                                     <thead class="text-primary">
-                                    <th><b>#</b></th>
+                                    <th><b>STT</b></th>
                                     <th><b>Thời gian</b></th>
                                     <th><b>Doanh thu</b></th>
                                     <th><b>Tổng hóa đơn</b></th>

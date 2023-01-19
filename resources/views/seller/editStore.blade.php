@@ -18,7 +18,18 @@
             <span class="navbar-toggler-bar bar3"></span>
           </button>
         </div>
-        <a class="navbar-brand" href="#pablo">Hồ sơ nhà bán</a>
+        <a class="navbar-brand" href="#pablo" style="font-size: 17px;"><i class="fa fa-home fa-lg" aria-hidden="true"></i></a>
+                    
+        <ul class="nav navbar-nav" id="notify-menu">
+            <!-- Messages: style can be found in dropdown.less-->
+            <li class="dropdown messages-menu">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown" style="font-size: 17px;">
+                    <i class="fa fa-comments-o fa-lg" aria-hidden="true"></i>
+                    <span class="label label-success label-float">4</span>
+                </a>
+                
+            </li>
+        </ul>
       </div>
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation" aria-controls="navigation-index" aria-expanded="false" aria-label="Toggle navigation">
       </button>
