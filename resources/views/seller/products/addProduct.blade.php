@@ -26,7 +26,7 @@
                             
                             <form novalidate action="{{route('productSeller.store')}}" enctype="multipart/form-data"  method="POST">
                                 @csrf
-                                {{--Chia ra làm 3 part--}}
+                                {{--Chia ra làm 2 part--}}
                                 {{--1. Thông tin chung--}}
                                 @include('flash-message')
                                 <div class="row justify-content-md-center">
@@ -83,6 +83,7 @@
                                                 <input type="checkbox" name="status" checked>
                                             @endif
                                             <label for="status">Trạng thái</label>
+                                            <br>
                                             
                                             <input type="checkbox" name="trending" {{old('trending') ? 'checked':''}}>
                                             <label for="trending">Xu hướng</label>
@@ -99,7 +100,7 @@
                                     <label><b>Màu sắc <span style="font-style: italic; color: red;">(* Nếu có)</span></b></label>
                                     <div class="row">
                                         @forelse($colors as $colorItem)
-                                            <div class="col-md-1">
+                                            <div class="col-md-1 text-center">
                                                 <div class="p-2 border mb-3">
                                                     <label>
                                                         <input type="checkbox" name="attribute[]" value="{{ $colorItem->id }}"/>

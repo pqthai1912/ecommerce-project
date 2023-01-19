@@ -56,8 +56,7 @@
 
                 <div class="container-fluid ">
                     <div class="wrapper row">
-                        <div class="preview col-md-6">
-
+                        <div class="preview col-md-6" style="padding-left: 5rem;">
                             <div class="preview-pic tab-content" >
                                 @if($product->productImages)
                                     @forelse($product->productImages as $image)
@@ -93,12 +92,12 @@
                         <div class="details col-md-6">
                             <h3 class="product-title">{!! $product->tittle !!}</h3>
 
-                            <a href="#" class="text-danger mb-3">{{$product->category->name ?? ''}} </a>
-                            <h4 class="">
-                                Giá bán: <strong style="color: #DA4FD1;">{{number_format($product->selling_price, 0, '', '.'). 'đ'}}</strong>&nbsp;&nbsp;&nbsp;
+                            <a class="text-info"><b>{{$product->category->name ?? ''}}</b></a>
+                            <h5 style="margin-top: 20px;">
+                                Giá bán: <strong style="color: rgb(234, 59, 118)">{{number_format($product->selling_price, 0, '', '.'). 'đ'}}</strong>&nbsp;
                                 <del style="color: #6c757d;">{{number_format($product->original_price, 0, '', '.'). 'đ'}}</del>
-                            </h4>
-                            <p>Số lượng sản phẩm: {{$product->qty}}</p>
+                            </h5>
+                            <h5>Số lượng sản phẩm:<b> {{$product->qty}}</b></h5>
                             @if(in_array('color',$attributes_name))
                                 <h5 id="color">Màu sắc:
                                     @forelse($colors as $colorItem)
@@ -165,13 +164,13 @@
                             @endif
 
                             <div>
-                                <a href="{{route('productSeller.index')}}/{{$product->id}}/edit" class="add-to-cart btn btn-primary" type="button">Cập nhật</a>
+                                <a href="{{route('productSeller.index')}}/{{$product->id}}/edit" class="add-to-cart btn btn-primary" type="button"><b>Cập nhật</b></a>
                                 {{--                        <a class="like btn btn-danger" type="button"><span class="fa fa-trash"></span></a>--}}
                             </div>
                         </div>
-                        <div class="d-block">
-                            <h2>Thông tin chi tiết sản phẩm</h2>
-                            <p>Thương hiệu: {{$product->brand}}</p>
+                        <div class="d-block" style="margin-top: 40px; padding-left: 5rem;">
+                            <h3 class="text-info text-uppercase"  style="margin-bottom: 15px;">Thông tin chi tiết sản phẩm</h3>
+                            <p>Thương hiệu: <b>{{$product->brand}}</b></p>
                             {!! $product->description !!}
 
                             {{--Từ khóa tìm kiếm--}}

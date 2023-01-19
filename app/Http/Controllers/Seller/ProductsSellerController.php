@@ -39,7 +39,7 @@ class ProductsSellerController extends Controller
                     return $row->category->name;
                 })
                 ->addColumn('price', function($row){
-                    return number_format($row->selling_price, 0, '', '.').'đ';
+                    return '<b class="text-danger">'.number_format($row->selling_price, 0, '', '.').'đ'.'</b>';
                 })
                 ->addColumn('action', function($row){
                     $btn =  '<a href="'.route('productSeller.index').'/' . $row->id.'" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="View" class="view btn btn-info btn-sm viewProduct" style="margin-right: 8px; border-radius: 15px;"><i class="fa fa-eye" aria-hidden="true"></i><b> Xem</b></a>'; //dùng id này để sửa

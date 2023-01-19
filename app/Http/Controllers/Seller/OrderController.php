@@ -34,7 +34,7 @@ class OrderController extends Controller
 
             return Datatables::of($data)
                 ->addColumn('DT_RowIndex', function($row){
-                    return '#'.$row->bill_id;
+                    return '<span style="color: #40739e">'.'#'.$row->bill_id.'</span>';
                 })
                 ->addColumn('name_product', function($row){
                     // tim cac san pham thuoc order id (da dc loc o tren)
@@ -44,8 +44,8 @@ class OrderController extends Controller
                         if($order_product->products->seller_id == Auth::user()->profileSeller->id){
                             $title .= '<li>'.$order_product->products->tittle. ' <b>x</b> ' . $order_product->qty . '&nbsp;&nbsp;&nbsp;';
                             if($order_product->process_status < 3)
-                                $title .= ' <a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$order_product->id.
-                                    '" data-original-title="Delete" class="btn btn-danger btn-sm deleteCategory">Hủy</a>';
+                                $title .= ' <a href="javascript:void(0)" data-toggle="tooltip" data-id="'.$order_product->id.
+                                    '" data-original-title="Delete" class="btn btn-danger btn-sm deleteCategory" style="border-radius: 15px; margin-bottom: 5px;"><i class="fa fa-trash" aria-hidden="true"></i> Hủy</a>';
                             $title .= '</li>';
                         }
                     }
@@ -62,7 +62,8 @@ class OrderController extends Controller
                             $sum += $order_product->products->selling_price * $order_product->qty ;
                         }
                     }
-                    return  number_format($sum, 0, '', '.'). 'đ';
+                    return  '<b class="text-danger">'.number_format($sum, 0, '', '.'). 'đ'.'</b>';
+                    
                 })
                 ->addColumn('name_client', function($row){
                     return $row->name;
@@ -91,7 +92,7 @@ class OrderController extends Controller
                                     break;
                                 }
                             }
-                            $title .= '<li>'.$status.'</li>';
+                            $title .= '<li style="margin-bottom: 9px;"> <span class="text-white" style="margin-right: 8px; border-radius: 15px; padding: 5px; background-color: #8854d0; font-size: 13px;">'.$status.'</span></li>';
                         }
                     }
 
@@ -103,7 +104,7 @@ class OrderController extends Controller
 //                    if (!$row->profileSeller->approved)
 //                        return  '<a href="'.route('seller.index').'/' . $row->profileSeller->id.'" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="View" class="view btn btn-danger btn-sm viewProduct">Xem để duyệt</a>'; //dùng id này để sửa
 
-                    $btn = '<a href="'.route('order.show',$row->bill_id).'" data-toggle="tooltip"  data-id="'.$row->bill_id.'" data-original-title="View" class="view btn btn-primary btn-sm viewProduct">Xem</a>'; //dùng id này để sửa
+                    $btn = '<a href="'.route('order.show',$row->bill_id).'" data-toggle="tooltip"  data-id="'.$row->bill_id.'" data-original-title="View" class="view btn btn-success btn-sm viewProduct" style="margin-right: 8px; border-radius: 15px;"><i class="fa fa-eye" aria-hidden="true"></i><b> Xem</b></a>'; //dùng id này để sửa
 
                     return  $btn;
 

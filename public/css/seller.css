@@ -2410,7 +2410,7 @@ a.text-primary:hover {
 .text-info,
 a.text-info:focus,
 a.text-info:hover {
-  color: #228B22 !important;
+  color: #487eb0 !important;
 }
 
 .text-success,
@@ -4429,10 +4429,10 @@ Created using IcoMoon - icomoon.io
 .off-canvas-sidebar .logo a.logo-mini {
   opacity: 1;
   float: left;
-  width: 34px;
+  width: 38px;
   text-align: center;
-  margin-left: 10px;
-  margin-right: 12px;
+  margin-left: 8px;
+  margin-right: 9px;
 }
 
 .sidebar .logo a.logo-normal,
