@@ -18,7 +18,7 @@ return new class extends Migration
             $table->unsignedBigInteger('order_id');
             $table->unsignedBigInteger('product_id');
             $table->integer('qty');
-            $table->json('chosen_attribute');
+            $table->json('chosen_attribute')->nullable();
             $table->tinyInteger('process_status')->default('0');
             $table->timestamps();
 

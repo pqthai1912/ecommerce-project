@@ -25,7 +25,6 @@ return new class extends Migration
             $table->string('address'); //nơi bán hàng
             $table->string('phone');
             $table->boolean('approved')->default(0)->nullable();
-            //cần 1 cột id_ví, nữa bổ sung sau
             $table->timestamps();
 
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');

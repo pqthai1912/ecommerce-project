@@ -93,8 +93,6 @@ class CategoriesController extends Controller
                     'status' => $request->input('status') ? '1' : '0',
                     'popular' => $request->input('popular') ? '1' : '0',
                     'meta_title' => $request->input('meta_title'),
-//                    'meta_description' => '', //$request->input('meta_description')
-//                    'meta_keywords' => '', //$request->input('meta_keywords')
             ];
 
         // kiểm tra có ảnh?
