@@ -156,8 +156,12 @@
                                             Chọn Kích thước
                                         </option>
                                         @forelse($dimensions as $dimensionItem)
-                                            @if($dimensionItem)
+                                            @if($attributes)
                                                 <option value="{{$dimensionItem->id}}" {{in_array($dimensionItem->id,$attributes) ? 'selected' : ''}}>
+                                                    {!! $dimensionItem->value !!}
+                                                </option>
+                                            @else
+                                                <option value="{{$dimensionItem->id}}">
                                                     {!! $dimensionItem->value !!}
                                                 </option>
                                             @endif
@@ -186,6 +190,10 @@
                                                 <option value="{{$memoryItem->id}}" {{in_array($memoryItem->id,$attributes) ? 'selected' : ''}}>
                                                     {!! $memoryItem->value !!}
                                                 </option>
+                                            @else
+                                                <option value="{{$memoryItem->id}}">
+                                                    {!! $memoryItem->value !!}
+                                                </option>
                                             @endif
                                         @empty
                                             <option value="">
@@ -210,6 +218,10 @@
                                         @forelse($volumes as $volumeItem)
                                             @if($attributes)
                                                 <option value="{{$volumeItem->id}}" {{in_array($volumeItem->id,$attributes) ? 'selected' : ''}}>
+                                                    {!! $volumeItem->value !!}
+                                                </option>
+                                            @else
+                                                <option value="{{$volumeItem->id}}">
                                                     {!! $volumeItem->value !!}
                                                 </option>
                                             @endif

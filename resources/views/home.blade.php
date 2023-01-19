@@ -28,7 +28,7 @@
                         <!-- tab -->
                         <div id="tab2" class="tab-pane fade in active">
                             <div class="products-slick" data-nav="#slick-nav-1">
-                                @forelse($products->take(10)->sortByDesc('created_at') as $product)
+                                @forelse($product_arrivals as $product)
                                     <!-- product -->
                                     <div class="product">
                                         <div class="product-img">
@@ -152,10 +152,11 @@
                                             @else
                                                 <img src="{{url('/img/giftbox.png')}}" alt="">
                                             @endif
-                                            <div class="product-label">
-                                                {{--                                                <span class="sale">-30%</span>--}}
-                                                <span class="new">NEW</span>
-                                            </div>
+                                            @if ($product->created_at >= date('Y-m-d', strtotime(config('app.new_arrival'))) )
+                                                <div class="product-label">
+                                                    <span class="new">NEW</span>
+                                                </div>
+                                            @endif
                                         </div>
                                         <div class="product-body">
                                             <p class="product-category">{{$product->category->name}}</p>

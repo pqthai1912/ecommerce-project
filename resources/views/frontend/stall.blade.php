@@ -54,17 +54,6 @@
             <div class="container">
                 <!-- row -->
                 <div class="row">
-                    <!-- section title -->
-{{--                    <div class="col-md-12">--}}
-{{--                        <div class="section-title">--}}
-{{--                            <h4 class="title">TẤT CẢ SẢN PHẨM</h4>--}}
-{{--                            <ul class="section-tab-nav tab-nav">--}}
-{{--                                <div id="slick-nav-2" class="products-slick-nav"></div>--}}
-{{--                            </ul>--}}
-{{--                        </div>--}}
-{{--                    </div>--}}
-                    <!-- /section title -->
-
                     <!-- Products tab & slick -->
 {{--                    <div class="col-md-12">--}}
 {{--                        <div class="row">--}}

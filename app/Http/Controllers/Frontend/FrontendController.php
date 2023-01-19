@@ -55,10 +55,14 @@ class FrontendController extends Controller
                 $rating_paginate = Rating::where('product_id', $product->id)->orderBy('created_at', 'desc')->paginate(10);
 
                 // relate product by the loai
-                $related_product = Product::where('category_id',$product->category_id)->get();
+                $related_product = Product::where('category_id',$product->category_id)
+                            ->where('id', '<>', $product->id)
+                            ->get();
 
                 // relate product by seller
-                $related_product_seller = Product::where('seller_id',$product->seller_id)->get();
+                $related_product_seller = Product::where('seller_id',$product->seller_id)
+                            ->where('id', '<>', $product->id)
+                            ->get();
 
                 return view('frontend.detailProduct',compact('product','attributes_name',
                     'attributes','ratings','rating_value', 'user_rating', 'rating_sum_1star', 'rating_sum_2star',
@@ -120,7 +124,12 @@ class FrontendController extends Controller
                 else
                     $html .=  '<img src="'.url('/img/giftbox.png').'" alt="">';
 
-                $html .= '<div class="product-label"><span class="new">NEW</span></div></div><div class="product-body">';
+//                $html .= '<div class="product-label"><span class="new">NEW</span></div></div><div class="product-body">';
+                if ($product->created_at >= date('Y-m-d', strtotime(config('app.new_arrival'))) ){
+                    $html .= '<div class="product-label"><span class="new">NEW</span></div>';
+                }
+
+                $html .= '</div><div class="product-body">';
                 $html .= '<p class="product-category">'.$product->category->name.'</p>';
                 $html .= '<h3 class="product-name"><a href="'.url('/category/'.$product->category->slug.'/'.$product->id).'">'.$product->name.'</a></h3>';
                 $html .= '<div class="product-rating">';

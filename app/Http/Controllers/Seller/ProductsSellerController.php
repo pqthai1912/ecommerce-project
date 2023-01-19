@@ -235,7 +235,7 @@ class ProductsSellerController extends Controller
      * @param  \App\Models\Product  $product
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function update(Request $request, int $product_id)
+    public function update(Request $request, $product_id)
     {
 //        $product = Category::findOrFail($request->input('category_id'))->products()->where('id',$product_id)->first();
 //            if($request->input('colors')){
@@ -308,8 +308,7 @@ class ProductsSellerController extends Controller
         elseif ($attributes_radio)
             $attributes_arr = $attributes_radio;
 
-        $product = Category::findOrFail($request->input('category_id'))
-            ->products()->where('id',$product_id)->first();
+        $product = Product::where('id',$product_id);
         if($product){
             $product->update([
                 'category_id'=> $request->input('category_id'), // phải giống vs select?

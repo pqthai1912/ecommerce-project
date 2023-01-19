@@ -155,21 +155,6 @@
                             <div class="header-search ">
                                 <form id="search-form" method="Post" action="{{route('searchPost')}}">
                                     @csrf
-{{--                                    <select class="input-select">--}}
-{{--                                        <option value="0">Danh mục</option>--}}
-{{--                                        @foreach($categories as $category)--}}
-{{--                                            <option value="{{$category->id}}">{{$category->name}}</option>--}}
-{{--                                        @endforeach--}}
-{{--                                        <!-- <option value="4">Nhà cửa</option>--}}
-{{--                                        <option value="5">Mẹ và bé</option>--}}
-{{--                                        <option value="6">Bách hóa</option>--}}
-{{--                                        <option value="7">Sức khỏe</option>--}}
-{{--                                        <option value="8">Làm đẹp</option>--}}
-{{--                                        <option value="9">Thể thao</option>--}}
-{{--                                        <option value="10">Phụ kiện</option>--}}
-{{--                                        <option value="11">Sách</option>--}}
-{{--                                        <option value="12">Truyện</option>-->--}}
-{{--                                    </select>--}}
                                     <input class="form-control" id="input-search" name="product_name"
                                            placeholder="Nhập gì đó để tìm kiếm.." style="width: 100%;">
                                     <button type="submit">Search</button>
@@ -181,15 +166,6 @@
                         <!-- ACCOUNT -->
                         <div class="col-md-12 col-lg-3" style="padding-left: 0px; padding-right: 0px;">
                             <div class="header-ctn" style="padding-top: 20px;">
-                                <!-- Wishlist -->
-{{--                                <div>--}}
-{{--                                    <a href="#">--}}
-{{--                                        <i class="fa fa-users"></i>--}}
-{{--                                        <span>My Account</span>--}}
-{{--                                        <div class="qty">2</div>--}}
-{{--                                    </a>--}}
-{{--                                </div>--}}
-                                <!-- /Wishlist -->
                                 @guest
                                     <ul class="header-links pull-left">
                                     <!-- Authentication Links -->
@@ -288,15 +264,6 @@
                 <!-- responsive-nav -->
                 <div id="responsive-nav">
                     <!-- NAV -->
-                    <!-- <option value="4">Nhà cửa</option>
-                                        <option value="5">Mẹ và bé</option>
-                                        <option value="6">Bách hóa</option>
-                                        <option value="7">Sức khỏe</option>
-                                        <option value="8">Làm đẹp</option>
-                                        <option value="9">Thể thao</option>
-                                        <option value="10">Phụ kiện</option>
-                                        <option value="11">Sách</option>
-                                        <option value="12">Truyện</option>-->
                     <ul class="main-nav nav navbar-nav">
                         <li class=""><a href="{{route('home')}}">Trang chủ</a></li>
 {{--                        <li><a href="#">Hot Deals</a></li>--}}
@@ -328,25 +295,23 @@
                     <div class="row">
                         <div class="col-md-3 col-xs-6">
                             <div class="footer">
-                                <h3 class="footer-title">About Us</h3>
+                                <h3 class="footer-title">Về chúng tôi</h3>
                                 <p>Dự án CNTT2 của nhóm 2 sinh viên năm 4 HK1 2022</p>
                                 <ul class="footer-links">
-                                    <li><a href="#"><i class="fa fa-map-marker"></i>TDTU</a></li>
-                                    <li><a href="#"><i class="fa fa-phone"></i>51900053-51900214</a></li>
-                                    <li><a href="#"><i class="fa fa-envelope-o"></i>admin@gmail.com</a></li>
+                                    <li><a><i class="fa fa-map-marker"></i>TDTU</a></li>
+                                    <li><a><i class="fa fa-phone"></i>51900053-51900214</a></li>
+                                    <li><a><i class="fa fa-envelope-o"></i>admin@gmail.com</a></li>
                                 </ul>
                             </div>
                         </div>
 
                         <div class="col-md-3 col-xs-6">
                             <div class="footer">
-                                <h3 class="footer-title">Categories</h3>
+                                <h3 class="footer-title">Danh mục</h3>
                                 <ul class="footer-links">
-                                    <li><a href="#">Hot deals</a></li>
-                                    <li><a href="#">Thiết bị điện tử</a></li>
-                                    <li><a href="#">Làm đẹp</a></li>
-                                    <li><a href="#">Thời trang</a></li>
-                                    <li><a href="#">Sức khỏe</a></li>
+                                    @foreach($categories as $category)
+                                        <li><a href="{{route('getByCategory',$category->id)}}">{{ $category->name }}</a></li>
+                                    @endforeach
                                 </ul>
                             </div>
                         </div>
@@ -355,21 +320,27 @@
 
                         <div class="col-md-3 col-xs-6">
                             <div class="footer">
-                                <h3 class="footer-title">Information</h3>
+                                <h3 class="footer-title">Hỗ trợ khách hàng</h3>
                                 <ul class="footer-links">
-                                    <li><a href="#">About Us</a></li>
-                                    <li><a href="#">Contact Us</a></li>
+                                    <li><a>Hotline: 1900-6035</a></li>
+                                    <li><a>(1000 đ/phút, 8-21h kể cả T7, CN)</a></li>
                                 </ul>
                             </div>
                         </div>
 
                         <div class="col-md-3 col-xs-6">
                             <div class="footer">
-                                <h3 class="footer-title">Service</h3>
+                                <h3 class="footer-title">Dịch vụ</h3>
                                 <ul class="footer-links">
-                                    <li><a href="#">My Account</a></li>
-                                    <li><a href="#">View Cart</a></li>
-                                    <li><a href="#">Message</a></li>
+                                    @guest
+                                        <li><a href="{{ route('login') }}">Thông tin tài khoản</a></li>
+                                        <li><a href="{{ route('login') }}">Xem giỏ hàng</a></li>
+                                        <li><a href="{{ route('login') }}">Nhắn tin</a></li>
+                                    @else
+                                        <li><a href="{{route('profileClient')}}">Thông tin tài khoản</a></li>
+                                        <li><a href="{{route('cart.index')}}">Xem giỏ hàng</a></li>
+                                        <li><a href="{{url('/chatify')}}">Nhắn tin</a></li>
+                                    @endguest
                                 </ul>
                             </div>
                         </div>

@@ -17,8 +17,7 @@
             <div class="col-md-12">
                 <ul class="breadcrumb-tree">
                     <li><a href="{{route('home')}}">Trang chủ</a></li>
-                    <li><a href="#">Tất cả danh mục</a></li>
-                    <li><a href="#">{{$product->category->name}}</a></li>
+                    <li><a href="{{route('getByCategory', $product->category->id)}}">{{$product->category->name}}</a></li>
                     <li class="active">{{$product->name}}</li>
                 </ul>
             </div>
@@ -464,7 +463,7 @@
 
             <div class="col-md-12">
                 <div class="section-title text-center">
-                    <h3 class="title">Sản phẩm cùng danh mục</h3>
+                    <h3 class="title">Các sản phẩm cùng Danh mục</h3>
                 </div>
             </div>
 
@@ -482,6 +481,12 @@
                                                 <img src="{{url(($product->productImages[0]->image != null) ? $product->productImages[0]->image : '/img/giftbox.png')}}" alt="">
                                             @else
                                                 <img src="{{url('/img/giftbox.png')}}" alt="">
+                                            @endif
+
+                                            @if ($product->created_at >= date('Y-m-d', strtotime(config('app.new_arrival'))) )
+                                                <div class="product-label">
+                                                    <span class="new">NEW</span>
+                                                </div>
                                             @endif
                                         </div>
                                         <div class="product-body">
@@ -526,7 +531,7 @@
 
             <div class="col-md-12">
                 <div class="section-title text-center">
-                    <h3 class="title">Sản phẩm khác của cửa hàng {{$related_product_seller[0]->seller->store_name}}</h3>
+                    <h3 class="title">Các sản phẩm khác của Cửa hàng {{$related_product_seller[0]->seller->store_name}}</h3>
                 </div>
             </div>
 
@@ -545,6 +550,12 @@
                                                 <img src="{{url(($product->productImages[0]->image != null) ? $product->productImages[0]->image : '/img/giftbox.png')}}" alt="">
                                             @else
                                                 <img src="{{url('/img/giftbox.png')}}" alt="">
+                                            @endif
+
+                                            @if ($product->created_at >= date('Y-m-d', strtotime(config('app.new_arrival'))) )
+                                                <div class="product-label">
+                                                    <span class="new">NEW</span>
+                                                </div>
                                             @endif
                                         </div>
                                         <div class="product-body">

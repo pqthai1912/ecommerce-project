@@ -27,7 +27,7 @@ return new class extends Migration
             $table->bigInteger('original_price');
             $table->bigInteger('selling_price');
             $table->integer('qty');//so luong
-            $table->json('attributes');
+            $table->json('attributes')->nullable();
 
             $table->tinyInteger('status');
             $table->tinyInteger('trending');
