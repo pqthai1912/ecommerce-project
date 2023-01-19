@@ -22,7 +22,7 @@
                             <span class="navbar-toggler-bar bar3"></span>
                         </button>
                     </div>
-                    <a class="navbar-brand" href="#pablo" style="font-size: 17px;"><i class="fa fa-home fa-lg" aria-hidden="true"></i></a>
+                    <a class="navbar-brand" href="{{route('home')}}" title="Đến trang chủ" style="font-size: 17px;"><i class="fa fa-home fa-lg" aria-hidden="true"></i></a>
                     
                     <ul class="nav navbar-nav" id="notify-menu">
                         <!-- Messages: style can be found in dropdown.less-->
@@ -83,7 +83,7 @@
                                                    value="{{Session::get('end_date') ?? '' }}"/>
                                         </td>
                                         <td>
-                                            <button class="btn btn-success" style="font-size: 13px; padding: 9px; margin-bottom: 0px;"><b>Áp dụng</b></button>
+                                            <button class="btn btn-success" style="font-size: 13px; padding: 9px; margin: 0 5px 0 0px;"><b>Áp dụng</b></button>
                                             <a type="button" href="{{route('clearStatistic')}}" class="btn btn-danger" style="font-size: 13px; padding: 9px;"><b>Xóa lọc</b></a>
                                         </td>
                                     </tr>

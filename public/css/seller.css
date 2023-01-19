@@ -239,13 +239,13 @@
 
  .nav > li > a > .label {
    position: absolute;
-   top: 2px;
+   top: -1px;
    right: 7px;
    text-align: center;
-   font-size: 9px;
-   padding: 2px 3px;
+   font-size: 10px;
+   padding: 4px 4px;
    line-height: .9;
-   border-radius: 5px;
+   border-radius: 40%;
  }
  /* ============================================ */
  .messages-menu{

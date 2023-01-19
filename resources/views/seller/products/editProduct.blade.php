@@ -24,14 +24,21 @@
                             <span class="navbar-toggler-bar bar3"></span>
                         </button>
                     </div>
-                    <a class="navbar-brand" href="#pablo" style="font-size: 17px;"><i class="fa fa-home fa-lg" aria-hidden="true"></i></a>
+                    <a class="navbar-brand" href="{{route('home')}}" title="Đến trang chủ" style="font-size: 17px;"><i class="fa fa-home fa-lg" aria-hidden="true"></i></a>
                     
                     <ul class="nav navbar-nav" id="notify-menu">
                         <!-- Messages: style can be found in dropdown.less-->
                         <li class="dropdown messages-menu">
-                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" style="font-size: 17px;">
+                            <a href="{{url('/chatify')}}" class="dropdown-toggle" style="font-size: 17px;">
                                 <i class="fa fa-comments-o fa-lg" aria-hidden="true"></i>
-                                <span class="label label-success label-float">4</span>
+                                @if($wait_mess = \App\Models\ChMessage::where(['to_id'=>Auth::user()->id, 'seen'=> '0'])->count())
+                                        @if($wait_mess > 0)
+                                            <span class="label label-success label-float">
+                                                {{$wait_mess}}
+                                            </span>
+                                        @endif
+                                    @endif
+
                             </a>
                             
                         </li>

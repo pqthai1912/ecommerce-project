@@ -221,7 +221,7 @@
                                             <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown" style="background-color: #27986e; border-radius: 8px;">
                                                 @if(Auth::user()->role === 'seller')
                                                     {{--La seller--}}
-                                                    <a href="{{route('sellerHome')}}"><i class="fa fa-shopping-basket" aria-hidden="true" style="padding: 7px 0 7px 0px; margin-bottom: 8px;"></i>Vào Cửa hàng</a>
+                                                    <a href="{{route('sellerHome')}}" style="margin-right: 10px;"><i class="fa fa-shopping-basket" aria-hidden="true" style="padding: 7px 0 7px 0px; margin-bottom: 8px;"></i>Vào Cửa hàng</a>
                                                 @elseif(Auth::user()->role === 'user')
                                                     {{--Dang cho duyet hoac bi tat chuc nang ban hang tro thanh khach hang--}}
                                                     <a href="{{route('sellerForm')}}"><i class="fa fa-dollar" style="padding: 7px 0 7px 3px; margin-bottom: 8px;"></i>Đăng ký bán hàng</a>
