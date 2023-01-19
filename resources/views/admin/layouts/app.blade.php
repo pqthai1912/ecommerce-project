@@ -128,14 +128,25 @@
                     <span class="navbar-toggler-bar navbar-kebab"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navigation" style="background-color: pink;">
+
                     <ul class="navbar-nav ml-auto" >
+                        <li class="dropdown nav-item">
+                            <a href="{{url('/chatify')}}" class="dropdown-toggle nav-link">
+                                <i class="tim-icons icon-chat-33 text-black"></i>
+                                @if($wait_mess = \App\Models\ChMessage::where(['to_id'=>Auth::user()->id, 'seen'=> '0'])->count())
+                                    @if($wait_mess > 0)
+                                        <div class="notification"></div>
+                                    @endif
+                                @endif
+                            </a>
+                        </li>
 {{--                        <li class="search-bar input-group">--}}
 {{--                            <button class="btn btn-link" id="search-button" data-toggle="modal" data-target="#searchModal"><i class="tim-icons icon-zoom-split" ></i>--}}
 {{--                                <span class="d-lg-none d-md-block">Search</span>--}}
 {{--                            </button>--}}
 {{--                        </li>--}}
                         @if($seller_isApproved > 0 )
-                        <li class="dropdown nav-item" >
+                        <li class="dropdown nav-item">
                             <a href="javascript:void(0)" class="dropdown-toggle nav-link" data-toggle="dropdown">
                                 <div class="notification d-none d-lg-block d-xl-block"></div>
                                 <i class="tim-icons icon-sound-wave"></i>
@@ -161,13 +172,12 @@
                                     </p>
                                 </a>
                                 <ul class="dropdown-menu dropdown-menu-right dropdown-navbar">
-
                                     <li class="nav-link"><a href="#" class="nav-item dropdown-item">Không có thông báo nào.</a></li>
                                 </ul>
                             </li>
                         @endif
                         <li class="dropdown nav-item">
-                            <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown" >
+                            <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
                                 <div class="photo">
                                     <img src="{{ config('app.url_image'). 'storage/users-avatar/'. Auth::user()->avatar ?? 'default-avatar.png'}}" alt="Profile Photo">
                                 </div>

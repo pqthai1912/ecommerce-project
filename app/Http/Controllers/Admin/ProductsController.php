@@ -183,7 +183,7 @@ class ProductsController extends Controller
             $attributes_arr = $attributes_radio;
 
 
-        $product = Category::findOrFail($request->input('category_id'))->products()->where('id',$product_id)->first();
+        $product = Product::where('id',$product_id);
         if($product){
             $product->update([
                 'category_id'=> $request->input('category_id'), // phải giống vs select?
@@ -198,8 +198,6 @@ class ProductsController extends Controller
                 'status' => $request->input('status') ? '1' : '0',
                 'trending' => $request->input('trending') ? '1' : '0',
                 'other_attribute' => $request->input('other_attribute'),
-//                'meta_title' => $request->input('meta_title'),
-//                'meta_keywords' => $request->input('meta_keywords')
             ]);
             if($request->hasFile('image')){
 

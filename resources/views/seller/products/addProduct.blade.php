@@ -77,9 +77,13 @@
                                         </div>
                                         <div class="form-group">
                                             
-                                            <input type="checkbox" name="status" {{old('status') ? 'checked':''}}>
+                                            @if(old('status'))
+                                                <input type="checkbox" name="status" {{old('status') ? 'checked':''}}>
+                                            @else
+                                                <input type="checkbox" name="status" checked>
+                                            @endif
                                             <label for="status">Trạng thái</label>
-                                            <br>
+                                            
                                             <input type="checkbox" name="trending" {{old('trending') ? 'checked':''}}>
                                             <label for="trending">Xu hướng</label>
                                         </div>

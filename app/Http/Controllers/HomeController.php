@@ -30,16 +30,17 @@ class HomeController extends Controller
      */
     public function index(Request $request)
     {
-        // kiểm tra user có hay k
-        $product_limit = Product::where('trending','1')->take(10)->get();
+        $product_arrivals = Product::where('status','1')
+            ->where('created_at', '>=', date('Y-m-d', strtotime(config('app.new_arrival')))) // 6 tuần đổ lại
+            ->take(10)->get();
+        $product_limit = Product::where('trending','1')->where('status','1')->take(10)->get();
 
-//        $list_random = ['trending','create_at','category_id','brand'];
-//        $key = array_rand($list_random);
-//        $value = $list_random[$key];
-        $products_recommend = Product::paginate(6)->onEachSide(1); // khi chạy vòng for khi gọi 1 lần sẽ giảm 1 lenghth xuống
+        $list_random = ['trending','created_at','average_star','selling_price']; // 'category_id','brand'-> đây là many -> trùng product nếu dùng 2 cái này
+        $key = array_rand($list_random);
+        $value = $list_random[$key];
+        $products_recommend = Product::orderBy($value, 'DESC')->distinct()->paginate(6); // khi chạy vòng for khi gọi 1 lần sẽ giảm 1 lenghth xuống
 
         if ($request->ajax()) {
-//            $html = '';
             $html = '<div class="col-md-12"><div class="row">';
             foreach ($products_recommend as $product) {
                 $html .= '<div class="col-md-2 col-sm-3 col-xs-6"><div class="product"><div class="product-img">';
@@ -48,7 +49,10 @@ class HomeController extends Controller
                 else
                     $html .=  '<img src="'.url('/img/giftbox.png').'" alt="">';
 
-                $html .= '<div class="product-label"><span class="new">NEW</span></div></div><div class="product-body">';
+                if ($product->created_at >= date('Y-m-d', strtotime(config('app.new_arrival'))) ){
+                    $html .= '<div class="product-label"><span class="new">NEW</span></div>';
+                }
+                $html .= '</div><div class="product-body">';
                 $html .= '<p class="product-category">'.$product->category->name.'</p>';
                 $html .= '<h3 class="product-name"><a href="'.url('/category/'.$product->category->slug.'/'.$product->id).'">'.$product->name.'</a></h3>';
                 $html .= '<div class="product-rating">';
@@ -70,6 +74,7 @@ class HomeController extends Controller
 
             return response()->json(['data'=>$html, 'count_data'=> count($products_recommend)]);
         }
+        // kiểm tra user có hay k
         if (Auth::check()){
             $user = Auth::user();
             // chặn truy cập trái phép
@@ -79,9 +84,9 @@ class HomeController extends Controller
             }
 
             $seller = Seller::where('user_id',$user->id)->first();
-            return view('home',compact('user','seller', 'product_limit'));
+            return view('home',compact('user','seller', 'product_limit','product_arrivals'));
         }
-        return view('home', compact('product_limit'));
+        return view('home', compact('product_limit','product_arrivals'));
     }
 
     /**

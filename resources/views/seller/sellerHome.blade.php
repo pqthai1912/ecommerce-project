@@ -27,11 +27,104 @@
                     <ul class="nav navbar-nav" id="notify-menu">
                         <!-- Messages: style can be found in dropdown.less-->
                         <li class="dropdown messages-menu">
-                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" style="font-size: 17px;">
-                                <i class="fa fa-comments-o fa-lg" aria-hidden="true"></i>
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <i class="fa fa-envelope-o fa-lg"></i>
                                 <span class="label label-success label-float">4</span>
                             </a>
-                            
+                            <a href="{{url('/chatify')}}">
+                                <i class="fa fa-envelope-o fa-lg"></i>
+                                    @if($wait_mess = \App\Models\ChMessage::where(['to_id'=>Auth::user()->id, 'seen'=> '0'])->count())
+                                        @if($wait_mess > 0)
+                                            <span class="label label-success label-float">
+                                                {{$wait_mess}}
+                                            </span>
+                                        @endif
+                                    @endif
+                            </a>
+
+                            <ul class="dropdown-menu">
+                                <li class="header">You have 4 messages</li>
+                                <li>
+                                    <!-- inner menu: contains the actual data -->
+                                    <ul class="menu">
+                                        <li><!-- start message -->
+                                            <a href="#" class="lineMessage">
+                                                <div class="pull-left">
+                                                    <img src="./img/user2-160x160.jpg" class="img-circle"
+                                                         alt="User Image">
+                                                </div>
+                                                <h4>
+                                                    Support Team
+                                                    <small><i class="fa fa-clock-o"></i> 5 mins</small>
+                                                </h4>
+                                                <p>Why not buy a new awesome theme?</p>
+                                            </a>
+                                        </li>
+                                        <!-- end message -->
+                                        <li>
+                                            <a href="#" class="lineMessage">
+                                                <div class="pull-left">
+                                                    <img src="./img/user3-128x128.jpg" class="img-circle"
+                                                         alt="User Image">
+                                                </div>
+                                                <h4>
+                                                    AdminLTE Team
+                                                    <small><i class="fa fa-clock-o"></i> 2 hours</small>
+                                                </h4>
+                                                <p>Why not buy a new awesome theme?</p>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#" class="lineMessage">
+                                                <div class="pull-left">
+                                                    <img src="./img/user4-128x128.jpg" class="img-circle"
+                                                         alt="User Image">
+                                                </div>
+                                                <h4>
+                                                    Developers
+                                                    <small><i class="fa fa-clock-o"></i> Today</small>
+                                                </h4>
+                                                <p>Why not buy a new awesome theme?</p>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#" class="lineMessage">
+                                                <div class="pull-left">
+                                                    <img src="./img/user4-128x128.jpg" class="img-circle"
+                                                         alt="User Image">
+                                                </div>
+                                                <h4>
+                                                    Developers
+                                                    <small><i class="fa fa-clock-o"></i> Today</small>
+                                                </h4>
+                                                <p>Why not buy a new awesome theme?</p>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="SeeAll footer"><a href="#">See All Messages</a></li>
+                            </ul>
+                        </li>
+                        <!-- Notifications: style can be found in dropdown.less -->
+                        <li class="dropdown notifications-menu">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <i class="fa fa-bell-o fa-lg"></i>
+                                <span class="label label-warning">9</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="header">You have 10 notifications</li>
+                                <li>
+                                    <!-- inner menu: contains the actual data -->
+                                    <ul class="menu">
+                                        <li>
+                                            <a href="#" class="lineMessage">
+                                                <i class="fa fa-users text-aqua"></i> 5 new members joined today
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="SeeAll footer"><a href="#">View all</a></li>
+                            </ul>
                         </li>
                     </ul>
 

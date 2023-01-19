@@ -10,13 +10,15 @@
             <div class="row">
                 <div class="col-md-12">
                     <ul class="breadcrumb-tree">
-                        <li><a href="#">Home</a></li>
-                        <li><a href="#">All Categories</a></li>
-                        <li class="active">Search</li>
-                        {{--                    <li><a href="#">All Categories</a></li>--}}
-                        {{--                    <li><a href="#">Accessories</a></li>--}}
-                        {{--                    <li class="active">Headphones (227,490 Results)</li>--}}
+                        <li><a href="{{route('home')}}">Trang chủ</a></li>
+{{--                        <li><a href="{{route('getByCategory', $product->category->id)}}">{{$product->category->name}}</a></li>--}}
+                        <li class="active">Tìm kiếm, lọc sản phẩm</li>
                     </ul>
+{{--                    <ul class="breadcrumb-tree">--}}
+{{--                        <li><a href="#">Home</a></li>--}}
+{{--                        <li><a href="#">All Categories</a></li>--}}
+{{--                        <li class="active">Search</li>--}}
+{{--                    </ul>--}}
                 </div>
             </div>
             <!-- /row -->
@@ -40,15 +42,6 @@
                         <div class="aside">
                             <h3 class="aside-title">Danh mục</h3>
                             <div class="checkbox-filter">
-
-                                {{--                        <div class="input-checkbox">--}}
-                                {{--                            <input type="checkbox" id="category-1">--}}
-                                {{--                            <label for="category-1">--}}
-                                {{--                                <span></span>--}}
-                                {{--                                Laptops--}}
-                                {{--                                <small>(120)</small>--}}
-                                {{--                            </label>--}}
-                                {{--                        </div>--}}
                                 <div class="checkbox-filter">
                                     @foreach($categories as $category)
                                         <div>

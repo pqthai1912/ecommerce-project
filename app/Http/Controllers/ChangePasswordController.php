@@ -22,12 +22,13 @@ class ChangePasswordController extends Controller
         $messages = [
             'old_password.required' => 'Vui lòng nhập mật khẩu cũ',
             'new_password.required' => 'Vui lòng nhập mật khẩu mói',
+            'new_password.min' => 'Mật khẩu phải tối thiểu 8 ký tự',
             'new_password.confirmed' => 'Mật khẩu mới không khớp',
         ];
 
         $rules = [
             'old_password' => 'required',
-            'new_password' => 'required|confirmed',
+            'new_password' => 'required|min:8|confirmed',
         ];
 
         // check input
