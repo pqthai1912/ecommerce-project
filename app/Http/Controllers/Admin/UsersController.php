@@ -29,8 +29,8 @@ class UsersController extends Controller
                     return $row->profileUser->phone ?? 'Chưa cập nhật';
                 })
                 ->addColumn('action', function($row){
-                    $btn = '<a href="'.route('user.index').'/' . $row->id.'" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="View" class="view btn btn-primary btn-sm viewProduct">Xem</a>';
-                    $btn = $btn.'<a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Delete" class="btn btn-danger btn-sm deleteUser">Xóa</a>'; //dùng id này để xóa
+                    $btn = '<a href="'.route('user.index').'/' . $row->id.'" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="View" class="view btn btn-primary btn-sm viewProduct" style="margin-right: 9px;"><i class="fa fa-eye" aria-hidden="true"></i> Xem</a>';
+                    $btn = $btn.'<a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Delete" class="btn btn-danger btn-sm deleteUser" style="margin-right: 9px;"><i class="fa fa-trash" aria-hidden="true"></i> Xóa</a>'; //dùng id này để xóa
                     return  $btn; //dùng id này để sửa
 
                 }) // mai bắt đầu bổ sung view vs trang cửa hàng

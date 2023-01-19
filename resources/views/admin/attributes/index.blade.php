@@ -7,10 +7,12 @@
         <div class="content">
             <div class="row">
                 <div class="col-md-12">
-                    <h2 class="card-title text-success text-uppercase"> <b>Quản lý thuộc tính</b></h2>
+                    
 
                     <div class="card">
-                        <div class="card-body">
+                        
+                        <div class="card-body" style="margin: 20px;">
+                            <h2 class="card-title text-success text-uppercase" style="margin-bottom: 30px;"> <b>Quản lý thuộc tính</b></h2>
                             <div class="row">
                                 <div class="col-md-4">
                                     <div class="card card-body" style="background-color: #0d6efd;">

@@ -34,9 +34,9 @@ class CategoriesController extends Controller
                 ->addColumn('image', 'image') //image.blade.php
                 ->addColumn('action', function($row){
 
-                    $btn = '<a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Edit" class="edit btn btn-primary btn-sm editCategory">Sửa</a>'; //dùng id này để sửa
+                    $btn = '<a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Edit" class="edit btn btn-primary btn-sm editCategory" style="margin-right: 5px;"><i class="fa fa-gavel" aria-hidden="true"></i> Sửa</a>'; //dùng id này để sửa
 
-                    $btn = $btn.' <a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Delete" class="btn btn-danger btn-sm deleteCategory">Xóa</a>'; //dùng id này để xóa
+                    $btn = $btn.' <a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Delete" class="btn btn-danger btn-sm deleteCategory" style="margin-right: 5px;"><i class="fa fa-trash" aria-hidden="true"></i> Xóa</a>'; //dùng id này để xóa
 
                     return $btn;
                 })

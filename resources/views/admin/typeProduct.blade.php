@@ -18,9 +18,9 @@
         <div class="row">
           <div class="col-md-12">
             <div class="card">
-              <div class="card-body">
-                <h4 class="card-title text-success text-uppercase"> <b>Danh sách thể loại</b></h4>
-                <div class="row">
+              <div class="card-body" style="margin: 20px;">
+                <h2 class="card-title text-success text-uppercase"> <b>Danh sách thể loại</b></h2>
+                <div class="row" style="margin-bottom: 20px;">
                   <div class="col-md-4">
                       <a class="btn btn-success" href="javascript:void(0)" id="createNewCategory"><i class="fa fa-plus-circle fa-lg" aria-hidden="true"></i><span style="font-size: 1.2rem;">&nbsp;Tạo thể loại mới</span></a>
                   </div>

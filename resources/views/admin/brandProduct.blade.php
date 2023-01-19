@@ -17,10 +17,10 @@
         <div class="row">
           <div class="col-md-12">
             <div class="card">
-              <div class="card-body">
-                <h4 class="card-title text-success text-uppercase"> <b>Danh sách thương hiệu</b></h4>
+              <div class="card-body" style="margin: 20px;">
+                <h2 class="card-title text-success text-uppercase"> <b>Danh sách thương hiệu</b></h2>
                 <div class="row">
-                  <div class="col-md-4">
+                  <div class="col-md-4" style="margin-bottom: 20px;">
                       <a class="btn btn-success" href="javascript:void(0)" id="createNewBrand"><i class="fa fa-plus-circle fa-lg" aria-hidden="true"></i><span style="font-size: 1.2rem;">&nbsp;Tạo thương hiệu mới</span></a>
                   </div>
                 </div>

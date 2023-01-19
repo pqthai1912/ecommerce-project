@@ -43,8 +43,8 @@ class SellersController extends Controller
                     if (!$row->profileSeller->approved)
                         return  '<a href="'.route('seller.index').'/' . $row->profileSeller->id.'" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="View" class="view btn btn-danger btn-sm viewProduct">Xem để duyệt</a>'; //dùng id này để sửa
 
-                    $btn = '<a href="'.route('seller.index').'/' . $row->profileSeller->id.'" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="View" class="view btn btn-primary btn-sm viewProduct">Xem</a>'; //dùng id này để sửa
-                    return  $btn . '<a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->profileSeller->id.'" data-original-title="Delete" class="btn btn-danger btn-sm deleteSeller">Hủy quyền</a>';
+                    $btn = '<a href="'.route('seller.index').'/' . $row->profileSeller->id.'" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="View" class="view btn btn-primary btn-sm viewProduct" style="margin-right: 9px;"><i class="fa fa-eye" aria-hidden="true"></i> Xem</a>'; //dùng id này để sửa
+                    return  $btn . '<a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->profileSeller->id.'" data-original-title="Delete" class="btn btn-danger btn-sm deleteSeller" style="margin-right: 9px;"><i class="fa fa-trash" aria-hidden="true"></i> Hủy quyền</a>';
 
                 }) // mai bắt đầu bổ sung view vs trang cửa hàng
                 ->rawColumns(['store','name','phone','approved','action'])

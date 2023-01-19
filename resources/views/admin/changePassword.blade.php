@@ -11,7 +11,7 @@
                 <div class="row justify-content-center">
                     <div class="col-md-8">
                         <div class="card">
-                            <div class="card-header">Thay đổi mật khẩu</div>
+                            <h3 class="card-header">Thay đổi mật khẩu</h3>
 
                             <form action="{{ route('changePwdAdminEdit') }}" method="POST">
                                 @csrf

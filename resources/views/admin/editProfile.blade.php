@@ -25,9 +25,10 @@
                                         <input name="avatar" type="file" id="gallery-photo-add" class=""
                                                accept="image/*">
                                     </div>
-                                    <h6 class="">Chọn ảnh</h6> <br>
-                                    <h4 class="profile-fullname mt-3">{{$user->name}}</h4>
-                                    <h5 class="profile-username mb-3 text-muted">{{$user->email}}</h5>
+                                    <p class="mt-2" style="font-size:16px;"><b>Chọn ảnh</b></p><br>
+                                    <p class="profile-fullname" style="font-size:18px; margin:0px;"><b>{{$user->name}}</b></p>
+                                    <p class="text-muted" style="font-size:14px;">{{$user->email}}</p>
+                                    
                                 </div>
                             </div>
 
@@ -36,11 +37,11 @@
                     <div class="col-md-8">
                         <div class="card">
                             <div class="card-header">
-                                <h5 class="title">Hồ sơ quản trị viên</h5>
+                                <h3 class="title mt-3">Hồ sơ quản trị viên</h3>
                                 @include('flash-message')
 
                             </div>
-                            <div class="card-body">
+                            <div class="card-body" style="font-size: 22px;">
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="form-group">
