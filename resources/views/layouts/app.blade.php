@@ -406,13 +406,13 @@
             frameEndpoint: '{{route('chatbot')}}', // giao diện chat -> k đc đổi tên
             aboutText: 'Chatbot',
             title:'Hộp thoại trả lời tự động DT Chatbot',
-            introMessage: 'Xin chào, Tôi là Ari Ecommerce! Quý khách cần giúp gì không ạ?',
+            introMessage: 'Xin chào, Tôi là Ari Ecommerce! Quý khách cần giúp gì ạ?',
             mainColor:'#ff00e3',
-            bubbleBackground:'#ff00e3',
+            bubbleBackground:'#00b894',
             headerTextColor: '#fff',
             placeholderText: 'Nhập gì đó để hỏi...',
             dateTimeFormat: 'm/d/yy HH:MM',
-            bubbleAvatarUrl: '{{asset('img/Ariana_Grande.png')}}'
+            bubbleAvatarUrl: '{{asset('img/chatbot.png')}}'
         };
     </script>
     <script src='https://cdn.jsdelivr.net/npm/botman-web-widget@0/build/js/widget.js'></script>
