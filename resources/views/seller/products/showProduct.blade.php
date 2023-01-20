@@ -94,7 +94,7 @@
 
                             <a class="text-info"><b>{{$product->category->name ?? ''}}</b></a>
                             <h5 style="margin-top: 20px;">
-                                Giá bán: <strong style="color: rgb(234, 59, 118)">{{number_format($product->selling_price, 0, '', '.'). 'đ'}}</strong>&nbsp;
+                                Giá bán: <strong style="color: rgb(234, 59, 118);">{{number_format($product->selling_price, 0, '', '.'). 'đ'}}</strong>&nbsp;
                                 <del style="color: #6c757d;">{{number_format($product->original_price, 0, '', '.'). 'đ'}}</del>
                             </h5>
                             <h5>Số lượng sản phẩm:<b> {{$product->qty}}</b></h5>

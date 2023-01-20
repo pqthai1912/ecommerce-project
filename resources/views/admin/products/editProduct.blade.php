@@ -19,7 +19,7 @@
             <div class="card">
                 <div class="card-body">
                     <a href="{{route('product.index')}}" class="text-success"><i class="fa fa-solid fa-2x fa-angle-left"></i></a>
-                    <h5 class="card-title text-success text-uppercase modal-header" style="padding: 0px;"><b>Sản phẩm của {{$product->seller->name}}</b></h5>
+                    <h3 class="card-title text-success text-uppercase modal-header" style="padding: 0px;"><b>Sản phẩm của {{$product->seller->name}}</b></h3>
                     <form novalidate action="{{route('product.update',$product->id)}}" enctype="multipart/form-data"  method="POST">
                         @csrf
                         @method('PUT')

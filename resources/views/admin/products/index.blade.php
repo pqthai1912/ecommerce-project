@@ -23,8 +23,8 @@
           <div class="row">
               <div class="col-md-12">
                   <div class="card">
-                      <div class="card-body">
-                          <h4 class="card-title text-success text-uppercase"> <b>Danh sách SẢN PHẨM</b></h4>
+                      <div class="card-body" style="margin: 22px;">
+                          <h2 class="card-title text-success text-uppercase"> <b>Danh sách SẢN PHẨM</b></h2>
                           <div class="row">
                               <div class="col-md-4"></div>
                               <div class="col-md-4"></div>

@@ -279,13 +279,10 @@
         <!-- /row -->
 
         <div class="col-md-12">
-            <div class="">
+            <div class="hot-deal">
 {{--                <a type="button" class="primary-btn cta-btn" href="#">Xem thêm</a>--}}
                 <button class="primary-btn cta-btn" id="load-more" data-paginate="2">Xem thêm</button>
-                <div class="col-md-5"></div>
-                <div class="col-md-2"><p class="product text-center" style="padding: 7px; background-color:#ff6348; border-radius: 20px; color: white; font-size: 18px;"><b>Hết sản phẩm</b></div></div>
-                <div class="col-md-5"></div>
-                
+                <p class="invisible" style="font-size: 16px; padding: 8px; background-color:#ff6348; border-radius: 20px; color: white;">Hết sản phẩm.</p>
             </div>
         </div>
     </div>

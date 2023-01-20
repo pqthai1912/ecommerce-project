@@ -18,9 +18,10 @@
         <div class="row">
           <div class="col-md-12">
             <div class="card">
-              <div class="card-body">
-                <h4 class="card-title text-success text-uppercase"> <b>Danh sách kích thước</b></h4>
-                <div class="row">
+              <div class="card-body" style="margin: 20px;">
+                <a href="{{ route('attribute') }}" class="text-success"><i class="fa fa-solid fa-2x fa-angle-left"></i></a>
+                <h3 class="card-title text-success text-uppercase"> <b>Danh sách kích thước</b></h3>
+                <div class="row" style="margin-bottom: 15px;">
                   <div class="col-md-4">
                       <a class="btn btn-success" href="javascript:void(0)" id="createNewDimension"><i class="fa fa-plus-circle fa-lg" aria-hidden="true"></i><span style="font-size: 1.2rem;">&nbsp;Tạo kích thước mới</span></a>
                   </div>

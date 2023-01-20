@@ -18,10 +18,11 @@
         <div class="row">
           <div class="col-md-12">
             <div class="card">
-              <div class="card-body">
-                <h4 class="card-title text-success text-uppercase"> <b>Danh sách thể tích, trọng lượng, diện tích</b></h4>
+              <div class="card-body" style="margin: 20px;">
+                <a href="{{ route('attribute') }}" class="text-success"><i class="fa fa-solid fa-2x fa-angle-left"></i></a>
+                <h3 class="card-title text-success text-uppercase"> <b>Danh sách thể tích, trọng lượng, diện tích</b></h3>
                 <div class="row">
-                  <div class="col-md-4">
+                  <div class="col-md-4" style="margin-bottom: 15px;">
                       <a class="btn btn-success" href="javascript:void(0)" id="createNewVolume"><i class="fa fa-plus-circle fa-lg" aria-hidden="true"></i><span style="font-size: 1.2rem;">&nbsp;Tạo giá trị mới</span></a>
                   </div>
                 </div>

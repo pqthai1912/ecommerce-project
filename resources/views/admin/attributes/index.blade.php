@@ -15,7 +15,7 @@
                             <h2 class="card-title text-success text-uppercase" style="margin-bottom: 30px;"> <b>Quản lý thuộc tính</b></h2>
                             <div class="row">
                                 <div class="col-md-4"> {{-- {{ route('attribute') }} --}}
-                                    <div class="card card-body" style="background-color: #0d6efd;">
+                                    <div class="card card-body" style="background-color: #2ed573">
                                         <h4 class="text-white">Quản lý mã màu</h4>
                                         <p class="text-white">Hiển thị thông tin màu sắc của sản phẩm</p>
                                         <a href="{{ route('color.index') }}" class="text-white">Xem</a>
@@ -29,21 +29,21 @@
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <div class="card card-body" style="background-color: #e57310;">
+                                    <div class="card card-body" style="background-color: #1e90ff;">
                                         <h4 class="text-white">Quản lý kích cỡ</h4>
                                         <p class="text-white">Hiển thị thông tin kích cỡ của sản phẩm</p>
                                         <a href="{{ route('size.index') }}" class="text-white">Xem</a>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <div class="card card-body" style="background-color: #16c00e;">
+                                    <div class="card card-body" style="background-color: #ff6348;">
                                         <h4 class="text-white">Quản lý kích thước</h4>
                                         <p class="text-white">Hiển thị thông tin kích thước, độ dài của sản phẩm</p>
                                         <a href="{{ route('dimension.index') }}" class="text-white">Xem</a>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <div class="card card-body" style="background-color: #525f7f;">
+                                    <div class="card card-body" style="background-color: #ffa502;">
                                         <h4 class="text-white">Quản lý thể tích, trọng lượng, diện tích</h4>
                                         <p class="text-white">Hiển thị thông tin thể tích, khối lượng, dung lượng, diện tích của sản phẩm</p>
                                         <a href="{{ route('volume.index') }}" class="text-white">Xem</a>
