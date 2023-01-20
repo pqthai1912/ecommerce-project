@@ -176,10 +176,8 @@
                                                 </h4>
                                             </div>
                                         </div>
-{{--                                        <div class="add-to-cart">--}}
-{{--                                            <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> Add to cart</button>--}}
-{{--                                        </div>--}}
-                                    </div>T
+
+                                    </div>
                                     <!-- /product -->
                                 @empty
                                 <p class="product text-center" style="padding: 10px; background-color:rgb(221, 94, 3); border-radius: 20px; color: white;"><b>Không có sản phẩm nào</b></div>
