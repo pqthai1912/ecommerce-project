@@ -63,7 +63,7 @@
                                     </div>
                                      <!-- /product -->
                                 @empty
-                                    <div class="product">Không có sản phẩm nào</div>
+                                    <p class="product text-center" style="padding: 10px; background-color:rgb(221, 3, 87); border-radius: 20px; color: white;"><b>Không có sản phẩm nào</b></div>
                                 @endforelse
 {{--                                <!-- product -->--}}
 {{--                                <div class="product">--}}
@@ -182,7 +182,7 @@
                                     </div>T
                                     <!-- /product -->
                                 @empty
-                                    <div class="product">Không có sản phẩm nào</div>
+                                <p class="product text-center" style="padding: 10px; background-color:rgb(221, 94, 3); border-radius: 20px; color: white;"><b>Không có sản phẩm nào</b></div>
                                 @endforelse
 
 
@@ -228,12 +228,17 @@
             <!-- /shop -->
         @empty
             <!-- shop -->
-            <div class="col-md-3 col-xs-4">
+            <div class="col-md-4 col-xs-4">
+            </div>
+            <div class="col-md-4 col-xs-4">
                 <div class="shop">
-                    Không có loại sản phẩm nào cả.
+                    
+                    <p class="product text-center" style="padding: 10px; background-color:rgb(121, 53, 142); border-radius: 20px; color: white;"><b>Không có loại sản phẩm nào cả.</b></div>
                 </div>
             </div>
             <!-- /shop -->
+            <div class="col-md-4 col-xs-4">
+            </div>
         @endforelse
 
         </div>
@@ -274,10 +279,13 @@
         <!-- /row -->
 
         <div class="col-md-12">
-            <div class="hot-deal">
+            <div class="">
 {{--                <a type="button" class="primary-btn cta-btn" href="#">Xem thêm</a>--}}
                 <button class="primary-btn cta-btn" id="load-more" data-paginate="2">Xem thêm</button>
-                <p class="invisible">Hết sản phẩm.</p>
+                <div class="col-md-5"></div>
+                <div class="col-md-2"><p class="product text-center" style="padding: 7px; background-color:#ff6348; border-radius: 20px; color: white; font-size: 18px;"><b>Hết sản phẩm</b></div></div>
+                <div class="col-md-5"></div>
+                
             </div>
         </div>
     </div>
