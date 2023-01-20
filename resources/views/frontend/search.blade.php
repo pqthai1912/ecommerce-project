@@ -120,7 +120,7 @@
 
                         {{--                </div>--}}
                         <!-- /aside Widget -->
-                        <button class="btn btn-primary" style="float:right;">Áp dụng</button>
+                        <button class="btn btn-success" style="float:right;">Áp dụng</button>
                         </form>
                         <form action="{{route('clear')}}" method="get">
                             @csrf

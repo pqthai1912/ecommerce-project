@@ -126,12 +126,12 @@
         <!-- HEADER -->
         <header>
             <!-- TOP HEADER -->
-{{--            <div id="top-header">--}}
-{{--                <div class="container">--}}
+            {{-- <div id="top-header">
+                <div class="container">
 
 
-{{--                </div>--}}
-{{--            </div>--}}
+                </div>
+            </div> --}}
             <!-- /TOP HEADER -->
 
             <!-- MAIN HEADER -->
