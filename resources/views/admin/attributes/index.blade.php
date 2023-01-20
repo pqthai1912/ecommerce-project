@@ -14,7 +14,7 @@
                         <div class="card-body" style="margin: 20px;">
                             <h2 class="card-title text-success text-uppercase" style="margin-bottom: 30px;"> <b>Quản lý thuộc tính</b></h2>
                             <div class="row">
-                                <div class="col-md-4">
+                                <div class="col-md-4"> {{-- {{ route('attribute') }} --}}
                                     <div class="card card-body" style="background-color: #0d6efd;">
                                         <h4 class="text-white">Quản lý mã màu</h4>
                                         <p class="text-white">Hiển thị thông tin màu sắc của sản phẩm</p>
