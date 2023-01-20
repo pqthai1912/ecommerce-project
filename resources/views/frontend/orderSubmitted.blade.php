@@ -39,7 +39,7 @@
                 @endif
                     {{--          <p>Thời gian giao hàng ước tính là <span "${#dates.format(order.shippingDate, 'dd-MMM-yyyy')}"></span></p>--}}
                     <a href="{{route('home')}}" class="btn btn-success rounded mb-3">TIẾP TỤC MUA SẮM</a>
-                    <a href="#" class="btn btn-primary rounded mb-3">XEM TÌNH TRẠNG ĐƠN HÀNG</a>
+                    <a href="{{route('cart.index')}}" class="btn btn-primary rounded mb-3">XEM TÌNH TRẠNG ĐƠN HÀNG</a>
             </div>
         </div>
     </div>

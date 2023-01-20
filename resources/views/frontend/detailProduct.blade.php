@@ -218,8 +218,8 @@
                     @endif
 
                     <ul class="product-links add-to-cart">
-                        <li>Thể loại:</li>
-                        <li><a href="#" class="text-info">{{$product->category->name}}</a></li>
+                        <li>Danh mục:</li>
+                        <li><a href="{{route('getByCategory',$product->category->id)}}" class="text-info">{{$product->category->name}}</a></li>
                     </ul>
 
                     {{--Cua hang--}}
