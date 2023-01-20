@@ -73,7 +73,7 @@ class CategoriesController extends Controller
         ];
         $rules = [
             'name' => 'required',
-            'slug' => 'required|unique:categories', // tên miền
+            'slug' => 'required|unique:categories,slug,'.$request->input('category_id'), // tên miền
             'image' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ];
 
@@ -92,7 +92,7 @@ class CategoriesController extends Controller
                     'description' => $request->input('description'),
                     'status' => $request->input('status') ? '1' : '0',
                     'popular' => $request->input('popular') ? '1' : '0',
-                    'meta_title' => $request->input('meta_title'),
+//                    'meta_title' => $request->input('meta_title'),
             ];
 
         // kiểm tra có ảnh?

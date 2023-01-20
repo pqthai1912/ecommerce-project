@@ -18,10 +18,10 @@ return new class extends Migration
             $table->string('name');
             $table->string('slug')->unique();
             $table->string('image')->nullable();
-            $table->longText('description');
+            $table->longText('description')->nullable();
             $table->tinyInteger('status')->default('0');
             $table->tinyInteger('popular')->default('0');
-            $table->string('meta_title')->nullable();
+//            $table->string('meta_title')->nullable();
             $table->timestamps();
         });
     }

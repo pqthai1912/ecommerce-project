@@ -106,6 +106,12 @@
                     <!-- /Products tab & slick -->
                 </div>
                 <!-- /row -->
+                <div class="col-md-12">
+                    <div class="hot-deal">
+                        <button class="primary-btn cta-btn" id="load-more" data-paginate="2">Xem thêm</button>
+                        <p class="invisible">Hết sản phẩm.</p>
+                    </div>
+                </div>
             </div>
             <!-- /container -->
         </div>

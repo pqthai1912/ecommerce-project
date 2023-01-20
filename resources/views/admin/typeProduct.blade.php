@@ -19,10 +19,10 @@
           <div class="col-md-12">
             <div class="card">
               <div class="card-body" style="margin: 20px;">
-                <h2 class="card-title text-success text-uppercase"> <b>Danh sách thể loại</b></h2>
+                <h2 class="card-title text-success text-uppercase"> <b>Danh sách danh mục</b></h2>
                 <div class="row" style="margin-bottom: 20px;">
                   <div class="col-md-4">
-                      <a class="btn btn-success" href="javascript:void(0)" id="createNewCategory"><i class="fa fa-plus-circle fa-lg" aria-hidden="true"></i><span style="font-size: 1.2rem;">&nbsp;Tạo thể loại mới</span></a>
+                      <a class="btn btn-success" href="javascript:void(0)" id="createNewCategory"><i class="fa fa-plus-circle fa-lg" aria-hidden="true"></i><span style="font-size: 1.2rem;">&nbsp;Tạo danh mục mới</span></a>
                   </div>
                 </div>
                 <div class="table-responsive">
@@ -30,7 +30,7 @@
                     <thead class="text-success">
                       <th><b>STT</b></th>
                       <th><b>Hình ảnh</b></th>
-                      <th><b>Tên thể loại</b></th>
+                      <th><b>Tên danh mục</b></th>
                       <th><b>Mô tả</b></th>
                       <th><b>Thao tác</b></th>
                     </thead>
@@ -62,22 +62,22 @@
 
                         <input type="hidden" name="category_id" id="category_id">
                         <div class="form-group">
-                            <label for="name">Tên thể loại</label>
-                            <input type="text" class="form-control" id="name" name="name" placeholder="Enter Name" value="" maxlength="50" >
+                            <label for="name">Tên danh mục</label>
+                            <input type="text" class="form-control" id="name" name="name" placeholder="Nhập Tên danh mục" value="" maxlength="50" >
                         </div>
                         <div class="form-group">
                             <label for="slug">Tên miền URI</label>
 {{--                            Thêm cái span ví dụ /electronics--}}
-                            <input type="text" class="form-control" id="slug" name="slug" placeholder="Enter Slug" value="" maxlength="50" >
+                            <input type="text" class="form-control" id="slug" name="slug" placeholder="Nhập Tên miền URI" value="" maxlength="50" >
                         </div>
-                        <div class="form-group">
-                            <label for="meta_title">Tiêu đề hiển thị</label>
-                            <input type="text" class="form-control" id="meta_title" name="meta_title" placeholder="Enter Meta Title" value="" maxlength="50" >
+{{--                        <div class="form-group">--}}
+{{--                            <label for="meta_title">Tiêu đề hiển thị</label>--}}
+{{--                            <input type="text" class="form-control" id="meta_title" name="meta_title" placeholder="Enter Meta Title" value="" maxlength="50" >--}}
 
-                        </div>
+{{--                        </div>--}}
                         <div class="form-group">
                             <label for="description">Mô tả</label>
-                            <textarea class="form-control" id="description" name="description" placeholder="Enter Description" ></textarea>
+                            <textarea class="form-control" id="description" name="description" placeholder="Nhập Mô tả" ></textarea>
                         </div>
 
                         <div class="form-group">
@@ -169,7 +169,7 @@
                 $('#categoryForm').trigger("reset");
                 $('#error').html('<strong id="msg-error"></strong>');
                 $('#modal-preview').attr('src', '{{ url('/img/default_category.jpg') }}');
-                $('#modelHeading').html("Thêm thể loại mới");
+                $('#modelHeading').html("Thêm danh mục mới");
                 $('#ajaxModel').modal('show');
             });
             /*------------------------------------------
@@ -182,7 +182,7 @@
 
                 // url này hướng tới hàm edit trong admin
                 $.get("{{ route('category.index') }}" +'/' + category_id +'/edit', function (data) {
-                    $('#modelHeading').html("Cập nhật thể loại");
+                    $('#modelHeading').html("Cập nhật danh mục");
                     $('#saveBtn').val("edit-category");
                     $('#ajaxModel').modal('show');
                     $('#category_id').val(data.id);
@@ -204,9 +204,9 @@
                     else
                         $('#popular').attr("checked", false);
 
-                    $('#meta_title').val(data.meta_title);
-                    $('#meta_description').val(data.meta_description);
-                    $('#meta_keywords').val(data.meta_keywords);
+                    // $('#meta_title').val(data.meta_title);
+                    // $('#meta_description').val(data.meta_description);
+                    // $('#meta_keywords').val(data.meta_keywords);
                 })
             });
 

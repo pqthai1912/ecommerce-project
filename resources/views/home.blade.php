@@ -179,7 +179,7 @@
 {{--                                        <div class="add-to-cart">--}}
 {{--                                            <button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> Add to cart</button>--}}
 {{--                                        </div>--}}
-                                    </div>
+                                    </div>T
                                     <!-- /product -->
                                 @empty
                                     <div class="product">Không có sản phẩm nào</div>
