@@ -215,11 +215,11 @@
             <div class="col-md-3 col-xs-4">
                 <div class="shop">
                     <div class="shop-img">
-                        <img src="{{url(($category->image != null) ?  $category->image : '/img/default_category.jpg' )}}" alt="">
+                        <img src="{{($category->image != null) ? url('/assets/uploads/category/'.$category->image) : url('/img/default_category.jpg')}}" alt="">
                     </div>
                     <div class="shop-body">
                         <h4>{{$category->name}}<br>Collection</h4>
-                        <a href="{{route('getByCategory',$category->id)}}" class="cta-btn">Shop now <i class="fa fa-arrow-circle-right"></i></a>
+                        <a href="{{route('getByCategory',$category->id)}}" class="cta-btn">Shop now<i class="fa fa-arrow-circle-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -230,7 +230,7 @@
             </div>
             <div class="col-md-4 col-xs-4">
                 <div class="shop">
-                    
+
                     <p class="product text-center" style="padding: 10px; background-color:rgb(121, 53, 142); border-radius: 20px; color: white;"><b>Không có loại sản phẩm nào cả.</b></div>
                 </div>
             </div>
