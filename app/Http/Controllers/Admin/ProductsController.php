@@ -212,8 +212,9 @@ class ProductsController extends Controller
                     $finalImagePathName = $uploadPath.$fileName;
 
                     // them vao db
-                    $product->productImages()->create([
-                        'product_id' =>$product->id,
+                    $product_image = $product->first();
+                    $product_image->productImages()->create([
+                        'product_id' =>$product_image->id,
                         'image' => $finalImagePathName
                     ]);
                 }

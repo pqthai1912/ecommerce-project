@@ -161,7 +161,7 @@ class ProductsSellerController extends Controller
 //                'meta_keywords' => $request->input('meta_keywords')
                 'other_attribute' => $request->input('other_attribute'),
             ]);
-            if($request->hasFile('image')){
+            if($request->hasFile('image') && $product){
 
                 $uploadPath = 'assets/uploads/product/';
                 $i = 1;
@@ -174,6 +174,7 @@ class ProductsSellerController extends Controller
                     $finalImagePathName = $uploadPath.$fileName;
 
                     // them vao db
+
                     $product->productImages()->create([
                         'product_id' =>$product->id,
                         'image' => $finalImagePathName
@@ -337,8 +338,9 @@ class ProductsSellerController extends Controller
                     $finalImagePathName = $uploadPath.$fileName;
 
                     // them vao db
-                    $product->productImages()->create([
-                        'product_id' =>$product->id,
+                    $product_image = $product->first();
+                    $product_image->productImages()->create([
+                        'product_id' =>$product_image->id,
                         'image' => $finalImagePathName
                     ]);
                 }

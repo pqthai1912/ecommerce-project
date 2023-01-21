@@ -12,27 +12,6 @@
 <body>
 {{--Them bootstrap de chay cai nay--}}
 @include('flash-message')
-{{--<form action="{{route('sellerFormAdd')}}" method="post" enctype="multipart/form-data">--}}
-{{--    @csrf--}}
-{{--    <lable align="right">Họ tên đầy đủ:</lable>--}}
-{{--    <input type="text" name="name" value="{{ old('name') }}" /><br>--}}
-{{--    <lable align="right">Email:</lable>--}}
-{{--    <input type="text" name="email" value="{{$user->email}}" readonly/><br>--}}
-{{--    <lable align="right">CMND/CCCD:</lable>--}}
-{{--    <input inputmode="numeric" oninput="this.value = this.value.replace(/\D+/g, '')" name="identity_card"  maxlength="12" value="{{ old('identity_card') }}"/><br>--}}
-{{--    <lable align="right">Số điện thoại:</lable>--}}
-{{--    <input inputmode="numeric" oninput="this.value = this.value.replace(/\D+/g, '')"  name="phone" maxlength="10" value="{{ old('identity_card') }}"/><br>--}}
-{{--    <lable align="right">Tên cửa hàng</lable>--}}
-{{--    <input type="text" name="store_name"  value="{{ old('identity_card') }}"/><br>--}}
-{{--    <lable align="right">Địa chỉ cửa hàng</lable>--}}
-{{--    <input type="text" name="address"  value="{{ old('identity_card') }}"/><br>--}}
-{{--    <lable align="right">Logo cửa hàng:</lable> <br>--}}
-{{--    <input type="file" name="logo" id="profile-img"  accept="image/*"/><br>--}}
-{{--        Show ảnh--}}
-{{--    <img src="" id="profile-img-tag" width="100px" />--}}
-{{--    <br>--}}
-{{--    <input type="submit" name="register" value="submit" />--}}
-{{--</form>--}}
     <div class="wrapper">
         <form action="{{route('sellerFormAdd')}}" method="post" enctype="multipart/form-data">
             @csrf
