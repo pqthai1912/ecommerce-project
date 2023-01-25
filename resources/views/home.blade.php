@@ -218,8 +218,8 @@
                         <img src="{{($category->image != null) ? url('/assets/uploads/category/'.$category->image) : url('/img/default_category.jpg')}}" alt="">
                     </div>
                     <div class="shop-body">
-                        <h4>{{$category->name}}<br>Collection</h4>
-                        <a href="{{route('getByCategory',$category->id)}}" class="cta-btn">Shop now<i class="fa fa-arrow-circle-right"></i></a>
+                        <h4 class="text-uppercase">{{$category->name}}</h4>
+                        <a href="{{route('getByCategory',$category->id)}}" class="cta-btn">Mua ngay <i class="fa fa-arrow-circle-right"></i></a>
                     </div>
                 </div>
             </div>
