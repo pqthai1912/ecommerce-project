@@ -108,12 +108,12 @@ class FrontendController extends Controller
     {
         $seller = Seller::where('id', $id)->first();
         $count_products = Product::where('seller_id', $id)->where('status', '1')->count();
-//        $product_all = Product::where('trending','1')
-//            ->where('status', '1')->take(10)->get();
 
         $products_lazy = Product::where('seller_id', $id) // where('trending','1')->
             ->where('status', '1')
-            ->orderBy('created_at', 'desc')->paginate(6); // khi chạy vòng for khi gọi 1 lần sẽ giảm 1 lenghth xuống
+            ->orderBy('created_at', 'desc')
+            ->orderBy('id', 'desc')
+            ->paginate(6); // khi chạy vòng for khi gọi 1 lần sẽ giảm 1 lenghth xuống
 
         if ($request->ajax()) {
             $html = '<div class="col-md-12"><div class="row">';

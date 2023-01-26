@@ -166,12 +166,12 @@
                                                     {{--                                                                <dd class="text-right text-sale">- 10.00</dd>--}}
                                                     {{--                                                            </dl>--}}
                                                     <hr style="background-color: rgb(196, 195, 195); height: 1px; border: none;">
-                                                    <dl class="dlist-align">
-                                                        <dt class="text-secondary">Tổng tiền:</dt>
-                                                        <dd class="text-right text-dark b sum-price" data-original="0"
-                                                            style="font-weight: bold;">0đ
-                                                        </dd>
-                                                    </dl>
+{{--                                                    <dl class="dlist-align">--}}
+{{--                                                        <dt class="text-secondary">Tổng tiền:</dt>--}}
+{{--                                                        <dd class="text-right text-dark b sum-price" data-original="0"--}}
+{{--                                                            style="font-weight: bold;">0đ--}}
+{{--                                                        </dd>--}}
+{{--                                                    </dl>--}}
                                                     {{--                                                            <p class="text-center mb-3">--}}
                                                     {{--                                                                <img src="{{url('/img/payments.png')}}" height="26">--}}
                                                     {{--                                                            </p>--}}

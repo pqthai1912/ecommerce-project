@@ -310,6 +310,9 @@
                                 <h3 class="footer-title">Danh mục</h3>
                                 <ul class="footer-links">
                                     @foreach($categories as $category)
+                                        @if($loop->index == 4)
+                                            @break
+                                        @endif
                                         <li><a href="{{route('getByCategory',$category->id)}}">{{ $category->name }}</a></li>
                                     @endforeach
                                 </ul>
