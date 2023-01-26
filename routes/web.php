@@ -101,7 +101,7 @@ Route::middleware(['auth', 'user-access:user', 'verified'])->group(function () {
     Route::get('profile/change-password', [ChangePasswordController::class, 'changePasswordClient'])->name('changePwdClient');
     Route::post('profile/change-password', [ChangePasswordController::class, 'updatePassword'])->name('changePwdClientEdit');
 
-    //
+    // https://localhost/ecommerce/public/rating
     Route::resource('rating',RatingController::class);
 });
 
@@ -116,10 +116,6 @@ Route::group(['prefix' => 'seller'], function () {
         // https://localhost/ecommerce/public/seller/productSeller
         Route::resource('productSeller', ProductsSellerController::class);
         Route::get('product-image/{product_image_id}/delete', [ProductImageSellerController::class, 'destroyImage'])->name('productImageDelSeller');
-
-//        Route::get('product-image/{product_image_id}/delete',[ProductImageSellerController::class, 'destroyImage'])->name('productSellerImageDel');
-//        Route::post('product/product-color/{prod_color_id}',[ProductColorSellerController::class, 'updateProdColorQty'])->name('productSellerColorEdit');
-//        Route::get('product/product-color/{prod_color_id}/delete',[ProductColorSellerController::class, 'deleteProdColor'])->name('productSellerColorDel');
 
         // https://localhost/ecommerce/public/seller/profile
         Route::get('profile', [ProfileController::class, 'index'])->name('profileSeller');
@@ -163,9 +159,6 @@ Route::group(['prefix' => 'admin'], function () {
         // https://localhost/ecommerce/public/admin/product
         Route::resource('product', ProductsController::class);
         Route::get('product-image/{product_image_id}/delete', [ProductImageController::class, 'destroyImage'])->name('productImageDel');
-//        Route::post('product/product-color/{prod_color_id}',[ProductColorController::class, 'updateProdColorQty'])->name('productColorEdit');
-//        Route::get('product/product-color/{prod_color_id}/delete',[ProductColorController::class, 'deleteProdColor'])->name('productColorDel');
-
 
         // "admin::admin.area.index"
         // https://localhost/ecommerce/public/admin/attribute

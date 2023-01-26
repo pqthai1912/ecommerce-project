@@ -25,7 +25,7 @@
           </button>
         </div>
         <a class="navbar-brand" href="{{route('home')}}" style="font-size: 17px;"><i class="fa fa-home fa-lg" aria-hidden="true"></i></a>
-                    
+
         <ul class="nav navbar-nav" id="notify-menu">
           <!-- Messages: style can be found in dropdown.less-->
           <li class="dropdown messages-menu">
@@ -40,7 +40,7 @@
                       @endif
 
               </a>
-              
+
           </li>
       </ul>
       </div>
@@ -69,7 +69,7 @@
                       <th><b>Các sản phẩm</b></th>
                       <th><b>Giá tiền</b></th>
                       <th><b>Tên khách hàng</b></th>
-                      <th><b>Trạng thái</b></th>
+                      <th width="18%"><b>Trạng thái</b></th>
                       <th><b>Thao tác</b></th>
                       </thead>
                       <tbody>
@@ -214,59 +214,4 @@
     });
 </script>
 @endsection
-{{--              <table class="table">--}}
-{{--                <thead class="text-primary">--}}
-{{--                  <th><b>Mã đơn hàng</b></th>--}}
-{{--                  <th><b>Sản phẩm liên quan</b></th>--}}
-{{--                  <th><b>Giá tiền</b></th>--}}
-{{--                  <th><b>Tên khách hàng</b></th>--}}
-{{--                  <th><b>Trạng thái</b></th>--}}
-{{--                  <th class="text-right"><b>Thao tác</b></th>--}}
-{{--                </thead>--}}
-{{--                <tbody>--}}
-{{--                  <tr>--}}
-{{--                    <td>--}}
-{{--                      Số thứ tự hoặc mã--}}
-{{--                    </td>--}}
-{{--                    <td>--}}
-{{--                      <div>Doraemon<span> x1</span></div>--}}
-{{--                      <div>Nobita<span> x1</span></div>--}}
-{{--                      <div>Shizuka<span> x1</span></div>--}}
-{{--                      <div>Suneo<span> x1</span></div>--}}
-{{--                      <div>Jian<span> x1</span></div>--}}
-{{--                    </td>--}}
-{{--                    <td>--}}
-{{--                      99000--}}
-{{--                    <td>--}}
-{{--                      Kaito--}}
-{{--                    </td>--}}
-{{--                    <td class="status-center">--}}
-{{--                      <a href="#addAccount" data-toggle="modal" class="pending-SellerAccount">Chờ xác nhận</a>--}}
-{{--                    </td>--}}
-{{--                    <td class="text-right ">--}}
-{{--                      <a href="#editAccount" data-toggle="modal" style="margin-right:2vw"><i class="fa fa-pencil fa-2x text-warning" ></i></a>--}}
-{{--                      <a href="#deleteAccount" data-toggle="modal"><i class="fa fa-trash fa-2x text-danger" ></i></a>--}}
-{{--                    </td>--}}
-{{--                  </tr>--}}
-{{--                  <tr>--}}
-{{--                    <td>--}}
-{{--                      Số thứ tự hoặc mã--}}
-{{--                    </td>--}}
-{{--                    <td>--}}
-{{--                      Shizuka--}}
-{{--                    </td>--}}
-{{--                    <td>--}}
-{{--                      gears--}}
-{{--                    <td>--}}
-{{--                      $36,738--}}
-{{--                    </td>--}}
-{{--                    <td class="status-center">--}}
-{{--                      <span href="#addAccount" class="approved-SellerAccount">Đã xác nhận</span>--}}
-{{--                    </td>--}}
-{{--                    <td class="text-right ">--}}
-{{--                      <a href="#editAccount" data-toggle="modal" style="margin-right:2vw"><i class="fa fa-pencil fa-2x text-warning" ></i></a>--}}
-{{--                      <a href="#deleteAccount" data-toggle="modal"><i class="fa fa-trash fa-2x text-danger" ></i></a>--}}
-{{--                    </td>--}}
-{{--                  </tr>--}}
-{{--                </tbody>--}}
-{{--              </table>--}}
+{

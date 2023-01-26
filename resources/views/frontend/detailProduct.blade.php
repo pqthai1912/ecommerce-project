@@ -100,7 +100,13 @@
                         @if($rating_value == 0)
                             <a class="review-link" href="#">Không có Đánh giá</a>
                         @else
-                            <a class="review-link" href="#">{{$ratings->count()}} Đánh giá</a>
+                            <a class="review-link" href="#"><b>{{$ratings->count()}}</b> Đánh giá</a>
+                        @endif
+                        |
+                        @if($product->sold == 0)
+                            <a class="review-link" href="#">Chưa bán sản phẩm nào</a>
+                        @else
+                            <a class="review-link" href="#"><b>{{$product->sold}}</b> Đã bán</a>
                         @endif
                     </div>
                     <div>
@@ -192,11 +198,6 @@
                         <input type="hidden" value="{{$product->id}}" class="prod_id">
                         <div class="qty-label">
                             Số lượng
-{{--                            <div class="input-group text-cent mb-3" style="width:130px;">--}}
-{{--                                <span class="input-group-text decrement-btn">-</span>--}}
-{{--                                <input name="qty" type="text" class="form-control qty-input text-center" value="1"/>--}}
-{{--                                <span class="input-group-text increment-btn">+</span>--}}
-{{--                            </div>--}}
                             <div class="input-number">
                                 <input class="qty-input" name="qty" type="number" value="1"/>
                                 <span class="qty-up">+</span>

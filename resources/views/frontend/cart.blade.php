@@ -158,23 +158,9 @@
                                                 <div class="card-body">
                                                     <dl class="dlist-align">
                                                         <dt class="text-secondary">Tạm tính:</dt>
-                                                        {{--                                                                {{number_format($total, 0, '', '.')}}--}}
                                                         <dd class="text-right sum-price" data-original="0">0đ</dd>
                                                     </dl>
-                                                    {{--                                                            <dl class="dlist-align">--}}
-                                                    {{--                                                                <dt>Giảm giá:</dt>--}}
-                                                    {{--                                                                <dd class="text-right text-sale">- 10.00</dd>--}}
-                                                    {{--                                                            </dl>--}}
                                                     <hr style="background-color: rgb(196, 195, 195); height: 1px; border: none;">
-{{--                                                    <dl class="dlist-align">--}}
-{{--                                                        <dt class="text-secondary">Tổng tiền:</dt>--}}
-{{--                                                        <dd class="text-right text-dark b sum-price" data-original="0"--}}
-{{--                                                            style="font-weight: bold;">0đ--}}
-{{--                                                        </dd>--}}
-{{--                                                    </dl>--}}
-                                                    {{--                                                            <p class="text-center mb-3">--}}
-                                                    {{--                                                                <img src="{{url('/img/payments.png')}}" height="26">--}}
-                                                    {{--                                                            </p>--}}
                                                     @if($carts->count() > 0)
                                                         <a href="#" class="btn btn-danger btn-block disabled"
                                                            id="payment">Đi tới thanh toán</a>
@@ -207,16 +193,17 @@
                                         <aside class="col-lg-9 col-sm-12 no-padding">
                                             @php $isDone = false; @endphp
                                             @foreach($orders_wait as $order)
-                                                @php $isCancel = []; $c=0; @endphp
+                                                @php $isCancel = []; $c=0; $d=0; @endphp
                                                 {{--Chạy 1 vòng để check trc--}}
                                                 @foreach($order->order_items as $key => $item)
                                                     @if($item->process_status >= '3')
-                                                        @php $isDone = true; @endphp
+                                                        {{-- d dùng để check vs c khi đủ = nhau thì xóa khỏi tiến trình đơn đặt hàng     --}}
+                                                        @php $isDone = true; $d++; @endphp
                                                     @endif
                                                     @php $c++; @endphp
                                                 @endforeach
                                                 {{-- Còn sản phẩm--}}
-                                                @if($isDone === false || $c > 1)
+                                                @if(($isDone === false || $c > 1) && ($d < $c))
                                                     <div class="card waiting-confirm" data-order="{{$order->id}}">
                                                         <div class="table-responsive">
 
@@ -246,13 +233,12 @@
 
                                                                 </thead>
                                                                 <tbody>
-
                                                                 @foreach($order->order_items as $key => $item)
 
-                                                                        {{--NẾu vào đây thì set = fasle--}}
+                                                                        {{--Nếu vào đây thì set = fasle--}}
                                                                         <tr data-id="{{$item->id}}">
                                                                             @if($key === 0)
-                                                                                <td rowspan="{{$orders_wait->count()}}">
+                                                                                <td rowspan="{{$item->count()}}">
                                                                                     #{{$order->bill_id}}
                                                                                     <br>
                                                                                     (<span style="font-size: 12px;">Ngày đặt: {{ date('d-m-Y', strtotime($item->created_at))}}</span>)
@@ -309,9 +295,6 @@
                                                                                            class="text-success"><i
                                                                                                 class="icon text-success fa fa-shopping-basket"></i> {{$item->products->seller->store_name}}
                                                                                         </a> <br> <br>
-{{--                                                                                        <span class="mess-shop-cart"><i--}}
-{{--                                                                                                class="icon fa fa-commenting"--}}
-{{--                                                                                                style="margin-right: 3px"></i></span>--}}
                                                                                     </figcaption>
                                                                                 </figure>
                                                                             </td>
@@ -333,7 +316,6 @@
                                                                                                 đ / sản phẩm</small>
                                                                                         @endif
                                                                                     </div> <!-- price-wrap .// -->
-                                                                                    {{--                                                                    <del class="text-muted">{{number_format($order->products->original_price, 0, '', '.')}}đ</del>--}}
                                                                                 </div> <!-- price-wrap .// -->
                                                                             </td>
                                                                             @if($item->process_status == '0')

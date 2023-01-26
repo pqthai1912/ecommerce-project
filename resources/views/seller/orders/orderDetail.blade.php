@@ -19,7 +19,7 @@
                         </button>
                     </div>
                     <a class="navbar-brand" href="{{route('home')}}" style="font-size: 17px;"><i class="fa fa-home fa-lg" aria-hidden="true"></i></a>
-                    
+
                     <ul class="nav navbar-nav" id="notify-menu">
                         <!-- Messages: style can be found in dropdown.less-->
                         <li class="dropdown messages-menu">
@@ -34,7 +34,7 @@
                                     @endif
 
                             </a>
-                            
+
                         </li>
                     </ul>
                 </div>
@@ -105,7 +105,7 @@
                                         </div>
                                         <!-- /Billing Details -->
                                     </div>
-    
+
                                     <!-- Order Details - xong -->
                                     <div class="col-sm-6 order-details">
                                         <div class="section-title">
@@ -163,9 +163,9 @@
                                                                             đ x <span>{{$item->qty}}</span></div>
                                                                 </div>
                                                             </div>
-                                                            
+
                                                         </div>
-                                                        
+
                                                         <div style="font-size: 18px; margin-top: 10px;">Tổng tiền: <b class="text-danger">{{number_format($price_product, 0, '', '.')}}
                                                                 đ</b></div>
                                                         <div class="payment-method" style="font-size: 14px;">
@@ -195,32 +195,31 @@
                                                     @endif
                                                 @endforeach
                                             </div>
-                                                {{--                                        <input type="hidden" name="price" value="{{($sum_price < 100000) ? ($sum_price + 20000) :  $sum_price}}">--}}
                                                 <br>
                                                 <div class="order-col mt-3 mb-3">
-                                                    <div><strong>TỔNG TIỀN NHÀ BÁN HÀNG NHẬN (HÓA ĐƠN NHÁNH): </strong>
+                                                    <div><strong>TỔNG TIỀN BẠN SẼ NHẬN (HÓA ĐƠN NHÁNH): </strong>
                                                         <span><strong
                                                             class="order-total text-danger" style="font-size: 16px;">{{number_format($sum_price, 0, '', '.')}}
                                                             đ</strong></span>
                                                     </div>
                                                 </div>
                                                 <div class="order-col mt-3 mb-3">
-    
+
                                                     <div><strong>TỔNG TIỀN KHÁCH TRẢ (HÓA ĐƠN CHÍNH): </strong>
                                                         <span><strong
                                                             class="order-total text-warning" style="font-size: 16px;">{{number_format($order->price, 0, '', '.')}}
                                                             đ</strong></span>
-                                                    
+
                                                     </div>
                                                     <small>(Tổng tiền của hóa đơn bao gồm của nhiều sản phẩm ở nhiều của
                                                         hàng khác nhau)</small>
                                                 </div>
                                         </div>
-    
+
                                     </div>
                                 <!-- /Order Details -->
                                 </div>
-                                
+
                         </div>
                     </div>
                 </div>

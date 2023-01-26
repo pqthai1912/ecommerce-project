@@ -32,7 +32,9 @@ return new class extends Migration
 //            $table->mediumText('meta_title');
 //            $table->mediumText('meta_keywords');
             $table->string('other_attribute')->nullable();
-            $table->integer('average_star')->default('0');
+            $table->integer('average_star')->default('0')->nullable();
+            $table->bigInteger('sold')->default('0')->nullable();
+
             // rate, đã bán dc bn
 
             // seller

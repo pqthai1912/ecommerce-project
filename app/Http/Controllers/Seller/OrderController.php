@@ -63,7 +63,7 @@ class OrderController extends Controller
                         }
                     }
                     return  '<b class="text-danger">'.number_format($sum, 0, '', '.'). 'đ'.'</b>';
-                    
+
                 })
                 ->addColumn('name_client', function($row){
                     return $row->name;
@@ -76,7 +76,7 @@ class OrderController extends Controller
                             $status = '';
                             switch ($row->process_status){
                                 case(0): {
-                                    $status =  'Đang chờ xác nhận';
+                                    $status =  'Chờ xác nhận';
                                     break;
                                 }
                                 case(1): {

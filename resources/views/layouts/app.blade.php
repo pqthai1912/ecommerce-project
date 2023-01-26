@@ -117,6 +117,14 @@
             white-space: nowrap;
             text-overflow: ellipsis;
         }
+        .ui-autocomplete {
+            max-height: 200px;
+            overflow-y: auto;
+            /* prevent horizontal scrollbar */
+            overflow-x: hidden;
+            /* add padding to account for vertical scrollbar */
+            padding-right: 20px;
+        }
     </style>
 
     @stack('javascript')
@@ -155,8 +163,13 @@
                             <div class="header-search ">
                                 <form id="search-form" method="Post" action="{{route('searchPost')}}">
                                     @csrf
+                                    <input type="hidden" name="postSearch" value="postSearch">
                                     <input class="form-control" id="input-search" name="product_name"
-                                           placeholder="Nhập gì đó để tìm kiếm.." style="width: 100%;">
+                                           placeholder="Nhập gì đó để tìm kiếm.." style="width: 100%;"
+                                           @if (Session::has('search_key'))
+                                                value="{{Session::get('search_key')}}"
+                                           @endif
+                                    >
                                     <button type="submit">Search</button>
                                 </form>
                             </div>
@@ -197,24 +210,27 @@
                                         </a>
                                     </div>
                                     <div>
-                                        <a href="{{route('cart.index')}}">
-                                            <i class="fa fa-shopping-cart" style="font-size: 22px;"></i>
-                                            <span>Giỏ hàng</span>
-                                            @if($count_cart = App\Models\Cart::where(['user_id'=>Auth::user()->id])->count())
-                                                @if($count_cart > 0)
-                                                    <div id="qty-cart" class="qty">{{$count_cart}}</div>
+                                        @if(Auth::user()->role === 'user')
+                                            <a href="{{route('cart.index')}}">
+                                                <i class="fa fa-shopping-cart" style="font-size: 22px;"></i>
+                                                <span>Giỏ hàng</span>
+                                                @if($count_cart = App\Models\Cart::where(['user_id'=>Auth::user()->id])->count())
+                                                    @if($count_cart > 0)
+                                                        <div id="qty-cart" class="qty">{{$count_cart}}</div>
+                                                    @endif
                                                 @endif
-                                            @endif
-                                        </a>
+                                            </a>
+                                        @endif
                                     </div>
                                     <ul class="header-links pull-right">
-                                        <li class="nav-item dropdown">
+                                        <li class="nav-item dropdown text-center">
                                             <span style="color: white; font-size: 1.25em;">Xin chào,</span> <br>
                                             <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
                                                 <b style="color: white; font-size: 1.25em;">
-                                                    {{(count(explode(' ', Auth::user()->name)) > 1) ?
-                                                         explode(' ', Auth::user()->name)[0] .' '. last(explode(' ', Auth::user()->name))
-                                                        : explode(' ', Auth::user()->name)[0]}}
+{{--                                                    {{(count(explode(' ', Auth::user()->name)) > 1) ?--}}
+{{--                                                         explode(' ', Auth::user()->name)[0] .' '. last(explode(' ', Auth::user()->name))--}}
+{{--                                                        : explode(' ', Auth::user()->name)[0]}}--}}
+                                                    {{ explode(' ', Auth::user()->name)[count(explode(' ', Auth::user()->name))-1]}}
                                                 </b>
                                             </a>
 

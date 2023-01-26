@@ -198,22 +198,24 @@ class FrontendController extends Controller
             }elseif($sort_filter == 'high-to-low'){
                 $products_search = $products_search->orderBy('selling_price', 'DESC');
             }else{
-                $products_search = $products_search->orderBy('average_star', 'Desc');
+                $products_search = $products_search->orderBy('average_star', 'DESC');
             }
         }else{
-            $products_search = $products_search->orderBy('average_star', 'Desc');
+            $products_search = $products_search->orderBy('average_star', 'DESC');
         }
 
-        $products_search = $products_search->paginate(10);
+        $products_search = $products_search->paginate(12); // cứ 12 sản phẩm là 1 trang
 
         return view('frontend.search', compact('products_search'));
     }
     public function searchPost(Request $request)
     {
-        // có thể xử lý những thứ khác như catogry ở đây
-        $searched_product = $request->product_name;
-
-        Session::put('search_key',$searched_product);
+        $this->clearSession();
+        if($request->postSearch){
+            Session::put('search_key',$request->product_name); // nếu có thì mới đặt lại giá trị mới
+        }
+        // 1 form
+        // có thể xử lý những thứ khác như catogory ở đây
         Session::put('category_filter',$request->category_checked);
         Session::put('price_min',$request->price_min);
         Session::put('price_max',$request->price_max);
@@ -225,12 +227,7 @@ class FrontendController extends Controller
     public function clearSearch()
     {
         // clear tat ca tim kiem
-        Session::forget('search_key');
-        Session::forget('category_filter');
-        Session::forget('price_min');
-        Session::forget('price_max');
-        Session::forget('brand_filter');
-        Session::forget('sort_filter');
+        $this->clearSession();
 
         return redirect()->route('search');
     }
@@ -259,9 +256,20 @@ class FrontendController extends Controller
 
     // nav header
     public function getByCategory($id){
+        // bỏ search để tránh sai khi filter
+        $this->clearSession();
+
         // set session before go search
         Session::put('category_filter', [$id]); // neu an qua the loai khac, no se replace lai biến này
         return redirect()->route('search');
+    }
+
+    private function clearSession(){
+        Session::forget('search_key');
+        Session::forget('price_min');
+        Session::forget('price_max');
+        Session::forget('brand_filter');
+        Session::forget('sort_filter');
     }
 
 }

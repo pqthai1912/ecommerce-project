@@ -25,19 +25,6 @@ class ConfirmController extends Controller
         $order = Order::findOrFail($id);
         //Xử lý cộng lại số lượng sản phẩm cho đơn hàng đã bị hủy
             // cần xử lý 1 vòng lặp for để lấy id r check vs id dưới
-//            if($order_items->exists()){
-//                foreach ($order_items as $order_item){
-////                    $qty_product = $order_item->products->qty;
-//                    // tăng số lượng sản phẩm lên lại
-//                    $order_item->products()->update(
-//                        ['id' => $order_item->product_id], // điều kiện update??
-//                        ['qty' => $order_item->qty]);
-//                } // cần fix chỗ này là xong
-
-//                $order->delete();
-
-//                return response()->json(['status'=>3,'message'=>'Đã hủy đơn hàng này.', 'id' =>$id]);
-//            }
             DB::transaction(function () use ( $order) {
 //                $product_order = $order->order_items->pluck('product_id','qty')->toArray();
                 $product_order = $order->order_items()->select('product_id','qty')->get();
@@ -51,9 +38,20 @@ class ConfirmController extends Controller
         return response()->json(['status'=>3,'message'=>'Đã hủy đơn hàng này.', 'id' =>$id]);
     }
 
+    // khi đơn hàng đã giao tới-> client accept->history
     public function acceptPayment($id)
     {
-        OrderItem::findOrfail($id)->update(['process_status'=>'3']); // đã giao
+        DB::transaction(function () use ($id) {
+            OrderItem::findOrfail($id)->update(['process_status'=>'3']); // đã giao
+            // cập nhật lại số lượng đã bán
+            $orderItem = OrderItem::where('id',$id)->first();
+//            foreach($orderItem as $item){
+//                $product = Product::where('id', $item->product_id)->first();
+//                Product::where('id', $orderItem->product_id)->update(['sold'=>$product->sold + 1]);
+//            }
+            $product = Product::where('id', $orderItem->product_id)->first();
+            Product::where('id', $orderItem->product_id)->update(['sold'=>$product->sold + 1]);
+        });
         return redirect()->route('home')->with('success', 'Đơn hàng đã được giao thành công. Cám ơn bạn đã chọn mua hàng ở DT Ecommerce.');
     }
 }

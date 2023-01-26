@@ -26,9 +26,6 @@ class CheckoutController extends Controller
 
     public function store(Request $request, $prod_checked)
     {
-        // thuc hien luu thong tin len don dat hang
-        $product_checked = json_decode(urldecode($prod_checked));
-        $unique_id = time() . mt_rand() . Auth::user()->id;
 
         // custom lỗi
         $messages = [
@@ -61,6 +58,10 @@ class CheckoutController extends Controller
                $validator->errors()->first()
             ); // withInput() để lấy lại các trường đã nhập trc đó kết hợp vs old('name') bên kia
         }
+
+        // thuc hien luu thong tin len don dat hang
+        $product_checked = json_decode(urldecode($prod_checked));
+        $unique_id = date('YmdHis') . mt_rand() . Auth::user()->id;
 
         // kiểm tra số lượng hàng 1 lần nữa vì có thể 2+ đang mua cùng lúc
         foreach ($product_checked as $cart_id){
