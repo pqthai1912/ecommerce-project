@@ -31,16 +31,13 @@ class HomeController extends Controller
     public function index(Request $request)
     {
         $product_arrivals = Product::where('status','1')
-            ->where('created_at', '>=', date('Y-m-d', strtotime(config('app.new_arrival')))) // 6 tuần đổ lại
-            ->take(10)->get();
-        $product_limit = Product::where('trending','1')->where('status','1')->take(10)->get();
+            ->where('created_at', '>=', date('Y-m-d', strtotime(config('app.new_arrival')))) // 6 tuần đổ lại cua 10 sp
+            ->orderBy('created_at', 'DESC')->take(10)->get(); // do lay 10 sp nen nó sẽ cắt ngang theo thứ tự tăng dần -> đảo ngược thành giảm dần
+        $product_limit = Product::where('trending','1')->where('status','1')->orderBy('created_at', 'DESC')->take(10)->get(); //cua 10 sp
 
-        $list_random = ['trending','created_at','average_star','selling_price']; // 'category_id','brand'-> đây là many -> trùng product nếu dùng 2 cái này
-        $key = array_rand($list_random);
-        $value = $list_random[$key];
-        $products_recommend = Product::orderBy($value, 'DESC')->distinct()->paginate(6); // khi chạy vòng for khi gọi 1 lần sẽ giảm 1 lenghth xuống
-
-        if ($request->ajax()) {
+        if ($request->ajax() && Session::has('recommend')) {
+            $random_value = Session::get('recommend');
+            $products_recommend = Product::orderBy($random_value, 'DESC')->orderBy('id', 'ASC')->paginate(6); // khi chạy vòng for khi gọi 1 lần sẽ giảm 1 lenghth xuống
             $html = '<div class="col-md-12"><div class="row">';
             foreach ($products_recommend as $product) {
                 $html .= '<div class="col-md-2 col-sm-3 col-xs-6"><div class="product"><div class="product-img">';
@@ -74,6 +71,12 @@ class HomeController extends Controller
 
             return response()->json(['data'=>$html, 'count_data'=> count($products_recommend)]);
         }
+
+        // tạo 1 giá trị random khi refresh page để phục vụ việc ajax khi load more
+        $list_random = ['trending','created_at','average_star','selling_price']; // 'category_id','brand'-> đây là many -> trùng product nếu dùng 2 cái này
+        $key = array_rand($list_random);
+        $value = $list_random[$key];
+        Session::put('recommend',$value);
         // kiểm tra user có hay k
         if (Auth::check()){
             $user = Auth::user();
