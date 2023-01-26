@@ -23,7 +23,7 @@
                         </button>
                     </div>
                     <a class="navbar-brand" href="{{route('home')}}" title="Đến trang chủ" style="font-size: 17px;"><i class="fa fa-home fa-lg" aria-hidden="true"></i></a>
-                    
+
                     <ul class="nav navbar-nav" id="notify-menu">
                         <!-- Messages: style can be found in dropdown.less-->
                         <li class="dropdown messages-menu">
@@ -38,7 +38,7 @@
                                     @endif
 
                             </a>
-                            
+
                         </li>
                     </ul>
 
@@ -102,7 +102,7 @@
                                     <th><b>STT</b></th>
                                     <th><b>Thời gian</b></th>
                                     <th><b>Doanh thu</b></th>
-                                    <th><b>Tổng hóa đơn</b></th>
+                                    <th><b>Tổng sản phẩm đã bán</b></th>
                                     </thead>
                                     <tbody>
                                     {{--Ajax fetch data here--}}

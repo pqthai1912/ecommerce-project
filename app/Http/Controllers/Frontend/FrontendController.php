@@ -208,6 +208,7 @@ class FrontendController extends Controller
 
         return view('frontend.search', compact('products_search'));
     }
+
     public function searchPost(Request $request)
     {
         $this->clearSession();

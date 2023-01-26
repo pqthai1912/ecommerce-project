@@ -430,7 +430,7 @@
                                                 @if(Auth::user())
                                                     @if(Auth::user()->role == 'user')
                                                         {{--Ngan admin vs seller mua hang--}}
-                                                            <button class="primary-btn" type="submit">Submit</button>
+                                                            <button class="primary-btn" type="submit">Gửi đánh giá</button>
                                                     @endif
                                                 @else
                                                     <a type="button" class="primary-btn" href="{{route('login')}}">Đăng nhập để đánh giá</a>

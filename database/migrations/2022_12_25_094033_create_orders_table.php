@@ -17,7 +17,7 @@ return new class extends Migration
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
 //            $table->json('carts');
-            $table->unsignedBigInteger('bill_id');
+            $table->string('bill_id')->unique();
             $table->unsignedBigInteger('user_id');
             $table->string('name');
             $table->string('email');

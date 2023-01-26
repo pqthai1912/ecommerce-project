@@ -68,7 +68,7 @@
                                             </div>
                                             <div class="form-group">
                                                 <label>Mã hóa đơn:</label>
-                                                <span><b>{{$order->bill_id}}</b></span>
+                                                <span><b>#{{$order->bill_id}}</b></span>
                                             </div>
                                             <div class="form-group">
                                                 <label>Ngày đặt:</label>

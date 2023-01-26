@@ -113,16 +113,19 @@ class HomeController extends Controller
             // nếu có session
             if(Session::get('start_date') || Session::get('end_date')){
                 if($start = Session::get('start_date')){
-                    $data = $data->where('order_items.created_at', '>=',  date('Y-m-d', strtotime($start))); // format lại cho tương ứng do jquery là dmy còn đây là ymd
+                    $data = $data->where('order_items.created_at', '>=',  date('Y-m-d H:i:s', strtotime($start))); // format lại cho tương ứng do jquery là dmy còn đây là ymd
                 }
                 if($end = Session::get('end_date')){
-                    $data = $data->where('order_items.created_at', '<=', date('Y-m-d', strtotime($end)));
+                    $data = $data->where('order_items.created_at', '<=', date('Y-m-d H:i:s', strtotime($end)));
                 }
             }else{
                 // hiển thị khoảng thời gian bán hàng trong 1 tuần
-                $data = $data->where('order_items.created_at', '>=', date('Y-m-d', strtotime("-1 week")));
-                $data = $data->where('order_items.created_at', '<=', date("Y-m-d"));
+
+//                $data = $data->where('order_items.created_at', '>=', date('Y-m-d H:i:s', strtotime("-1 week")));
+//                $data = $data->where('order_items.created_at', '<=', date("Y-m-d H:i:s"));
+                $data = $data->whereBetween('order_items.created_at', [date('Y-m-d H:i:s', strtotime("-1 week")), date("Y-m-d H:i:s")]);
             }
+//            dd(date("Y-m-d H:i:s"));
             $data = $data->selectRaw('DATE(order_items.created_at) as date, sum(order_items.qty*products.selling_price) as sum, count(*) as bill')
                 ->groupBy('date')
                 ->get('date', 'sum', 'bill'); // show date(y/m/d), sum_price, bill_count

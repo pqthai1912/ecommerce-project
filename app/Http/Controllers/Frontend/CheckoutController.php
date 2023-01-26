@@ -61,7 +61,7 @@ class CheckoutController extends Controller
 
         // thuc hien luu thong tin len don dat hang
         $product_checked = json_decode(urldecode($prod_checked));
-        $unique_id = date('YmdHis') . mt_rand() . Auth::user()->id;
+        $unique_id = date('Ymd') . mt_rand() . Auth::user()->id;
 
         // kiểm tra số lượng hàng 1 lần nữa vì có thể 2+ đang mua cùng lúc
         foreach ($product_checked as $cart_id){

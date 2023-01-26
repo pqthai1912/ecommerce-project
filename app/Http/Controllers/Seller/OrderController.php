@@ -30,7 +30,7 @@ class OrderController extends Controller
                 ->where('sellers.id', Auth::user()->profileSeller->id) // tim dung id cua seller
                 ->orderBy('order_items.created_at','desc')
                 ->groupBy('order_id') // nên sẽ ẩn đi 1 cột?
-                ->get();
+                ->get(['*','orders.name']);
 
             return Datatables::of($data)
                 ->addColumn('DT_RowIndex', function($row){

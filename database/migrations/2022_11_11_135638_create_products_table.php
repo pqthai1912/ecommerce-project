@@ -29,8 +29,6 @@ return new class extends Migration
 
             $table->tinyInteger('status');
             $table->tinyInteger('trending');
-//            $table->mediumText('meta_title');
-//            $table->mediumText('meta_keywords');
             $table->string('other_attribute')->nullable();
             $table->integer('average_star')->default('0')->nullable();
             $table->bigInteger('sold')->default('0')->nullable();

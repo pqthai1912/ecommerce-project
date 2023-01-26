@@ -25,7 +25,7 @@
               </button>
             </div>
             <a class="navbar-brand" href="{{route('home')}}" title="Đến trang chủ" style="font-size: 17px;"><i class="fa fa-home fa-lg" aria-hidden="true"></i></a>
-                    
+
             <ul class="nav navbar-nav" id="notify-menu">
                 <!-- Messages: style can be found in dropdown.less-->
                 <li class="dropdown messages-menu">
@@ -40,7 +40,7 @@
                             @endif
 
                     </a>
-                    
+
                 </li>
             </ul>
           </div>
@@ -76,56 +76,12 @@
 
                                   </tbody>
                               </table>
-{{--                              <div class="clearfix">--}}
-{{--                                  <ul class="pagination" style="float:right">--}}
-{{--                                      <li class="page-item"><a href="#" class="page-link">Previous</a></li>--}}
-{{--                                      <li class="page-item active"><a href="#" class="page-link">1</a></li>--}}
-{{--                                      <li class="page-item"><a href="#" class="page-link">2</a></li>--}}
-{{--                                      <li class="page-item"><a href="#" class="page-link">3</a></li>--}}
-{{--                                      <li class="page-item"><a href="#" class="page-link">4</a></li>--}}
-{{--                                      <li class="page-item"><a href="#" class="page-link">5</a></li>--}}
-{{--                                      <li class="page-item"><a href="#" class="page-link">Next</a></li>--}}
-{{--                                  </ul>--}}
-{{--                              </div>--}}
                           </div>
                       </div>
                   </div>
               </div>
           </div>
       </div>
-        {{--Modal box CRD--}}
-        {{-- <div class="modal fade" id="ajaxModel" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h4 class="modal-title" id="modelHeading"></h4>
-                    </div>
-                    <div class="modal-body">
-                        <form id="productForm" name="productForm" class="form-horizontal">
-                            <input type="hidden" name="product_id" id="product_id">
-                            <div class="form-group">
-                                <label for="name" class="col-sm-2 control-label">Name</label>
-                                <div class="col-sm-12">
-                                    <input type="text" class="form-control" id="name" name="name" placeholder="Enter Name" value="" maxlength="50" required="">
-                                </div>
-                            </div>
-
-                            <div class="form-group">
-                                <label class="col-sm-2 control-label">Details</label>
-                                <div class="col-sm-12">
-                                    <textarea id="detail" name="detail" required="" placeholder="Enter Details" class="form-control"></textarea>
-                                </div>
-                            </div>
-
-                            <div class="col-sm-offset-2 col-sm-10">
-                                <button type="submit" class="btn btn-primary" id="saveBtn" value="create">Save changes
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div> --}}
     </div>
 
     <script type="text/javascript">
