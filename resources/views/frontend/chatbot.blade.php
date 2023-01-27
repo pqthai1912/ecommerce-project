@@ -5,8 +5,6 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/botman-web-widget@0/build/assets/css/chat.min.css">
     <link rel="stylesheet" href="//code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
-    <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
-    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
     <style>
         html, body {
             color: #636b6f;
@@ -22,10 +20,22 @@
         #botmanChatRoot{
             height: 400px;
         }
+        .ui-autocomplete {
+            max-height: 200px;
+            overflow-y: auto;
+            /* prevent horizontal scrollbar */
+            overflow-x: hidden;
+            /* add padding to account for vertical scrollbar */
+            padding-right: 20px;
+        }
     </style>
 </head>
 <body>
-<script id="botmanWidget" src='https://cdn.jsdelivr.net/npm/botman-web-widget@0/build/js/chat.js'></script>
+<script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+{{--    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>--}}
+<script src="{{ asset('js/jquery-ui.min.js') }}"></script>
+{{--<script id="botmanWidget" src='https://cdn.jsdelivr.net/npm/botman-web-widget@0/build/js/chat.js'></script>--}}
+<script id="botmanWidget" src="{{ asset('js/chatbot.min.js') }}"></script>
 <script>
     // $.ajaxSetup({
     //     headers: {
@@ -36,7 +46,11 @@
         var availableTags = [
             "Xin chào",
             "Bán gì",
-            "Thanh toán",
+            "Mua hàng, đặt hàng",
+            "Chăm sóc, hỗ trợ",
+            "Đánh giá, bình luận",
+            "Nâng cấp thành nhà bán hàng, muốn bán hàng",
+            "Thanh toán sản phẩm",
             "Tiền mặt, COD, thanh toán khi nhận hàng",
             "Online, thẻ, ngân hàng",
             "Tạo tài khoản, đăng ký",

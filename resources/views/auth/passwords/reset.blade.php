@@ -37,11 +37,11 @@
                     <label for="email">{{ __('Email') }}</label>
                   </div>
                   <div class="form-floating mb-3">
-                    <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" placeholder="Enter Your Password" name="password" required autocomplete="new-password" autofocus>
+                    <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" placeholder="Nhập Mật khẩu" name="password" required autocomplete="new-password" autofocus>
                     <label for="password">Mật khẩu</label>
                   </div>
                   <div class="form-floating mb-3">
-                    <input id="password-confirm" type="password" class="form-control" name="password_confirmation" placeholder="Enter Your Confirm Password" required autocomplete="new-password">
+                    <input id="password-confirm" type="password" class="form-control" name="password_confirmation" placeholder="Nhập Xác nhận mật khẩu" required autocomplete="new-password">
                     <label for="email">Xác nhận mật khẩu</label>
                   </div>
                   <div class="d-grid pt-1 mb-2">
