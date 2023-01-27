@@ -119,7 +119,7 @@
 </div>
 <!-- /HOT DEAL SECTION -->
 
-<!-- SECTION TÌM KIẾM HÀNG ĐẦU -- Xong -->
+<!-- SECTION XU HƯỚNG -- Xong -->
 <div class="section">
     <!-- container -->
     <div class="container">
@@ -128,7 +128,7 @@
             <!-- section title -->
             <div class="col-md-12">
                 <div class="section-title">
-                    <h3 class="title">TÌM KIẾM HÀNG ĐẦU</h3>
+                    <h3 class="title">XU HƯỚNG</h3>
                     <ul class="section-tab-nav tab-nav">
                         <div id="slick-nav-2" class="products-slick-nav"></div>
                     </ul>
