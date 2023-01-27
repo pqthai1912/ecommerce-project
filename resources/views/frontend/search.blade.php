@@ -172,9 +172,11 @@
                                             @else
                                                 <img src="{{url('/img/giftbox.png')}}" alt="">
                                             @endif
-                                            <div class="product-label">
-                                                <span class="new">NEW</span>
-                                            </div>
+                                            @if ($product->created_at >= date('Y-m-d', strtotime(config('app.new_arrival'))) )
+                                                <div class="product-label">
+                                                    <span class="new">NEW</span>
+                                                </div>
+                                            @endif
                                         </div>
                                         <div class="product-body">
                                             <strong>
