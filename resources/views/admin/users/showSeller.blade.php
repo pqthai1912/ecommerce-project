@@ -46,13 +46,13 @@
                   <div class="col-md-6 pr-1">
                     <div class="form-group">
                         <label>Họ tên</label>
-                        <input type="text" class="form-control" disabled="" placeholder="Username" value="{{$seller->name}}">
+                        <input type="text" class="form-control" disabled="" placeholder="Họ tên" value="{{$seller->name}}">
                     </div>
                   </div>
                   <div class="col-md-6 pl-1">
                     <div class="form-group">
                       <label for="identity_card">CCCD/CMND</label>
-                      <input type="text" class="form-control" disabled="" placeholder="identity_card" value="{{$seller->identity_card}}">
+                      <input type="text" class="form-control" disabled="" placeholder="CCCD/CMND" value="{{$seller->identity_card}}">
                     </div>
                   </div>
                 </div>
@@ -60,7 +60,7 @@
                   <div class="col-md-6 pr-1">
                     <div class="form-group">
                       <label>Tên cửa hàng</label>
-                      <input type="text" class="form-control" disabled="" placeholder="store_name" value="{{$seller->store_name}}">
+                      <input type="text" class="form-control" disabled="" placeholder="Tên cửa hàng" value="{{$seller->store_name}}">
                     </div>
                   </div>
                   <div class="col-md-6 pl-1">
@@ -74,7 +74,7 @@
                   <div class="col-md-12">
                     <div class="form-group">
                       <label>Số điện thoại</label>
-                      <input type="text" class="form-control" disabled="" placeholder="Home Address" value="{{$seller->phone}}">
+                      <input type="text" class="form-control" disabled="" placeholder="Số điện thoại" value="{{$seller->phone}}">
                     </div>
                   </div>
                 </div>
@@ -82,7 +82,7 @@
                   <div class="col-md-12">
                     <div class="form-group">
                       <label>Địa chỉ bán hàng</label>
-                      <input type="text" class="form-control" disabled="" placeholder="Home Address" value="{{$seller->address}}">
+                      <input type="text" class="form-control" disabled="" placeholder="Địa chỉ bán hàng" value="{{$seller->address}}">
                     </div>
                   </div>
                 </div>
