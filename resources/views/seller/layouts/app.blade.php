@@ -8,7 +8,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" type="image/png" href= "{{url('/img/logoStore.png')}}">
 
-    <title>{{ config('app.name', 'DT store - Admin') }}</title>
+    <title>DT Ecommerce</title>
 
     <!-- Scripts -->
     <script src="{{ asset('js/app.js') }}" defer></script>

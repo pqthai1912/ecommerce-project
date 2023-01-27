@@ -34,19 +34,13 @@
                 </div>
 
             </div>
-            <div class="col-xs-12 col-md-12" style="padding: 0 0 0 5vw;">
-                <ul class="nav nav-tabs" style="margin-top: 20px;">
-                    <li class="active"><a class="cart-menu" data-toggle="tab" href="#allProduct" style="color: rgb(0, 183, 255);">Tất cả sản phẩm</a></li>
-{{--                    <li class=""><a data-toggle="tab" href="#type1" style="color: rgb(0, 183, 255);">Thể loại 1</a></li>--}}
-{{--                    <li ><a data-toggle="tab" href="#type2" style="color: rgb(0, 183, 255);">Thể loại 2</a></li>--}}
-                </ul>
-            </div>
+            
         </div>
     </div>
 </div>
 
 <div class="tab-content">
-    <div id="allProduct" class="tab-pane fade in active">
+    <div id="allProduct">
       <main class="main-content">
         <!-- SECTION -->
         <div class="section">
@@ -54,6 +48,9 @@
             <div class="container">
                 <!-- row -->
                 <div class="row">
+                    <div class="col-md-12">
+                        <h3 class="title">TẤT CẢ SẢN PHẨM</h3>
+                    </div>
                     <!-- Products tab & slick -->
 {{--                    <div class="col-md-12">--}}
 {{--                        <div class="row">--}}
@@ -109,7 +106,7 @@
                 <div class="col-md-12">
                     <div class="hot-deal">
                         <button class="primary-btn cta-btn" id="load-more" data-paginate="2">Xem thêm</button>
-                        <p class="invisible">Hết sản phẩm.</p>
+                        <p class="invisible" style="font-size: 16px; padding: 8px; background-color:#ff6348; border-radius: 20px; color: white;">Hết sản phẩm.</p>
                     </div>
                 </div>
             </div>

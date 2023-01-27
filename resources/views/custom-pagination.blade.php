@@ -6,7 +6,7 @@
                 <a class="page-link" href="#" tabindex="-1">Trước</a>
             </li>
         @else
-            <li class="page-item"><a class="page-link" href="{{ $paginator->previousPageUrl() }}">Sau</a></li>
+            <li class="page-item"><a class="page-link" href="{{ $paginator->previousPageUrl() }}">Trước</a></li>
         @endif
 
         @foreach ($elements as $element)
@@ -30,11 +30,11 @@
 
         @if ($paginator->hasMorePages())
             <li class="page-item">
-                <a class="page-link" href="{{ $paginator->nextPageUrl() }}" rel="next">Next</a>
+                <a class="page-link" href="{{ $paginator->nextPageUrl() }}" rel="next">Sau</a>
             </li>
         @else
             <li class="page-item disabled">
-                <a class="page-link" href="#">Next</a>
+                <a class="page-link" href="#">Sau</a>
             </li>
         @endif
     </ul>

@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Home DT Ecommerce</title>
+    <link rel="icon" type="image/png" href="{{asset('img/DT-Ecom.png')}}">
+    <title>DT Ecommerce</title>
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
@@ -226,7 +227,7 @@
                                         <li class="nav-item dropdown text-center">
                                             <span style="color: white; font-size: 1.25em;">Xin chào,</span> <br>
                                             <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                                                <b style="color: white; font-size: 1.25em;">
+                                                <b style="color: #fddd6b; font-size: 1.25em;">
 {{--                                                    {{(count(explode(' ', Auth::user()->name)) > 1) ?--}}
 {{--                                                         explode(' ', Auth::user()->name)[0] .' '. last(explode(' ', Auth::user()->name))--}}
 {{--                                                        : explode(' ', Auth::user()->name)[0]}}--}}
