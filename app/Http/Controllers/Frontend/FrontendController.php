@@ -269,6 +269,7 @@ class FrontendController extends Controller
         Session::forget('search_key');
         Session::forget('price_min');
         Session::forget('price_max');
+        Session::forget('category_filter'); // neu an qua the loai khac, no se replace lai biến này
         Session::forget('brand_filter');
         Session::forget('sort_filter');
     }
