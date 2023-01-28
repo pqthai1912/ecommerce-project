@@ -42,11 +42,11 @@ class ProductsController extends Controller
                     return $row->seller->name;
                 })
                 ->addColumn('action', function($row){
-                    $btn =  '<a href="'.route('product.index').'/' . $row->id.'" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="View" class="view btn btn-success btn-sm viewProduct" style="margin-right: 9px;"><i class="fa fa-eye" aria-hidden="true"></i> Xem</a>'; //dùng id này để sửa
+                    $btn =  '<a href="'.route('product.index').'/' . $row->id.'" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="View" class="view btn btn-success btn-sm viewProduct" style="margin-right: 5px;"><i class="fa fa-eye" aria-hidden="true"></i> Xem</a>'; //dùng id này để sửa
 
-                    $btn = $btn. '<a href="'.route('product.index').'/' . $row->id.'/edit" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Edit" class="edit btn btn-info btn-sm editProduct" style="margin-right: 9px;"><i class="fa fa-gavel" aria-hidden="true"></i> Sửa</a>'; //dùng id này để sửa
+                    $btn = $btn. '<a href="'.route('product.index').'/' . $row->id.'/edit" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Edit" class="edit btn btn-info btn-sm editProduct" style="margin-right: 5px;"><i class="fa fa-gavel" aria-hidden="true"></i> Sửa</a>'; //dùng id này để sửa
 
-                    return $btn.'<a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Delete" class="btn btn-danger btn-sm deleteProduct" style="margin-right: 9px;"><i class="fa fa-trash" aria-hidden="true"></i> Xóa</a>'; //dùng id này để xóa
+                    return $btn.'<a href="javascript:void(0)" data-toggle="tooltip"  data-id="'.$row->id.'" data-original-title="Delete" class="btn btn-danger btn-sm deleteProduct" style="margin-right: 0px;"><i class="fa fa-trash" aria-hidden="true"></i> Xóa</a>'; //dùng id này để xóa
 
                 })
                 ->rawColumns(['selling_price','category_id','seller_id','action'])

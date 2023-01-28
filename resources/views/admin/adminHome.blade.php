@@ -13,42 +13,42 @@
                             <h2 class="card-title text-success text-uppercase" style="margin-bottom: 30px;"> <b>Xin chào, {{Auth::user()->name}}</b></h2>
                             <div class="row">
                                 <div class="col-md-4">
-                                    <div class="card card-body" style="background-color: #0d6efd;">
+                                    <div class="card card-body" style="background-image: url({{asset('img/bg3.jpg')}});">
                                         <h4 class="text-white">Quản lý tài khoản người dùng</h4>
                                         <p class="text-white"></p>
                                         <a href="{{ route('user.index')}}" class="text-white">Xem</a>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <div class="card card-body" style="background-color: #8965e0;">
+                                    <div class="card card-body" style="background-image: url({{asset('img/bg1.jpg')}});">
                                         <h4 class="text-white">Quản lý tài khoản bán hàng</h4>
                                         <p class="text-white"></p>
                                         <a href="{{ route('seller.index')}}" class="text-white">Xem</a>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <div class="card card-body" style="background-color: #e57310;">
+                                    <div class="card card-body" style="background-image: url({{asset('img/bg2.jpg')}});">
                                         <h4 class="text-white">Quản lý loại sản phẩm</h4>
                                         <p class="text-white"></p>
                                         <a href="{{ route('category.index') }}" class="text-white">Xem</a>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <div class="card card-body" style="background-color: #16c00e;">
+                                    <div class="card card-body" style="background-image: url({{asset('img/bg4.jpg')}});">
                                         <h4 class="text-white">Quản lý sản phẩm</h4>
                                         <p class="text-white"></p>
                                         <a href="{{ route('product.index') }}" class="text-white">Xem</a>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <div class="card card-body" style="background-color: #525f7f;">
+                                    <div class="card card-body" style="background-image: url({{asset('img/bg5.jpg')}});">
                                         <h4 class="text-white">Quản lý thương hiệu</h4>
                                         <p class="text-white"></p>
                                         <a href="{{ route('brand.index') }}" class="text-white">Xem</a>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <div class="card card-body" style="background-color: #253554;">
+                                    <div class="card card-body" style="background-image: url({{asset('img/bg6.jpg')}});">
                                         <h4 class="text-white">Quản lý thuộc tính</h4>
                                         <p class="text-white"></p>
                                         <a href="{{ route('attribute') }}" class="text-white">Xem</a>
