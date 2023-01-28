@@ -84,7 +84,7 @@
                         <!-- aside Widget -->
                         <div class="aside">
                             <h3 class="aside-title">Thương hiệu</h3>
-                            <div class="checkbox-filter">
+                            <div class="checkbox-filter" style="height:300px; overflow:auto;">
                                 @foreach($brands as $brand)
                                     <div>
                                         <input type="checkbox" name="brand_checked[]" id="brand-{{$loop->index + 1}}"
@@ -120,11 +120,11 @@
 
                         {{--                </div>--}}
                         <!-- /aside Widget -->
-                        <button class="btn btn-success" style="float:right;">Áp dụng</button>
+                        <button class="btn btn-success" style="float:right; margin-top: 8px;">Áp dụng</button>
                         </form>
                         <form action="{{route('clear')}}" method="get">
                             @csrf
-                            <button type="submit" class="btn btn-danger" style="float:right; margin-right: 10px;">Xóa tất cả</button>
+                            <button type="submit" class="btn btn-danger" style="float:right; margin-right: 10px;  margin-top: 8px;">Xóa tất cả</button>
                         </form>
                     </div>
 

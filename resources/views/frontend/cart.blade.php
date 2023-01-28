@@ -15,7 +15,7 @@
                 <li class="active"><a class="cart-menu" data-toggle="tab" href="#cart">Giỏ hàng <span>
                             ({{App\Models\Cart::where(['user_id'=>Auth::user()->id])->count()}})
                         </span></a></li>
-                <li class="pending"><a data-toggle="tab" href="#pending">Tiến trình đơn hàng
+                <li class="pending"><a data-toggle="tab" href="#pending">Tình trạng đơn hàng
                         <span>({{$count_process}})</span></a></li>
                 <li><a data-toggle="tab" href="#history">Lịch sử mua hàng <span>({{$count}})</span></a></li>
             </ul>
@@ -172,8 +172,8 @@
 
                                     @else
                                         <div class="table-responsive text-center">
-                                            <div style="margin-top: 20px;"><strong>Không có sản phẩm nào trong giỏ
-                                                    hàng.</strong></div>
+                                            <div style="margin-top: 50px; color: rgb(250, 157, 27); font-size: 18px;"><strong>Không có sản phẩm nào trong giỏ
+                                                    hàng :<</strong></div>
                                         </div>
                                     @endif
                                 </div> <!-- row.// -->
@@ -205,7 +205,7 @@
                                                 {{-- Còn sản phẩm--}}
                                                 @if(($isDone === false || $c > 1) && ($d < $c))
                                                     <div class="card waiting-confirm" data-order="{{$order->id}}">
-                                                        <div class="table-responsive">
+                                                        <div class="table-responsive" style="width:75vw; height:500px; overflow:auto;">
 
                                                             <table
                                                                 class="table table-borderless table-shopping-cart cart-title">
@@ -328,14 +328,14 @@
                                                                                 @php $isCancel[] = false; @endphp
                                                                                 <td>
                                                                                     <p>Đang vận chuyển</p>
-                                                                                    <small style="color: red;">Đã nhận
-                                                                                        được hàng?</small>
+                                                                                    <small style="color: #e75b3c;"><b>Đã nhận
+                                                                                        được hàng?</b></small>
                                                                                     <form
                                                                                         action="{{route('accept',$item->id)}}"
                                                                                         method="post">
                                                                                         @csrf
                                                                                         @method('put')
-                                                                                        <button class="btn-primary"
+                                                                                        <button class="btn-success" style="border-radius: 2px; padding: 5px 10px;"
                                                                                                 onclick="return confirm('Bạn có chắc muốn thanh toán cho sản phẩm này?')">
                                                                                             Đồng ý
                                                                                         </button>
@@ -387,8 +387,8 @@
                                         </aside> <!-- col.// -->
                                     @else
                                         <div class="table-responsive text-center">
-                                            <div style="margin-top: 20px;"><strong>Không có sản phẩm nào trong giỏ
-                                                    hàng.</strong></div>
+                                            <div style="margin-top: 50px; color: rgb(27, 157, 250); font-size: 18px;"><strong>Không có sản phẩm nào trong tình trạng đơn hàng :<
+                                                    </strong></div>
                                         </div>
                                     @endif
                                 </div> <!-- row.// -->
@@ -406,7 +406,7 @@
                                     @if(count($orders_wait) > 0)
                                         <aside class="col-lg-9 col-sm-12 no-padding">
                                             <div class="card waiting-confirm" data-order="{{$order->id}}">
-                                                <div class="table-responsive">
+                                                <div class="table-responsive" style="width:75vw; height:500px; overflow:auto;">
                                                     <table
                                                         class="table table-borderless table-shopping-cart cart-title">
                                                         <thead class="text-muted">
@@ -419,7 +419,7 @@
                                                             <th scope="col">Trạng thái</th>
                                                         </tr>
                                                         </thead>
-                                                        <tbody>
+                                                        <tbody   style="overflow: hidden;">
                                                         @foreach($orders_wait as $order)
 
                                                             @foreach($order->order_items as $key => $item)
@@ -520,8 +520,7 @@
                                         </aside> <!-- col.// -->
                                     @else
                                         <div class="table-responsive text-center">
-                                            <div style="margin-top: 20px;"><strong>Không có sản phẩm nào trong giỏ
-                                                    hàng.</strong></div>
+                                            <div style="margin-top: 50px; color: rgb(138, 27, 250); font-size: 18px;"><strong>Không có sản phẩm nào trong lịch sử mua hàng :<</strong></div>
                                         </div>
                                     @endif
                                 </div> <!-- row.// -->
