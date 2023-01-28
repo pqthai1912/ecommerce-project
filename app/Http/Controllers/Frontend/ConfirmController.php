@@ -21,6 +21,7 @@ class ConfirmController extends Controller
 
     }
 
+    // hủy nguyên 1 bill
     public function cancelBill($id){
         $order = Order::findOrFail($id);
         //Xử lý cộng lại số lượng sản phẩm cho đơn hàng đã bị hủy

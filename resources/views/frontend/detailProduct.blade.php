@@ -236,7 +236,7 @@
                             border-radius:20px; transition: 0.2s all; border: 2px solid transparent">
                                 <i class="fa fa-shopping-cart" style="margin-right:5px;"></i>Nhắn tin
                             </a> --}}
-                            <a type="button" href="{{url('/chatify/'.$product->seller->id)}}" class="mess-shop-cart"><i class="icon fa fa-commenting" style="margin-right: 3px; margin-left: 0px"></i>Nhắn tin</a>
+                            <a type="button" href="{{url('/chatify/'.$product->seller->user_id)}}" class="mess-shop-cart"><i class="icon fa fa-commenting" style="margin-right: 3px; margin-left: 0px"></i>Nhắn tin</a>
                         </div>
 
                     </div>

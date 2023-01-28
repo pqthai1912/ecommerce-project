@@ -148,13 +148,16 @@ class CartController extends Controller
     {
         //
         $product_qty = $request->input('product_qty');
-        $cart =  Cart::where(['id'=> $id]);
+        $cart =  Cart::where('id', $id)->first();
         if($cart){
-            $cart->update(['qty'=>$product_qty]); // override lun
-            return response()->json(['code' => 1, 'status'=> "Giỏ hàng đã cập nhật", 'qty'=>$product_qty]);
+            if($product_qty <= $cart->products->qty){
+                Cart::where('id', $id)->update(['qty' => $product_qty]); // override lun
+                return response()->json(['code' => 1, 'status'=> "Giỏ hàng đã cập nhật", 'qty' => $product_qty]);
+            }
+            return response()->json(['code' => 2, 'status'=> $cart->products->tittle. " chỉ còn ". $cart->products->qty . " sản phẩm"]);
         }
 
-        return response()->json(['status'=>'Sản phẩm trong kho đã hết']);
+        return response()->json(['code' => 3, 'status'=>'Vui lòng thử lại sau!']);
     }
 
     /**

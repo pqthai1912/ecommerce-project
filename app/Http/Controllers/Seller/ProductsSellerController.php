@@ -77,16 +77,19 @@ class ProductsSellerController extends Controller
         // custom lỗi
         $messages = [
             'name.required' => 'Tên sản phẩm không được để trống',
-            'qty.required' => 'Số lượng không được để trống',
             'original_price.required' => 'Giá gốc không được để trống',
-            'selling_price.required' => 'Giá sau khi giảm không được để trống'
+            'selling_price.required' => 'Giá sau khi giảm không được để trống',
+            'selling_price.lt' => 'Giá sau khi giảm phải nhỏ hơn giá gốc',
+            'qty.required' => 'Số lượng không được để trống',
+
         ];
         $rules = [
             'name' => 'required',
-            'qty' => 'required',
             'original_price' => 'required',
-            'selling_price' => 'required',
+            'selling_price' => 'required|lt:original_price', // less than (<)
+            'qty' => 'required',
         ];
+
 
         // check input
         $validator = Validator::make($request->all(),$rules,$messages);
@@ -96,20 +99,6 @@ class ProductsSellerController extends Controller
 
         }
 
-//            if($request->input('colors')){
-//                foreach ($request->input('colors')as $key => $color){
-//                    $product->productColors()->create([
-//                        'product_id' => $product->id,
-//                        'color_id' => $color,
-//                        'qty' => $request->input('colorquantity')[$key] ?? 0, // mac dinh la 0
-//                    ]);
-//                }
-//            }
-//            return redirect()->route('productSeller.index')->with('success', 'Cập nhật sản phẩm thành công!');
-//
-//        }else{
-//            return redirect()->back()->with('error', 'Không tìm thấy sản phẩm với Id này');
-//        }
         // cần lưu các name của các radio về 1 array để đưa vào csdl !!!
         $attributes_checkbox = $request->attribute;
         $attributes_radio = [];
@@ -182,7 +171,7 @@ class ProductsSellerController extends Controller
                 }
             }
 
-            return redirect()->route('productSeller.index')->with('success', 'Cập nhật sản phẩm thành công!');
+            return redirect()->route('productSeller.index')->with('success', 'Thêm sản phẩm thành công!');
 
         }else{
             return redirect()->back()->with('error', 'Không thể thêm sản phẩm này.');
@@ -238,33 +227,20 @@ class ProductsSellerController extends Controller
      */
     public function update(Request $request, $product_id)
     {
-//        $product = Category::findOrFail($request->input('category_id'))->products()->where('id',$product_id)->first();
-//            if($request->input('colors')){
-//                foreach ($request->input('colors')as $key => $color){
-//                    $product->productColors()->create([
-//                        'product_id' => $product->id,
-//                        'color_id' => $color,
-//                        'qty' => $request->input('colorquantity')[$key] ?? 0, // mac dinh la 0
-//                    ]);
-//                }
-//            }
-//            return redirect()->back()->with('success', 'Cập nhật sản phẩm thành công!');
-//
-//        }else{
-//            return redirect()->back()->with('error', 'Không tìm thấy sản phẩm với Id này');
-//        }
         // custom lỗi
         $messages = [
             'name.required' => 'Tên sản phẩm không được để trống',
-            'qty.required' => 'Số lượng không được để trống',
             'original_price.required' => 'Giá gốc không được để trống',
-            'selling_price.required' => 'Giá sau khi giảm không được để trống'
+            'selling_price.required' => 'Giá sau khi giảm không được để trống',
+            'selling_price.lt' => 'Giá sau khi giảm phải nhỏ hơn giá gốc',
+            'qty.required' => 'Số lượng không được để trống',
+
         ];
         $rules = [
             'name' => 'required',
-            'qty' => 'required',
             'original_price' => 'required',
-            'selling_price' => 'required',
+            'selling_price' => 'required|lt:original_price', // less than (<)
+            'qty' => 'required',
         ];
 
         // check input

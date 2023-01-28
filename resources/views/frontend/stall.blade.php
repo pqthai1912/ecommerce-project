@@ -19,7 +19,7 @@
                             <img src="{{asset('img/logo-stall.png')}}" style="width: 100px; height: 20px; margin: 0 0 10px 5px;"/>
                        </div>
                         <div class="col-xs-12">
-                            <a class="mess-shop-cart" href="{{url('/chatify/'.$seller->id)}}">
+                            <a class="mess-shop-cart" href="{{url('/chatify/'.$seller->user_id)}}">
                                 <i class="icon fa fa-commenting" style="margin-right: 3px"></i>Nhắn tin</a>
                         </div>
                     </div>
@@ -34,7 +34,7 @@
                 </div>
 
             </div>
-            
+
         </div>
     </div>
 </div>

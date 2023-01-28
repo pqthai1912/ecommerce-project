@@ -198,6 +198,9 @@ class OrderController extends Controller
             $re_sum = $order->price - ($order_item->products->selling_price * $order_item->qty);
             if ($re_sum < 100000){
                 // thêm 20k vào hóa đơn
+                $order->update(['price'=>$re_sum + 20000]);
+            }else{
+                // cập nhật giá thôi
                 $order->update(['price'=>$re_sum]);
             }
             $order_item->delete();

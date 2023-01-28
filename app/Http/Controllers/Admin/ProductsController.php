@@ -129,15 +129,17 @@ class ProductsController extends Controller
         // custom lỗi
         $messages = [
             'name.required' => 'Tên sản phẩm không được để trống',
-            'qty.required' => 'Số lượng không được để trống',
             'original_price.required' => 'Giá gốc không được để trống',
-            'selling_price.required' => 'Giá sau khi giảm không được để trống'
+            'selling_price.required' => 'Giá sau khi giảm không được để trống',
+            'selling_price.lt' => 'Giá sau khi giảm phải nhỏ hơn giá gốc',
+            'qty.required' => 'Số lượng không được để trống',
+
         ];
         $rules = [
             'name' => 'required',
-            'qty' => 'required',
             'original_price' => 'required',
-            'selling_price' => 'required',
+            'selling_price' => 'required|lt:original_price', // less than (<)
+            'qty' => 'required',
         ];
 
         // check input
