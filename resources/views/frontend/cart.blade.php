@@ -637,37 +637,49 @@
             // cập nhật số lượng
             $('.product_qty').on('change', (e) => {
                 let cart_id = $(e.target).closest('tr').attr('data-id');
-                let qty = $(e.target).val(); // phair dung e.target
-                let product_qty = $(e.target).closest('td').attr('data-qty');
+                let qty_input = $(e.target).html();
+                let qty = parseInt($(e.target).val()); // phair dung e.target
+                let product_qty = parseInt($(e.target).closest('td').attr('data-qty'));
                 // if input value is changed, run the ajax call here
                 // console.log(qty); //lay dc
                 // console.log(cart_id);
                 let url = '{{route('cart.update', ':id')}}';
                 url = url.replace(':id', cart_id);
-                let data = {
-                    'product_qty': qty,
-                }// chua phai json format
-
+                // let data = {
+                //     'product_qty': qty,
+                // }// chua phai json format
                 if (qty <= 0) {
                     if (!confirm("Bạn có muốn xóa sản phẩm đang chọn?")) {
                         window.location.reload();
                         return false;
                     } // để ngăn việc delete nếu ấn cancel
                     deleteProductAwayCart(cart_id);
-                } else if (qty <= product_qty) {
+                } else if (qty => 0 && qty <= product_qty) {
                     $.ajax({
                         method: "PUT",
                         url: url,
                         data: {
                             'product_qty': qty,
                         },
+                        beforeSend: function () {
+                            //We add this before send to disable the button once we submit it so that we prevent the multiple click
+                            //prevent double click and disable the button after click
+                            //also added content "Processing..." to the button
+                            $(e.target).attr('disabled', true).html("Đang xử lý...");
+                        },
                         success: function (response) {
                             // then on ajax success, display the results from your backend
                             if (response.code === 1) {
-                                $(e.target).val(response.qty); // cập nhật lại giá trị
+                                // $(e.target).val(response.qty); // cập nhật lại giá trị
                                 // thay đổi lại giá tổng
                                 calculatePriceByCheckbox(); // thành công
-                            } else {
+                                // window.location.reload();
+                                $(e.target).attr('disabled', false).html(qty_input);
+                            }else if (response.code === 2) {
+                                window.location.reload();
+                                alert(response.status);
+                            }else {
+                                window.location.reload();
                                 alert(response.status);
                             }
                         },
@@ -743,6 +755,16 @@
                     }
                 })
             })
+        });
+
+        $(document).ready(function() {
+
+            $("#btnSubmit").on("click", function() {
+                var $this = $(this);
+
+                $this.attr('disabled', true);
+            });
+
         });
     </script>
 
