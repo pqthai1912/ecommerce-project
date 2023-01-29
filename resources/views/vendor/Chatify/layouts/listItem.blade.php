@@ -23,9 +23,9 @@
     <tr data-action="0">
         {{-- Avatar side khi có tin nhắn --}}
         <td style="position: relative">
-{{--            @if($user->active_status)--}}
-{{--                <span class="activeStatus"></span>--}}
-{{--            @endif--}}
+            @if($user->active_status)
+                <span class="activeStatus"></span>
+            @endif
         <div class="avatar av-m"
          @php
              $url_image = $user->avatar;
@@ -37,7 +37,10 @@
         {{-- center side --}}
         <td>
         <p data-id="{{ $user->id }}" data-type="user">
-            {{ strlen($user->name) > 12 ? trim(substr($user->name,0,12)).'..' : $user->name }}
+            @php
+                $hide_script = strlen(strip_tags($user->name)) > 25 ? '...' : '';
+            @endphp
+            {{ substr(strip_tags($user->name),0, 25). $hide_script }}
             <span>{{ $lastMessage->created_at->diffForHumans() }}</span></p>
         <span>
             {{-- Last Message user indicator --}}
@@ -82,7 +85,7 @@
         {{-- center side --}}
         <td>
             <p data-id="{{ $user->id }}" data-type="user">
-            {{ strlen($user->name) > 12 ? trim(substr($user->name,0,12)).'..' : $user->name }}
+            {{ strlen($user->name) > 25 ? trim(substr($user->name,0,25)).'..' : $user->name }}
         </td>
 
     </tr>
