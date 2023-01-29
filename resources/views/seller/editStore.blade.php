@@ -52,7 +52,7 @@
               <div class="col-md-4">
                   <div class="card card-user m-auto">
                       <div class="card-body">
-                          <div class="picture-container">
+                          <div class="picture-container" style="padding: 12px 0px;">
                               <h6 class="">Ảnh gian hàng</h6>
                               <div class="picture">
                                   <input name="avatar_hidden" type="hidden" class="" value="{{ $seller->logo ?? '/img/logoStore.png'}}">

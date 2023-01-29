@@ -48,7 +48,7 @@
   <div class="content">
       <form action="{{route('profileSellerEdit')}}" method="post" enctype="multipart/form-data">
           @csrf
-          <div class="row">
+          <div class="row justify-content-center">
 {{--              <div class="col-md-4">--}}
 {{--                  <div class="card card-user m-auto">--}}
 {{--                      <div class="card-body">--}}
@@ -69,7 +69,7 @@
 
 {{--                  </div>--}}
 {{--              </div>--}}
-              <div class="col-md-12">
+              <div class="col-md-8">
                   <div class="card">
                       <a href="{{route('profileStore')}}" style="float: right; font-size: 1.15em;" class="text-primary m-4">Thông tin gian hàng</a>
                       <div class="card-header">

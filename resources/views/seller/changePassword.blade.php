@@ -50,7 +50,7 @@
           <div class="row justify-content-center">
               <div class="col-md-8">
                   <div class="card">
-                      <div class="card-header"><h5 class="text-primary"><b>Thay đổi mật khẩu</b></h5></div>
+                      <div class="card-header"><h5 class="text-primary text-uppercase"><b>Thay đổi mật khẩu</b></h5></div>
 
                       <form action="{{ route('changePwdSellerEdit') }}" method="POST">
                           @csrf

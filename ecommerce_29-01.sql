@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Máy chủ: 127.0.0.1
--- Thời gian đã tạo: Th1 28, 2023 lúc 11:53 AM
+-- Thời gian đã tạo: Th1 29, 2023 lúc 08:37 AM
 -- Phiên bản máy phục vụ: 10.4.24-MariaDB
 -- Phiên bản PHP: 8.0.19
 
@@ -174,7 +174,8 @@ CREATE TABLE `carts` (
 INSERT INTO `carts` (`id`, `user_id`, `product_id`, `qty`, `chosen_attribute`, `created_at`, `updated_at`) VALUES
 (102, 8, 9, 8, '[\"16\",\"40\"]', '2023-01-28 08:32:05', '2023-01-28 09:40:19'),
 (103, 8, 3, 2, '[\"14\"]', '2023-01-28 08:32:14', '2023-01-28 09:40:49'),
-(111, 11, 2, 1, '[\"19\",\"33\"]', '2023-01-28 09:33:23', '2023-01-28 09:33:23');
+(111, 11, 2, 1, '[\"19\",\"33\"]', '2023-01-28 09:33:23', '2023-01-28 09:33:23'),
+(115, 11, 37, 2, '[\"19\",\"29\"]', '2023-01-29 07:37:20', '2023-01-29 07:37:20');
 
 -- --------------------------------------------------------
 
@@ -255,11 +256,11 @@ CREATE TABLE `ch_messages` (
 
 INSERT INTO `ch_messages` (`id`, `type`, `from_id`, `to_id`, `body`, `attachment`, `seen`, `created_at`, `updated_at`) VALUES
 (1681028983, 'user', 2, 7, 'Hello', NULL, 0, '2023-01-27 14:42:59', '2023-01-27 14:42:59'),
-(1752601683, 'user', 2, 10, 'Hello', NULL, 0, '2023-01-27 14:43:08', '2023-01-27 14:43:08'),
 (1788375839, 'user', 2, 10, 'Hello', NULL, 0, '2023-01-27 14:43:18', '2023-01-27 14:43:18'),
 (1818328532, 'user', 11, 7, '...', NULL, 0, '2023-01-27 14:40:27', '2023-01-27 14:40:27'),
 (1882313451, 'user', 11, 3, 'hi shop', NULL, 1, '2023-01-27 14:39:59', '2023-01-28 08:06:49'),
 (1964095790, 'user', 11, 2, '...', NULL, 1, '2023-01-27 14:38:53', '2023-01-27 14:42:42'),
+(2020946764, 'user', 2, 9, 'hi', NULL, 0, '2023-01-29 07:28:07', '2023-01-29 07:28:07'),
 (2052648962, 'user', 2, 11, 'Hiii', NULL, 1, '2023-01-28 08:03:49', '2023-01-28 10:48:51'),
 (2097272626, 'user', 11, 9, '...', NULL, 0, '2023-01-27 14:40:40', '2023-01-27 14:40:40'),
 (2123278520, 'user', 3, 11, 'xin ch&agrave;o qu&yacute; kh&aacute;ch ạ', NULL, 0, '2023-01-28 08:12:10', '2023-01-28 08:12:10'),
@@ -1469,19 +1470,19 @@ CREATE TABLE `users` (
 
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `role`, `id_social`, `type_login`, `remember_token`, `created_at`, `updated_at`, `active_status`, `avatar`, `dark_mode`, `messenger_color`) VALUES
 (1, 'Admin', 'admin@gmail.com', '2023-01-20 08:43:57', '$2y$10$VRViIq.faN8xvmETtqOd.et5r4V.JkUXAoVDWjbpr6/BrBW1dIaca', 2, NULL, 0, 'PgopKe8VoRt8AzC0JvBVzq3Ld2s7VKMwMprIsaGMGrNN46W6PV3JHztwPfza', '2023-01-20 08:43:58', '2023-01-28 10:21:15', 0, '20230128172115.jpg', 0, '#2180f3'),
-(2, 'Fashion One', 'seller1@gmail.com', '2023-01-20 08:43:57', '$2y$10$oYn/xBLUlswZXs6g61js8O1nUd/mnQ.PzW33nIXKQMyIbkAU5uqpC', 1, NULL, 0, '3rBe3JpNCkowld0a4F7B3pgydF5WrCQnSLQVXUegHtOvD35C33MGEQbsSwL8', '2023-01-20 08:43:58', '2023-01-28 10:45:03', 0, '20230128174503.png', 1, '#2180f3'),
+(2, 'Fashion One', 'seller1@gmail.com', '2023-01-20 08:43:57', '$2y$10$oYn/xBLUlswZXs6g61js8O1nUd/mnQ.PzW33nIXKQMyIbkAU5uqpC', 1, NULL, 0, 'b3gJmkHhVL0t3fmv2guRoPDjAqLxPcDPbAMRrweyGjXA2q7itG2eU9Br2ZyH', '2023-01-20 08:43:58', '2023-01-28 10:45:03', 0, '20230128174503.png', 1, '#2180f3'),
 (3, 'High Tech', 'seller2@gmail.com', '2023-01-20 08:43:57', '$2y$10$QTH5jRI/C61qfBucRE/hq.1jTXDW/3hpskMRiz9yVHJcUJY1Ig/Wi', 1, NULL, 0, 'UUJf8PTOXlGbRU7f7aL1bWjpZJszMkt3zIOhMCMi3hu0QGeAPFLt8KmyuZO8', '2023-01-20 08:43:58', '2023-01-28 10:46:18', 0, '20230128174618.png', 1, '#2180f3'),
 (4, 'To be Young', 'seller3@gmail.com', '2023-01-20 08:43:57', '$2y$10$56z8IIUWquT65SoNlqa.ReH.0dwY8nsrkIV.93xEFchC3qJpGaXPO', 1, NULL, 0, 'xthpzY1QVqN6XwgE8nLilVTcDbMJkD69MgKbkNui9qTYhPYH04ondxDAQ6uB', '2023-01-20 08:43:58', '2023-01-28 10:47:07', 0, '20230128174707.png', 0, '#2180f3'),
-(5, 'Lưu A Bưu', 'seller4@gmail.com', '2023-01-20 08:43:57', '$2y$10$F0Q4Wx770ZR/QD5o8bSimuQXm/6FxLa51Eh.kb.PVJ2bUYq3a228a', 1, NULL, 0, 'ZvuBl0fUoXRGv8hMvu3FMA5JNxK569T2bLy883nACCchcSX8YvuOBsntrsgM', '2023-01-20 08:43:58', '2023-01-26 07:09:15', 0, 'default-avatar.png', 0, '#2180f3'),
+(5, 'Store Seller 4', 'seller4@gmail.com', '2023-01-20 08:43:57', '$2y$10$F0Q4Wx770ZR/QD5o8bSimuQXm/6FxLa51Eh.kb.PVJ2bUYq3a228a', 1, NULL, 0, 'ZvuBl0fUoXRGv8hMvu3FMA5JNxK569T2bLy883nACCchcSX8YvuOBsntrsgM', '2023-01-20 08:43:58', '2023-01-26 07:09:15', 0, 'default-avatar.png', 0, '#2180f3'),
 (6, 'Happy Cook', 'seller5@gmail.com', '2023-01-20 08:43:57', '$2y$10$S.sCEjLlhzzKFfWTt7vCRek0aB3iRFNZX5FfloFbLE6kYh/ya70su', 1, NULL, 0, 'NcnLPXA9Xxn8yngdJss9EmU9X2XrSVgbyR51LJz8TMFnSON4V9LwNSUsVAdD', '2023-01-20 08:43:58', '2023-01-28 10:47:39', 0, '20230128174739.png', 0, '#2180f3'),
 (7, 'the Half-Blood Prince', 'seller6@gmail.com', '2023-01-20 08:43:57', '$2y$10$jUU6uIK5QA8RGBehTOnY/etyVq29MeS9CQc6VG9/hGfpoAgubRAHq', 1, NULL, 0, 'Qq31hU10P65SZt0KcGORwJMT8ojqD5lPUjorI5uWHXAEp9jgKnb0DTqq8fH9', '2023-01-20 08:43:58', '2023-01-28 10:48:28', 0, '20230128174828.png', 0, '#2180f3'),
 (8, 'Nguyễn Thanh Duyod', 'user1@gmail.com', '2023-01-20 08:43:57', '$2y$10$1IjPWf.Xp9SttcPmQjn86eAgyaL8MtjLaN/vaA2phyAbizU8CqORq', 0, NULL, 0, 'GeGbidj6eU5pxzEbJgMpTSMppzmMGqdQ69RXkxsqAqxA08DJ8XMQARL5lXhm', '2023-01-20 08:43:58', '2023-01-28 08:17:15', 0, 'default-avatar.png', 0, '#2180f3'),
 (9, 'Nguyễn Thanh Phương', 'user2@gmail.com', '2023-01-20 08:43:57', '$2y$10$b2e8eX5GjeK51tb7ZYZWZ.ruEnr7fF4c/Cf6Kui148B1F4dFBvlVa', 0, NULL, 0, 'vLzuE8VKJEPCQkIUAn50mK1vLIYbXi9kEfH3yKsAAlpXzwhRIekApl5VuytM', '2023-01-20 08:43:58', '2023-01-20 08:43:58', 0, 'default-avatar.png', 0, '#2180f3'),
-(10, 'Đỗ Cao Kỳ Duyên', 'user3@gmail.com', '2023-01-20 08:43:57', '$2y$10$oy4V9G8rXfGtB7PLJRhr9OccKbhpeiRfiZemTS0cQs7XojKYcPo4G', 0, NULL, 0, '8GR67IYJ16OEW6recg2dAcXqJMEK7685wGIO5vSQCjFqyCUuwD8UFmdY9zUx', '2023-01-20 08:43:58', '2023-01-24 16:04:21', 0, 'default-avatar.png', 0, '#2180f3'),
-(11, 'Nguyễn Duy', 'nguyenduy01645@gmail.com', '2023-01-21 14:26:21', '$2y$10$gTv6KAVBbeS8ynSYc1IlH.yeNyJtCs9t916Fjw.6Vvxp2kLmQMVb.', 0, '117305488797010910257', 1, 'ADOpWvPtR9kVB1ja53DbTZwgxxOtMMWgLz5v1zam7uTAQWocniwy4sfC4NBi', '2023-01-21 14:26:21', '2023-01-28 09:50:22', 0, '20230127175036.jpg', 0, '#2180f3'),
+(10, 'Đỗ Kỳ Duyên', 'user3@gmail.com', '2023-01-20 08:43:57', '$2y$10$oy4V9G8rXfGtB7PLJRhr9OccKbhpeiRfiZemTS0cQs7XojKYcPo4G', 0, NULL, 0, 'uFtzofqRtClWpOp3FVfBqqO7nbZI0qyOwKh6kM2hMbNOciitCQSeV0qr7caP', '2023-01-20 08:43:58', '2023-01-24 16:04:21', 0, 'default-avatar.png', 0, '#2180f3'),
+(11, 'Nguyễn Duy', 'nguyenduy01645@gmail.com', '2023-01-21 14:26:21', '$2y$10$gTv6KAVBbeS8ynSYc1IlH.yeNyJtCs9t916Fjw.6Vvxp2kLmQMVb.', 0, '117305488797010910257', 1, '46ExKxEY00kNwXBpqRz4Wnc2W6QcpYNGl0u504azeFSrP3DYSzDqyQRXUTCV', '2023-01-21 14:26:21', '2023-01-29 07:31:30', 0, '20230127175036.jpg', 1, '#2180f3'),
 (12, 'Duy Duy', 'webnangcaodth@gmail.com', '2023-01-27 10:17:54', '$2y$10$HyNPMqLohP6kTQpdr4loqOvIGqQoK34ZOkuyWxgIPgkhG/0KQpQ6e', 0, NULL, 0, NULL, '2023-01-27 10:17:25', '2023-01-28 10:04:35', 0, 'default-avatar.png', 0, '#2180f3'),
 (13, 'Duy Thanh', 'thanhduyduy1412@gmail.com', '2023-01-28 09:59:40', '$2y$10$JAqbzr0wY29g0NzhyH03j.Pdmzp/hQIPaAzhPGhsu/53LYh.OF7Wi', 0, NULL, 0, NULL, '2023-01-28 09:59:14', '2023-01-28 09:59:40', 0, 'default-avatar.png', 0, '#2180f3'),
-(14, 'BMTT', 'nhosm12bmtt@gmail.com', '2023-01-28 10:16:32', '$2y$10$Apg2oDNAhWaQOQrEqdddeOvNY4ThLbsgVKMJcJVNUY4mn92DwTXQO', 1, NULL, 0, NULL, '2023-01-28 10:15:43', '2023-01-28 10:17:23', 0, 'default-avatar.png', 0, '#2180f3');
+(14, 'kaito6p', 'nhosm12bmtt@gmail.com', '2023-01-28 10:16:32', '$2y$10$Apg2oDNAhWaQOQrEqdddeOvNY4ThLbsgVKMJcJVNUY4mn92DwTXQO', 1, NULL, 0, NULL, '2023-01-28 10:15:43', '2023-01-28 10:17:23', 0, 'default-avatar.png', 0, '#2180f3');
 
 --
 -- Chỉ mục cho các bảng đã đổ
@@ -1639,7 +1640,7 @@ ALTER TABLE `brands`
 -- AUTO_INCREMENT cho bảng `carts`
 --
 ALTER TABLE `carts`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=115;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=116;
 
 --
 -- AUTO_INCREMENT cho bảng `categories`
