@@ -188,7 +188,7 @@
                     <main class="main-content">
                         <section class="summary-cart">
                             <div class="container">
-                                <div class="row">
+                                <div class="row" style="width:75vw; height:500px; overflow:auto;">
                                     @if(count($orders_wait) > 0)
                                         <aside class="col-lg-9 col-sm-12 no-padding">
                                             @php $isDone = false; @endphp
@@ -205,7 +205,7 @@
                                                 {{-- Còn sản phẩm--}}
                                                 @if(($isDone === false || $c > 1) && ($d < $c))
                                                     <div class="card waiting-confirm" data-order="{{$order->id}}">
-                                                        <div class="table-responsive" style="width:75vw; height:500px; overflow:auto;">
+                                                        <div class="table-responsive" style="width:75vw;">
 
                                                             <table
                                                                 class="table table-borderless table-shopping-cart cart-title">
