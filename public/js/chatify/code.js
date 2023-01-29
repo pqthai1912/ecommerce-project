@@ -1095,6 +1095,7 @@ function deleteMessage(id) {
         console.error("Error occurred, message can not be deleted!");
 
       sendMessageDeleteEvent(id);
+      window.location.reload();
 
       // Hide waiting alert modal
       app_modal({
