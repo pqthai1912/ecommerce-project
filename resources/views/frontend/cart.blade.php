@@ -205,7 +205,7 @@
                                                 {{-- Còn sản phẩm--}}
                                                 @if(($isDone === false || $c > 1) && ($d < $c))
                                                     <div class="card waiting-confirm" data-order="{{$order->id}}">
-                                                        <div class="table-responsive">
+                                                        <div class="table-responsive" style="width:75vw;">
 
                                                             <table
                                                                 class="table table-borderless table-shopping-cart cart-title">
