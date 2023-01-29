@@ -65,6 +65,12 @@ class RegisterStoreController extends Controller
             $finalImagePathName = $destinationPath.$fileName;
 
             $details['logo'] = $finalImagePathName;
+            // 1 bản backup để đổi avatar của seller lun
+//            $files_copy = $request->file('logo');
+//            $destinationPath_copy = 'storage/users-avatar/'; // upload path
+//            $fileName_copy = date('YmdHis') . "." . $files_copy->getClientOriginalExtension();
+//            $files_copy->move($destinationPath_copy, $fileName_copy);
+            File::copy($finalImagePathName, 'storage/users-avatar/'.$fileName);
         }else{
             // nếu k chọn ảnh thì ảnh mặc định sẽ được thêm vào
             $details['logo'] = '/img/Default_store.png';

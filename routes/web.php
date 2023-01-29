@@ -119,7 +119,7 @@ Route::group(['prefix' => 'seller'], function () {
 
         // https://localhost/ecommerce/public/seller/profile
         Route::get('profile', [ProfileController::class, 'index'])->name('profileSeller');
-        Route::post('profile', [ProfileController::class, 'update'])->name('profileSellerEdit');
+        Route::post('profile', [ProfileController::class, 'updateSeller'])->name('profileSellerEdit');
 
         Route::get('profile/store', [ProfileStoreController::class, 'index'])->name('profileStore');
         Route::post('profile/store', [ProfileStoreController::class, 'update'])->name('profileStoreEdit');

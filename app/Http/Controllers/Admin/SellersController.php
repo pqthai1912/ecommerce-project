@@ -8,6 +8,7 @@ use App\Models\Seller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Mail;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -112,6 +113,21 @@ class SellersController extends Controller
         Seller::where([
             'id' => $id
         ])->update(['approved' => '1']);
+        // khi accept, đổi luôn profile cũ (treo luôn edit profile user nếu chưa accpet), cho thành seller
+        $details = [
+            'name' => $seller->store_name,
+        ];
+        // nếu k đổi ảnh
+        if ($seller->logo == '/img/Default_store.png'){
+            $details['avatar'] = 'Default_store.png';
+        }
+        else{
+            $avatar = str_replace('assets/uploads/logo/', '', $seller->logo);
+            $details['avatar'] = $avatar;
+        }
+        User::where([
+           'id' =>  $seller->user_id
+        ])->update($details);
 
         $mailData = [
             'title' => 'Mail từ DT Ecommerce',
@@ -137,16 +153,30 @@ class SellersController extends Controller
             DB::transaction(function () use ($id) {
                 $seller = Seller::where('id',$id)->first(); // k dc gộp chung cái code 143 ở dưới
                 Seller::where('id',$id)->delete(); // khi xóa thì những bảng có khóa người là id này cũng bị xóa theo lun
-                User::where('id', $seller->user_id)->update(['role'=>'0']);
+                User::where('id', $seller->user_id)->update([
+                    'role'=>'0',
+                ]);
+                // chỉ cần xóa đi tấm ảnh
             });
             return response()->json(['success'=>'Đã xóa quyền bán hàng của tài khoản này.']);
         }
         // thực hiện xóa - chưa check vs DB transaction
         DB::transaction(function () use ($id) {
             $seller = Seller::where('id',$id)->first();
+//            $user = User::where('id',$seller->user_id)->first();
             Seller::where('id',$id)->delete();
-            $seller->user()->update(['role'=>'0']);
-
+            // xóa đi tấm ảnh trong storage và đưa về ảnh mặc định, còn name thì lấy theo tên nhà bán hàng
+            // chỉ cần xóa đi tấm ảnh
+//            if ($seller->logo != '/img/Default_store.png'){
+//                File::delete('storage/users-avatar/'.$user->avatar);
+//                File::delete(public_path('assets/uploads/logo/'.$user->avatar));
+//            }
+            User::where('id', $seller->user_id)->update([
+//                    'name' => $seller->name, // lấy theo name của seller (k cần nữa vì ban đầu nó đã chưa thay đổi)
+                'role'=>'0',
+                'avatar'=>'default-avatar.png', // quay về ảnh mặc định
+            ]);
+//            $seller->user()->update(['role'=>'0']);
             $mailData = [
                 'title' => 'Mail từ DT Ecommerce',
                 'body' => 'Chúng tôi không đồng ý cho tài khoản của bạn được bán hàng. Do thông tin của bạn không chính xác. Vui lòng kiểm tra lại và làm lại tờ đăng ký mới.'

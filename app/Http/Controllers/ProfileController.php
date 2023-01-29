@@ -87,6 +87,45 @@ class ProfileController extends Controller
         return redirect()->back()->with('success','Cập nhật thành công!');
     }
 
+    public function updateSeller(Request $request){
+        // custom lỗi
+        $messages = [
+            'name.required' => 'Tên không được để trống',
+            'identity_card.required'=> 'CMND/CCCD không được để trống',
+            'identity_card.numeric'=> 'CMND/CCCD phải là chữ số',
+            'identity_card.digits'=> 'CMND/CCCD phải đủ 12 chữ số',
+            'phone.required'=> 'Số điện thoại không được để trống',
+            'phone.numeric'=> 'Số điện thoại phải là chữ số',
+            'phone.digits'=> 'Số điện thoại phải đủ 10 chữ số',
+        ];
+        $rules = [
+            'name' => 'required',
+            'identity_card' =>'required|numeric|digits:12',
+            'phone' => 'required|numeric|digits:10',
+        ];
+
+        // check input
+        $validator = Validator::make($request->all(),$rules,$messages);
+
+        if ($validator->fails()){
+            return redirect()->back()->with('error',$validator->errors()->first());
+        }
+
+        $user = User::findOrFail(Auth::user()->id);
+
+        $details = [
+            'name' => $request->input('name'),
+            'identity_card' => $request->input('identity_card'),
+            'phone' => $request->input('phone'),
+        ];
+
+        $user->profileSeller()->updateOrCreate(
+            ['user_id'=>$user->id],
+            $details
+        );
+
+        return redirect()->back()->with('success','Cập nhật thành công!');
+    }
 
 }
 

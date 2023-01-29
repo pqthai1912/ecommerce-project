@@ -13,7 +13,7 @@ use Illuminate\Support\Str;
 
 class ProfileStoreController extends Controller
 {
-    //trả về 1 trong 3 trang profile admin/seller/client
+    //mai sửa tiếp cái gian hàng thành trang edit chính, bỏ đi cái edit hiện tại.
     /**
      * Display the specified resource.
      *
@@ -35,20 +35,13 @@ class ProfileStoreController extends Controller
         $user = Auth::user();
         // custom lỗi
         $messages = [
-            'name.required' => 'Vui lòng nhập họ tên người quản lý gian hàng',
-            'phone.required'=> 'Số điện thoại không được để trống',
-            'phone.numeric'=> 'Số điện thoại phải là chữ số',
-            'phone.digits'=> 'Số điện thoại phải đủ 10 chữ số',
             'store_name.required' => 'Vui lòng nhập tên cửa hàng',
             'store_name.unique' => 'Tên cửa hàng đã tồn tại',
             'address.required' => 'Vui lòng nhập địa chỉ',
         ];
 
         $rules = [
-            'name' => 'required',
-            'phone' => 'required|numeric|digits:10',
             'store_name' => 'required|unique:sellers,store_name,'.$user->profileSeller->id, //'email' => 'unique:table,email_column_to_check,id_to_ignore'
-            //Rule::unique('sellers')->ignoreModel($this->sellers()) // luật bỏ qua đối vs giá trị đang hiện có
             'address' => 'required',
         ];
 
@@ -60,8 +53,6 @@ class ProfileStoreController extends Controller
         }
 
         $details = [
-            'name'=>$request->input('name'),
-            'phone'=>$request->input('phone'),
             'store_name'=>$request->input('store_name'),
             'slug'=>Str::slug(strtolower($request->input('store_name'))),
             'address'=>$request->input('address'),];
@@ -76,6 +67,17 @@ class ProfileStoreController extends Controller
             $finalImagePathName = $destinationPath.$fileName;
 
             $details['logo'] = $finalImagePathName;
+
+            File::copy($finalImagePathName, 'storage/users-avatar/'.$fileName);
+            // cập nhật thông tin tương ứng trên user để backup
+            User::where('id', $user->id)->update([
+                'name' => $request->input('store_name'), // vì để tránh chatbot k nhận ảnh và tên gian hàng
+                'avatar' => $fileName
+            ]);
+        }else{
+            User::where('id', $user->id)->update([
+                'name' => $request->input('store_name'),
+            ]);
         }
 
         Seller::where('user_id', $user->id)->update($details);

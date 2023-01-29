@@ -45,7 +45,7 @@
                                 <input inputmode="numeric" oninput="this.value = this.value.replace(/\D+/g, '')" name="identity_card"  maxlength="12" value="{{ old('identity_card') }}" placeholder="CMND/CCCD" class="form-control">
                             </div>
                             <div class="form-holder">
-                                <input inputmode="numeric" oninput="this.value = this.value.replace(/\D+/g, '')"  name="phone" maxlength="10" value="{{ old('identity_card') }}" placeholder="Số điện thoại" class="form-control">
+                                <input inputmode="numeric" oninput="this.value = this.value.replace(/\D+/g, '')"  name="phone" maxlength="10" value="{{ old('phone') }}" placeholder="Số điện thoại" class="form-control">
                             </div>
                         </div>
                     </div>
@@ -53,10 +53,10 @@
                         <input type="text" placeholder="Email" class="form-control" name="email" value="{{$user->email}}" readonly>
                     </div>
                     <div class="form-holder">
-                        <input type="text" name="store_name" value="{{ old('identity_card') }}" placeholder="Tên cửa hàng" class="form-control">
+                        <input type="text" name="store_name" value="{{ old('store_name') }}" placeholder="Tên cửa hàng" class="form-control">
                     </div>
                     <div class="form-holder">
-                        <input type="text" name="address" value="{{ old('identity_card') }}" placeholder="Địa chỉ cửa hàng" class="form-control">
+                        <input type="text" name="address" value="{{ old('address') }}" placeholder="Địa chỉ cửa hàng" class="form-control">
                     </div>
                     <button class="btn-a" type="submit" name="register" value="submit">Submit</button>
                 </section>

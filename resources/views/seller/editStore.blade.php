@@ -19,7 +19,7 @@
           </button>
         </div>
         <a class="navbar-brand" href="{{route('home')}}" title="Đến trang chủ" style="font-size: 17px;"><i class="fa fa-home fa-lg" aria-hidden="true"></i></a>
-                    
+
         <ul class="nav navbar-nav" id="notify-menu">
             <!-- Messages: style can be found in dropdown.less-->
             <li class="dropdown messages-menu">
@@ -34,7 +34,7 @@
                         @endif
 
                 </a>
-                
+
             </li>
         </ul>
       </div>
@@ -77,25 +77,25 @@
                           @include('flash-message')
                       </div>
                       <div class="card-body" style="font-size: 16px;">
-                          <div class="row">
-                              <div class="col-md-12">
-                                  <div class="form-group">
-                                      <label>Họ và tên người quản lý gian hàng</label>
-                                      <input name="name" type="text" class="form-control" placeholder="Họ tên"
-                                             value="{{$seller->name}}">
-                                  </div>
-                              </div>
-                          </div>
-                          <div class="row">
-                              <div class="col-md-12">
-                                  <div class="form-group">
-                                      <label>Số điện thoại</label>
-                                      <input name="phone" type="text" class="form-control"
-                                             placeholder="Nhập số điện thoại"
-                                             value="{{($seller->phone != null) ? $seller->phone : ''}}"  maxlength="10">
-                                  </div>
-                              </div>
-                          </div>
+{{--                          <div class="row">--}}
+{{--                              <div class="col-md-12">--}}
+{{--                                  <div class="form-group">--}}
+{{--                                      <label>Họ và tên người quản lý gian hàng</label>--}}
+{{--                                      <input name="name" type="text" class="form-control" placeholder="Họ tên"--}}
+{{--                                             value="{{$seller->name}}">--}}
+{{--                                  </div>--}}
+{{--                              </div>--}}
+{{--                          </div>--}}
+{{--                          <div class="row">--}}
+{{--                              <div class="col-md-12">--}}
+{{--                                  <div class="form-group">--}}
+{{--                                      <label>Số điện thoại</label>--}}
+{{--                                      <input name="phone" type="text" class="form-control"--}}
+{{--                                             placeholder="Nhập số điện thoại"--}}
+{{--                                             value="{{($seller->phone != null) ? $seller->phone : ''}}"  maxlength="10">--}}
+{{--                                  </div>--}}
+{{--                              </div>--}}
+{{--                          </div>--}}
                           <div class="row">
                               <div class="col-md-12">
                                   <div class="form-group">
@@ -109,7 +109,7 @@
                               <div class="col-md-12">
                                   <div class="form-group">
                                       <label for="exampleInputEmail1">Tên miền hiển thị <span style="font-style: italic; color: red; font-size: 13px;">(* Được tạo tự động khi nhấn Lưu)</span></label>
-                                      <input name="slug" type="text" class="form-control" placeholder="Cửa hàng"
+                                      <input name="slug" type="text" class="form-control" placeholder="Tên miền hiển thị"
                                              value="{{$seller->slug}}" readonly>
                                   </div>
                               </div>
@@ -119,7 +119,7 @@
                                   <div class="form-group">
                                       <label>Địa chỉ cửa hàng</label>
                                       <input name="address" type="text" class="form-control"
-                                             placeholder="Nhập địa chỉ"
+                                             placeholder="Địa chỉ"
                                              value="{{($seller->address != null) ? $seller->address : ''}}">
                                   </div>
                               </div>
