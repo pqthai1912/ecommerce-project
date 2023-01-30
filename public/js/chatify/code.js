@@ -1069,6 +1069,7 @@ function deleteConversation(id) {
  * Delete Message By ID
  *-------------------------------------------------------------
  */
+
 function deleteMessage(id) {
   $.ajax({
     url: url + "/deleteMessage",
