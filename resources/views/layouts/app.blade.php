@@ -135,12 +135,6 @@
         <!-- HEADER -->
         <header>
             <!-- TOP HEADER -->
-            {{-- <div id="top-header">
-                <div class="container">
-
-
-                </div>
-            </div> --}}
             <!-- /TOP HEADER -->
 
             <!-- MAIN HEADER -->
@@ -228,9 +222,6 @@
                                             <span style="color: white; font-size: 1.25em;">Xin chào,</span> <br>
                                             <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
                                                 <b style="color: #fddd6b; font-size: 1.25em;">
-{{--                                                    {{(count(explode(' ', Auth::user()->name)) > 1) ?--}}
-{{--                                                         explode(' ', Auth::user()->name)[0] .' '. last(explode(' ', Auth::user()->name))--}}
-{{--                                                        : explode(' ', Auth::user()->name)[0]}}--}}
                                                     {{ explode(' ', Auth::user()->name)[count(explode(' ', Auth::user()->name))-1]}}
                                                 </b>
                                             </a>

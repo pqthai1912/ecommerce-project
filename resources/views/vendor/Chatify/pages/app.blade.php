@@ -77,7 +77,14 @@
                 {{-- header buttons --}}
                 <nav class="m-header-right">
                     <a href="#" class="add-to-favorite"><i class="fas fa-star"></i></a>
-                    <a href="{{route('home')}}"><i class="fas fa-home"></i></a>
+                    @if(Auth::user()->role === 'seller')
+                        {{--La seller--}}
+                        <a href="{{route('sellerHome')}}"><i class="fas fa-home"></i></a>
+                    @elseif(Auth::user()->role === 'admin')
+                        <a href="{{route('dashboard')}}"><i class="fas fa-home"></i></a>
+                    @else
+                        <a href="{{route('home')}}"><i class="fas fa-home"></i></a>
+                    @endif
                     <a href="#" class="show-infoSide"><i class="fas fa-external-link-square-alt"></i></a>
                 </nav>
             </nav>
