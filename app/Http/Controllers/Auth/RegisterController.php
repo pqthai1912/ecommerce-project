@@ -82,7 +82,7 @@ class RegisterController extends Controller
             'password' => Hash::make($data['password']),
         ]);
 
-        event(new Registered($user)); // gửi mail xác thực, vì trang chủ k giống ban đầu (phải đăng nhập) buộc phải gọi lại phương thức gửi mail
+//        event(new Registered($user)); // gửi mail xác thực, vì trang chủ k giống ban đầu (phải đăng nhập) buộc phải gọi lại phương thức gửi mail
 
         return $user;
 

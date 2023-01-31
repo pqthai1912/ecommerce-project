@@ -82,8 +82,10 @@ class HomeController extends Controller
             $user = Auth::user();
             // chặn truy cập trái phép
             if (!Auth::user()->hasVerifiedEmail()) {
-                event(new Registered($user)); // gọi lại hàm send
+//                Auth::logout();
+//                event(new Registered($user)); // gọi lại hàm send
                 return redirect()->route('verification.notice'); // chạy dc nếu tự dưng ng dùng lỡ quay lại trc
+//                return redirect()->back();
             }
 
             $seller = Seller::where('user_id',$user->id)->first();
