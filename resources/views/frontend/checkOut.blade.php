@@ -56,15 +56,13 @@
                             <input class="form-control" type="text" name="address" placeholder="Số nhà/ Tên đường" value="{{old('address')}}">
                         </div>
                         <div class="form-group">
-                            <select class="form-control" name="calc_shipping_provinces">
-                                <option value="">Tỉnh / Thành phố</option>
-                            </select>
+                            <select class="form-control" id="ls_province" name="ls_province"></select>
+
                             <input class="billing_address_1" name="city" type="hidden" value="">
                         </div>
                         <div class="form-group">
-                            <select class="form-control" name="calc_shipping_district">
-                                <option value="">Quận / Huyện</option>
-                            </select>
+                            <select class="form-control" id="ls_district" name="ls_district"></select>
+                            <select name="ls_ward" hidden></select>
                             <input class="billing_address_2" name="district" type="hidden" value="">
                         </div>
                         <!-- Order notes -->
@@ -226,88 +224,24 @@
 </div>
 <!-- /SECTION -->
 
+<script src="{{asset('js/vietnamlocalselector.min.js')}}"></script>
+<script>
+    var localpicker = new LocalPicker({
+        province: "ls_province",
+        district: "ls_district",
+        // ward: "ls_ward"
+    });
 
-<script>//<![CDATA[
-
-    if (address_2 = localStorage.getItem('address_2_saved')) {
-        $('select[name="calc_shipping_district"] option').each(function() {
-            if ($(this).text() == address_2) {
-                $(this).attr('selected', '')
-            }
-        })
-        $('input.billing_address_2').attr('value', address_2)
-    }
-    if (district = localStorage.getItem('district')) {
-        $('select[name="calc_shipping_district"]').html(district)
-        $('select[name="calc_shipping_district"]').on('change', function() {
-            var target = $(this).children('option:selected')
-            target.attr('selected', '')
-            $('select[name="calc_shipping_district"] option').not(target).removeAttr('selected')
-            address_2 = target.text()
-            $('input.billing_address_2').attr('value', address_2)
-            district = $('select[name="calc_shipping_district"]').html()
-            localStorage.setItem('district', district)
-            localStorage.setItem('address_2_saved', address_2)
-        })
-    }
-    $('select[name="calc_shipping_provinces"]').each(function() {
-        var $this = $(this),
-            stc = ''
-        c.forEach(function(i, e) {
-            e += +1
-            stc += '<option value=' + e + '>' + i + '</option>'
-            $this.html('<option value="">Tỉnh / Thành phố</option>' + stc)
-            if (address_1 = localStorage.getItem('address_1_saved')) {
-                $('select[name="calc_shipping_provinces"] option').each(function() {
-                    if ($(this).text() == address_1) {
-                        $(this).attr('selected', '')
-                    }
-                })
-                $('input.billing_address_1').attr('value', address_1)
-            }
-            $this.on('change', function(i) {
-                i = $this.children('option:selected').index() - 1
-                var str = '',
-                    r = $this.val()
-                if (r != '') {
-                    arr[i].forEach(function(el) {
-                        str += '<option value="' + el + '">' + el + '</option>'
-                        $('select[name="calc_shipping_district"]').html('<option value="">Quận / Huyện</option>' + str)
-                    })
-                    var address_1 = $this.children('option:selected').text()
-                    var district = $('select[name="calc_shipping_district"]').html()
-                    localStorage.setItem('address_1_saved', address_1)
-                    localStorage.setItem('district', district)
-                    $('select[name="calc_shipping_district"]').on('change', function() {
-                        var target = $(this).children('option:selected')
-                        target.attr('selected', '')
-                        $('select[name="calc_shipping_district"] option').not(target).removeAttr('selected')
-                        var address_2 = target.text()
-                        $('input.billing_address_2').attr('value', address_2)
-                        district = $('select[name="calc_shipping_district"]').html()
-                        localStorage.setItem('district', district)
-                        localStorage.setItem('address_2_saved', address_2)
-                    })
-                } else {
-                    $('select[name="calc_shipping_district"]').html('<option value="">Quận / Huyện</option>')
-                    district = $('select[name="calc_shipping_district"]').html()
-                    localStorage.setItem('district', district)
-                    localStorage.removeItem('address_1_saved', address_1)
-                }
-            })
-        })
+    $('#ls_province').on('change',(e)=>{
+        var address_1 = $('select[name="ls_province"] option:selected').text();
+        $('input.billing_address_1').attr('value', address_1);
+        console.log(address_1);
     })
-    //]]>
-
-    // $(function () {
-    //     $("input[id='terms']").on('click', (e) => {
-    //         if (!$(this).is(':checked')) {
-    //             alert('Vui lòng nhấn "Tôi đã đọc và chấp nhận các điều khoản"');
-    //             return false;
-    //         }
-    //     })
-    // })
-
+    $('#ls_district').on('change',(e)=>{
+        var address_2 = $('select[name="ls_district"] option:selected').text();
+        $('input.billing_address_2').attr('value', address_2);
+        console.log(address_2);
+    })
 </script>
 
 @endsection
