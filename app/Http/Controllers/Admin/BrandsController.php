@@ -64,7 +64,7 @@ class BrandsController extends Controller
         //
         // custom lỗi
         $messages = [
-            'name.required' => 'Tên thể loại không được để trống',
+            'name.required' => 'Tên thương hiệu không được để trống',
             'slug.required' => 'Tên miền không được để trống',
         ];
         $rules = [

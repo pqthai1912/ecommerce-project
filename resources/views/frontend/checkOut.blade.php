@@ -148,9 +148,6 @@
                                 <span></span>
                                 Thanh toán khi nhận hàng (COD)
                             </label>
-{{--                            <div class="caption">--}}
-{{--                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>--}}
-{{--                            </div>--}}
                         </div>
                         <div class="input-radio">
                             <input type="radio" name="payment" id="payment-2" value="2">
@@ -189,16 +186,6 @@
                                 </div>
                             </div>
                         </div>
-{{--                        <div class="input-radio">--}}
-{{--                            <input type="radio" name="payment" id="payment-3" value="3">--}}
-{{--                            <label for="payment-3">--}}
-{{--                                <span></span>--}}
-{{--                                Ví Paypal--}}
-{{--                            </label>--}}
-{{--                            <div class="caption">--}}
-{{--                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>--}}
-{{--                            </div>--}}
-{{--                        </div>--}}
                     </div>
                     <input type="checkbox" id="terms" required/>
                     <label for="terms" style="margin-bottom: 20px;">
@@ -211,12 +198,6 @@
 
             </form>
 
-{{--            <form action="{{url('/checkout/vnpay-payment')}}" method="post">--}}
-{{--                @csrf--}}
-{{--                <div>--}}
-{{--                    <button type="submit" class="primary-btn" style="width: 100%;" name="redirect">Thanh toán VNPAY</button>--}}
-{{--                </div>--}}
-{{--            </form>--}}
         </div>
         <!-- /row -->
     </div>

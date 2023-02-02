@@ -67,7 +67,7 @@ class CategoriesController extends Controller
     {
         // custom lỗi
         $messages = [
-            'name.required' => 'Tên thể loại không được để trống',
+            'name.required' => 'Tên danh mục không được để trống',
             'slug.required' => 'Tên miền không được để trống',
             'slug.unique' => 'Tên miền đã tồn tại',
         ];
@@ -119,7 +119,7 @@ class CategoriesController extends Controller
 
         return response()->json([
             'status'=>200,
-            'message'=>'Lưu thể loại thành công.'
+            'message'=>'Lưu danh mục thành công.'
         ]);
     }
 
@@ -172,6 +172,6 @@ class CategoriesController extends Controller
 //        Category::find($id)->delete()->first(['image']);
         File::delete('assets/uploads/category/'.$data->image);
         Category::where('id',$id)->delete();
-        return response()->json(['success'=>'Đã xóa thể loại này thành công.']);
+        return response()->json(['success'=>'Đã xóa danh mục này thành công.']);
     }
 }

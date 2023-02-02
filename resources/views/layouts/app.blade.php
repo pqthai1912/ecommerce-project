@@ -230,11 +230,14 @@
                                                 @if(Auth::user()->role === 'seller')
                                                     {{--La seller--}}
                                                     <a href="{{route('sellerHome')}}" style="margin-right: 10px;"><i class="fa fa-shopping-basket" aria-hidden="true" style="padding: 7px 0 7px 0px; margin-bottom: 8px;"></i>Vào Cửa hàng</a>
+                                                @elseif(Auth::user()->role === 'admin')
+                                                    {{--La admin--}}
+                                                    <a href="{{route('dashboard')}}" style="margin-right: 10px;"><i class="fa fa-shopping-basket" aria-hidden="true" style="padding: 7px 0 7px 0px; margin-bottom: 8px;"></i>Vào Hệ thống</a>
                                                 @elseif(Auth::user()->role === 'user')
-                                                    {{--Dang cho duyet hoac bi tat chuc nang ban hang tro thanh khach hang--}}
-                                                    <a href="{{route('sellerForm')}}"><i class="fa fa-dollar" style="padding: 7px 0 7px 3px; margin-bottom: 8px;"></i>Đăng ký bán hàng</a>
-                                                    <a href="{{route('profileClient')}}"><i class="fa fa-user-circle-o" aria-hidden="true" style="padding: 7px 0 7px 0px; margin-bottom: 8px;"></i>Thông tin tài khoản</a>
-                                                    <br>
+                                                {{--Dang cho duyet hoac bi tat chuc nang ban hang tro thanh khach hang--}}
+                                                <a href="{{route('sellerForm')}}"><i class="fa fa-dollar" style="padding: 7px 0 7px 3px; margin-bottom: 8px;"></i>Đăng ký bán hàng</a>
+                                                <a href="{{route('profileClient')}}"><i class="fa fa-user-circle-o" aria-hidden="true" style="padding: 7px 0 7px 0px; margin-bottom: 8px;"></i>Thông tin tài khoản</a>
+                                                <br>
                                                 @endif
 
                                                 <a href="{{ route('logout') }}" style="padding: 7px 0 7px 0;"
@@ -290,8 +293,6 @@
         <main class="py-4">
             @yield('content')
         </main>
-
-
 
         <!-- FOOTER -->
         <footer id="footer">
@@ -428,11 +429,6 @@
     </script>
     <script src='https://cdn.jsdelivr.net/npm/botman-web-widget@0/build/js/widget.js'></script>
     <script>
-        // $.ajaxSetup({
-        //     headers: {
-        //         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        //     }
-        // });
         $( function() {
             $.ajax({
                 method: "GET",
