@@ -54,7 +54,7 @@
                                                             <tbody>
                                                             <tr data-id="{{$cart->id}}">
                                                                 <td>
-                                                                {{--Nếu sản phẩm còn kinh doanh--}}
+                                                                    {{--Nếu sản phẩm còn kinh doanh--}}
                                                                     @if($cart->products->del_flag == '0' and $cart->qty <= $cart->products->qty)
                                                                         <input class="is_checked" name="is_checked"
                                                                                type="checkbox" value=""
@@ -241,118 +241,127 @@
                                                                 <tbody>
                                                                 @foreach($order->order_items as $key => $item)
 
-                                                                        {{--Nếu vào đây thì set = fasle--}}
-                                                                        <tr data-id="{{$item->id}}">
-                                                                            @if($key === 0)
-                                                                                <td rowspan="{{$item->count()}}">
-                                                                                    #{{$order->bill_id}}
-                                                                                    <br>
-                                                                                    (<span style="font-size: 12px;">Ngày đặt: {{ date('d-m-Y', strtotime($item->created_at))}}</span>)
-                                                                                </td>
-                                                                            @endif
+                                                                    {{--Nếu vào đây thì set = fasle--}}
+                                                                    <tr data-id="{{$item->id}}">
+                                                                        @if($key === 0)
+                                                                            <td rowspan="{{$item->count()}}">
+                                                                                #{{$order->bill_id}}
+                                                                                <br>
+                                                                                (<span style="font-size: 12px;">Ngày đặt: {{ date('d-m-Y', strtotime($item->created_at))}}</span>)
+                                                                            </td>
+                                                                        @endif
 
-                                                                            <td>
-                                                                                <figure
-                                                                                    class="itemside align-items-center">
-                                                                                    <div class="aside">
-                                                                                        @if($item->products->productImages->count() > 0)
-                                                                                            <img src="{{url(($item->products->productImages[0]->image != null) ?
+                                                                        <td>
+                                                                            <figure
+                                                                                class="itemside align-items-center">
+                                                                                <div class="aside">
+                                                                                    @if($item->products->productImages->count() > 0)
+                                                                                        <img src="{{url(($item->products->productImages[0]->image != null) ?
                                                                                                 $item->products->productImages[0]->image : '/img/giftbox.png')}}"
-                                                                                                 class="img-sm">
-                                                                                        @else
-                                                                                            <img
-                                                                                                src="{{url('/img/giftbox.png')}}"
-                                                                                                class="img-sm">
-                                                                                        @endif
-                                                                                    </div>
-                                                                                    <figcaption class="info">
-                                                                                        <a href="{{url('/category/'.$item->products->category->slug.'/'.$item->products->id)}}"
-                                                                                           class="title text-dark">
-                                                                                            @php
-                                                                                                $hidden_str = strlen(strip_tags($item->products->tittle)) > 30 ? '...' : '';
-                                                                                                print_r(substr(strip_tags($item->products->tittle),0, 30) . $hidden_str);
-                                                                                            @endphp
-                                                                                        </a>
-                                                                                        <p class="text-muted small">
-                                                                                            @if($attributes_all and json_decode($item->chosen_attribute))
-                                                                                                @foreach($attributes_all as $attribute)
-                                                                                                    @php
-                                                                                                        $chosen_attr = json_decode($item->chosen_attribute);
-                                                                                                    @endphp
-                                                                                                    @if(in_array($attribute->id,$chosen_attr))
-                                                                                                        {{ $loop->first ? '' : '/' }}
-                                                                                                        @if($attribute->name === 'color')
-                                                                                                            <i class='fa fa-paint-brush'
-                                                                                                               style='font-size:12px;color:{{$attribute->value}};'
-                                                                                                               aria-hidden='true'></i>
-                                                                                                        @else
-                                                                                                            <span>
+                                                                                             class="img-sm">
+                                                                                    @else
+                                                                                        <img
+                                                                                            src="{{url('/img/giftbox.png')}}"
+                                                                                            class="img-sm">
+                                                                                    @endif
+                                                                                </div>
+                                                                                <figcaption class="info">
+                                                                                    <a href="{{url('/category/'.$item->products->category->slug.'/'.$item->products->id)}}"
+                                                                                       class="title text-dark">
+                                                                                        @php
+                                                                                            $hidden_str = strlen(strip_tags($item->products->tittle)) > 30 ? '...' : '';
+                                                                                            print_r(substr(strip_tags($item->products->tittle),0, 30) . $hidden_str);
+                                                                                        @endphp
+                                                                                    </a>
+                                                                                    <p class="text-muted small">
+                                                                                        @if($attributes_all and json_decode($item->chosen_attribute))
+                                                                                            @foreach($attributes_all as $attribute)
+                                                                                                @php
+                                                                                                    $chosen_attr = json_decode($item->chosen_attribute);
+                                                                                                @endphp
+                                                                                                @if(in_array($attribute->id,$chosen_attr))
+                                                                                                    {{ $loop->first ? '' : '/' }}
+                                                                                                    @if($attribute->name === 'color')
+                                                                                                        <i class='fa fa-paint-brush'
+                                                                                                           style='font-size:12px;color:{{$attribute->value}};'
+                                                                                                           aria-hidden='true'></i>
+                                                                                                    @else
+                                                                                                        <span>
                                                                                                     {!! $attribute->value !!}
                                                                                                 </span>
-                                                                                                        @endif
                                                                                                     @endif
-                                                                                                @endforeach
-                                                                                                <br>
-                                                                                            @endif
-                                                                                            Thương
-                                                                                            hiệu: {{$item->products->brand}}
-                                                                                        </p> <br>
-                                                                                        <a href="{{route('showStall',$item->products->seller->id)}}"
-                                                                                           class="text-success"><i
-                                                                                                class="icon text-success fa fa-shopping-basket"></i> {{$item->products->seller->store_name}}
-                                                                                        </a> <br> <br>
-                                                                                    </figcaption>
-                                                                                </figure>
-                                                                            </td>
-                                                                            <td>
-                                                                                <input name="qty" type="number"
-                                                                                       class="form-control text-center product_qty"
-                                                                                       value="{{$item->qty}}" disabled>
-                                                                            </td>
-                                                                            <td>
-                                                                                <div class="price-wrap">
-                                                                                    <div class="price-wrap text-right">
-                                                                                        <var
-                                                                                            class="price cart-price">{{number_format($item->products->selling_price * $item->qty, 0, '', '.')}}
-                                                                                            đ</var>
-                                                                                        @if($item->qty > 1)
+                                                                                                @endif
+                                                                                            @endforeach
                                                                                             <br>
-                                                                                            <small
-                                                                                                class="text-muted"> {{number_format($item->products->selling_price, 0, '', '.')}}
-                                                                                                đ / sản phẩm</small>
                                                                                         @endif
-                                                                                    </div> <!-- price-wrap .// -->
-                                                                                </div> <!-- price-wrap .// -->
-                                                                            </td>
-                                                                            @if($item->process_status == '0')
-                                                                                @php $isCancel[] = true; @endphp
-                                                                                <td><span style="color: rgb(53, 101, 184); padding-top: 8px;">Chờ xác nhận</span></td>
-                                                                            @elseif($item->process_status == '1')
-                                                                                @php $isCancel[] = false; @endphp
-                                                                                <td>Đã xác nhận</td>
-                                                                            @elseif($item->process_status == '2')
-                                                                                @php $isCancel[] = false; @endphp
-                                                                                <td>
-                                                                                    <p>Đang vận chuyển</p>
-                                                                                    <small style="color: #e75b3c;"><b>Đã nhận
-                                                                                        được hàng?</b></small>
-                                                                                    <form
-                                                                                        action="{{route('accept',$item->id)}}"
-                                                                                        method="post">
-                                                                                        @csrf
-                                                                                        @method('put')
-                                                                                        <button class="btn-success" style="border-radius: 2px; padding: 5px 10px;"
-                                                                                                onclick="return confirm('Bạn có chắc muốn thanh toán cho sản phẩm này?')">
-                                                                                            Đồng ý
-                                                                                        </button>
-                                                                                    </form>
+                                                                                        Thương
+                                                                                        hiệu: {{$item->products->brand}}
+                                                                                    </p> <br>
+                                                                                    <a href="{{route('showStall',$item->products->seller->id)}}"
+                                                                                       class="text-success"><i
+                                                                                            class="icon text-success fa fa-shopping-basket"></i> {{$item->products->seller->store_name}}
+                                                                                    </a> <br> <br>
+                                                                                </figcaption>
+                                                                            </figure>
+                                                                        </td>
+                                                                        <td>
+                                                                            <input name="qty" type="number"
+                                                                                   class="form-control text-center product_qty"
+                                                                                   value="{{$item->qty}}" disabled>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="price-wrap">
+                                                                                <div class="price-wrap text-right">
+                                                                                    <var
+                                                                                        class="price cart-price">
+                                                                                        @if($item->del_flag == '1')
+                                                                                            <del>{{number_format($item->products->selling_price * $item->qty, 0, '', '.')}}đ </del>
+                                                                                        @else
+                                                                                            {{number_format($item->products->selling_price * $item->qty, 0, '', '.')}}đ
+                                                                                        @endif
+                                                                                    </var>
 
-                                                                                </td>
-                                                                            @elseif($item->process_status == '3')
-                                                                                @php $isCancel[] = false; @endphp
-                                                                                <td>Đã giao</td>
-                                                                            @endif
-                                                                        </tr>
+                                                                                    @if($item->qty > 1)
+                                                                                        <br>
+                                                                                        <small
+                                                                                            class="text-muted"> {{number_format($item->products->selling_price, 0, '', '.')}}
+                                                                                            đ / sản phẩm</small>
+                                                                                    @endif
+                                                                                </div> <!-- price-wrap .// -->
+                                                                            </div> <!-- price-wrap .// -->
+                                                                        </td>
+                                                                        @if($item->del_flag == '1')
+                                                                            @php $isCancel[] = false; @endphp
+                                                                            <td>Đã hủy</td>
+                                                                        @elseif($item->process_status == '0')
+                                                                            @php $isCancel[] = true; @endphp
+                                                                            <td><span style="color: rgb(53, 101, 184); padding-top: 8px;">Chờ xác nhận</span></td>
+                                                                        @elseif($item->process_status == '1')
+                                                                            @php $isCancel[] = false; @endphp
+                                                                            <td>Đã xác nhận</td>
+                                                                        @elseif($item->process_status == '2')
+                                                                            @php $isCancel[] = false; @endphp
+                                                                            <td>
+                                                                                <p>Đang vận chuyển</p>
+                                                                                <small style="color: #e75b3c;"><b>Đã nhận
+                                                                                        được hàng?</b></small>
+                                                                                <form
+                                                                                    action="{{route('accept',$item->id)}}"
+                                                                                    method="post">
+                                                                                    @csrf
+                                                                                    @method('put')
+                                                                                    <button class="btn-success" style="border-radius: 2px; padding: 5px 10px;"
+                                                                                            onclick="return confirm('Bạn có chắc muốn thanh toán cho sản phẩm này?')">
+                                                                                        Đồng ý
+                                                                                    </button>
+                                                                                </form>
+
+                                                                            </td>
+                                                                        @elseif($item->process_status == '3')
+                                                                            @php $isCancel[] = false; @endphp
+                                                                            <td>Đã giao</td>
+                                                                        @endif
+                                                                    </tr>
 
                                                                 @endforeach
 
@@ -365,7 +374,7 @@
                                                             <div class="row">
                                                                 <div class="col-lg-6 col-xs-6"
                                                                      style="margin-top: 12px;">
-                                                                    </div>
+                                                                </div>
                                                                 <div class="col-lg-6 col-xs-6 text-right">
                                                                     <span class="total-cart">Tổng tiền: {{number_format($order->price, 0, '', '.')}}đ</span>
                                                                     @if(isset($isCancel))
@@ -394,7 +403,7 @@
                                     @else
                                         <div class="table-responsive text-center">
                                             <div style="margin-top: 50px; color: rgb(27, 157, 250); font-size: 18px;"><strong>Không có sản phẩm nào trong tình trạng đơn hàng :<
-                                                    </strong></div>
+                                                </strong></div>
                                         </div>
                                     @endif
                                 </div> <!-- row.// -->
@@ -483,9 +492,9 @@
                                                                                     <a href="{{route('showStall',$item->products->seller->id)}}" class="text-success"><i
                                                                                             class="icon text-success fa fa-shopping-basket"></i> {{$item->products->seller->store_name}}
                                                                                     </a> <br> <br>
-{{--                                                                                    <span class="mess-shop-cart"><i--}}
-{{--                                                                                            class="icon fa fa-commenting"--}}
-{{--                                                                                            style="margin-right: 3px"></i></span>--}}
+                                                                                    {{--                                                                                    <span class="mess-shop-cart"><i--}}
+                                                                                    {{--                                                                                            class="icon fa fa-commenting"--}}
+                                                                                    {{--                                                                                            style="margin-right: 3px"></i></span>--}}
                                                                                 </figcaption>
                                                                             </figure>
                                                                         </td>
@@ -559,8 +568,8 @@
                         //     'success'
                         // );
 
-                        // $('#qty-cart').html(response.count);
-                        // $(e.target).closest('tr').attr('data-id').remove();
+                        $('#qty-cart').html(response.count);
+                        $(e.target).closest('tr').attr('data-id').remove();
                     }
                     alert(response.status);
                 },
@@ -747,9 +756,9 @@
                     url: url,
                     success: (response) => {
                         if (response.status === 3) {
-                            // window.location.reload();
+                            window.location.reload();
                             // $('#qty-cart').html(response.count);
-                            $(e.target).closest('div.waiting-confirm').attr('data-order', response.id).remove(); // xoa hang do di
+                            // $(e.target).closest('div.waiting-confirm').attr('data-order', response.id).remove(); // xoa hang do di
                         }
                         alert(response.message);
                     },

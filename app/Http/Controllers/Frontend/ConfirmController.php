@@ -18,13 +18,27 @@ class ConfirmController extends Controller
             // cần xử lý 1 vòng lặp for để lấy id r check vs id dưới
             DB::transaction(function () use ( $order) {
 //                $product_order = $order->order_items->pluck('product_id','qty')->toArray();
-                $product_order = $order->order_items()->select('product_id','qty')->get();
+                $product_order = $order->order_items()->select('id','product_id','qty', 'del_flag')->get();
 //                dd($product_order);
+                $re_sum = 0;
                 foreach ($product_order as $product){
                     $product_updated = Product::findOrFail($product->product_id); // goi ra colection
                     Product::where('id',$product->product_id)->update(['qty' => $product->qty + $product_updated->qty]); // builder
+                    OrderItem::where('id', $product->id)->update(['del_flag' => '1']);
+//                    $re_sum = $order->price - ($product_updated->selling_price * $product->qty); // $product->qty của order_item
                 }
-                $order->delete();
+                $order->update(['price'=>$re_sum]);
+//                if ($re_sum < 100000 ){
+//                    // thêm 20k vào hóa đơn
+//                    if ($re_sum > 0)
+//                        $order->update(['price'=>$re_sum + 20000]);
+//                }else{
+//                    // cập nhật giá thôi
+//                    $order->update(['price'=>$re_sum]);
+//                }
+//                $order->delete();
+//                OrderItem::whereIn($order->order_items->pluck('id')->toArray())->update('del_flag', '1');
+//                $order_item->update('del_flag', '1');
             });
         return response()->json(['status'=>3,'message'=>'Đã hủy đơn hàng này.', 'id' =>$id]);
     }

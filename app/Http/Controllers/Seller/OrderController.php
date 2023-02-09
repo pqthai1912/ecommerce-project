@@ -28,6 +28,7 @@ class OrderController extends Controller
                 ->join('orders', 'orders.id', '=', 'order_items.order_id')
                 ->join('sellers','sellers.id', '=',  'products.seller_id')
                 ->where('sellers.id', Auth::user()->profileSeller->id) // tim dung id cua seller
+                ->where('order_items.del_flag', '0') // k bị dead_flg
                 ->orderBy('order_items.created_at','desc')
                 ->groupBy('order_id') // nên sẽ ẩn đi 1 cột?
                 ->get(['*','orders.name']);
@@ -196,19 +197,22 @@ class OrderController extends Controller
             $order = Order::findOrFail($order_item->order->id);
 
             $re_sum = $order->price - ($order_item->products->selling_price * $order_item->qty);
-            if ($re_sum < 100000){
-                // thêm 20k vào hóa đơn
-                $order->update(['price'=>$re_sum + 20000]);
-            }else{
-                // cập nhật giá thôi
-                $order->update(['price'=>$re_sum]);
-            }
-            $order_item->delete();
+//            if ($re_sum < 100000){
+//                // thêm 20k vào hóa đơn
+//                $order->update(['price'=>$re_sum + 20000]);
+//            }else{
+//
+//            }
+            // cập nhật giá thôi
+            $order->update(['price'=>$re_sum]);
 
+//            $order_item->delete();
+            $order_item->update(['del_flag' => '1']);
             // xóa lun cái hóa đơn cha nếu k còn hóa đơn con
             if($order->order_items->count() < 1){
-                Order::findOrFail($order_item->order_id)->delete();
-                return response()->json(['message'=>'Đã xóa đơn hàng này.']);
+//                Order::findOrFail($order_item->order_id)->delete();
+                Order::where('id',$order_item->order_id)->update(['price'=>0]);
+//                return response()->json(['message'=>'Đã xóa đơn hàng này.']);
             }
         });
         return response()->json(['message'=>'Đã xóa sản phẩm trong đơn hàng này.']);

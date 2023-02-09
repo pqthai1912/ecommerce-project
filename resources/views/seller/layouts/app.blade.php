@@ -56,7 +56,7 @@
                 (config('app.url_image'). 'storage/users-avatar/'. 'default-avatar.png')}}" alt="avatar">
             </a>
             <span class="simple-text logo-normal">
-            <a class="admin-home" href="#"><b title="Trang chủ">{{Auth::user()->name}}</b></a>&nbsp; &nbsp;
+            <a class="admin-home" href="#"><b title="Trang chủ" style="white-space: pre-line;">{{Auth::user()->name}}</b></a>&nbsp; &nbsp;
                 <a href="{{ route('logout') }}"
                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                 <i class="fa fa-sign-out fa-lg" title="Đăng xuất" data-fa-transform="shrink-8 down-6"></i></a>
