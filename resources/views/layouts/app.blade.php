@@ -443,6 +443,10 @@
                     source: availableTags
                 });
             }
+            $("#qty").on('propertychange input', function () {
+                let result = $(this).val().replace(/[^0-9]/gi, '');
+                $(this).val(result);
+            }); // prevent value not alphanumeric
         } );
     </script>
 </body>

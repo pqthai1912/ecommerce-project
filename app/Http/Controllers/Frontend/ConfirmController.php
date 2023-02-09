@@ -11,16 +11,6 @@ use Illuminate\Support\Facades\DB;
 
 class ConfirmController extends Controller
 {
-    //
-    public function waitConfirm(){
-
-    }
-
-    //
-    public function confirmed(){
-
-    }
-
     // hủy nguyên 1 bill
     public function cancelBill($id){
         $order = Order::findOrFail($id);
@@ -46,13 +36,9 @@ class ConfirmController extends Controller
             OrderItem::findOrfail($id)->update(['process_status'=>'3']); // đã giao
             // cập nhật lại số lượng đã bán
             $orderItem = OrderItem::where('id',$id)->first();
-//            foreach($orderItem as $item){
-//                $product = Product::where('id', $item->product_id)->first();
-//                Product::where('id', $orderItem->product_id)->update(['sold'=>$product->sold + 1]);
-//            }
             $product = Product::where('id', $orderItem->product_id)->first();
             Product::where('id', $orderItem->product_id)->update(['sold'=>$product->sold + 1]);
         });
-        return redirect()->route('home')->with('success', 'Đơn hàng đã được giao thành công. Cám ơn bạn đã chọn mua hàng ở DT Ecommerce.');
+        return redirect()->back()->with('success', 'Đơn hàng đã được giao thành công. Cám ơn bạn đã chọn mua hàng ở DT Ecommerce.');
     }
 }

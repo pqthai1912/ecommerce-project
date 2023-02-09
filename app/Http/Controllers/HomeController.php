@@ -137,7 +137,7 @@ class HomeController extends Controller
                     return  date('d-m-Y', strtotime($row->date));
                 })
                 ->addColumn('sum', function($row){
-                    return '(<b style="color:green">+</b>) ' . '<b class="text-success">'.number_format($row->sum, 0, '', '.'). 'đ'.'</b>';
+                    return number_format($row->sum, 0, '', '.'). 'đ'; // k đc thêm css vs html ở đây vì sẽ gây NaN
                 })
                 ->addColumn('bill', function($row){
                     return $row->bill;

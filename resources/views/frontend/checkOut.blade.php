@@ -44,13 +44,13 @@
                         </div>
                         @include('flash-message')
                         <div class="form-group">
-                            <input class="form-control" type="text" name="name" placeholder="Họ Tên" value="{{old('name')}}">
+                            <input class="form-control" type="text" name="name" placeholder="Họ Tên" value="{{auth()->user()->name}}">
                         </div>
                         <div class="form-group">
-                            <input class="form-control" type="text" name="email" placeholder="Email" value="{{old('email')}}">
+                            <input class="form-control" type="text" name="email" placeholder="Email" value="{{auth()->user()->email}}">
                         </div>
                         <div class="form-group">
-                            <input class="form-control" type="tel" name="phone" placeholder="Số điện thoại" value="{{old('phone')}}" maxlength="10">
+                            <input class="form-control" type="tel" name="phone" placeholder="Số điện thoại" value="{{auth()->user()->profileUser->phone ?? ''}}" maxlength="10">
                         </div>
                         <div class="form-group">
                             <input class="form-control" type="text" name="address" placeholder="Số nhà/ Tên đường" value="{{old('address')}}">

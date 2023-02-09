@@ -107,6 +107,11 @@
                                     <tbody>
                                     {{--Ajax fetch data here--}}
                                     </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <th colspan="4" class="text-right">Total</th>
+                                        </tr>
+                                    </tfoot>
                                 </table>
                             </div>
 
@@ -139,20 +144,11 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
             });
-            // $( "#start_date" ).datepicker(
-            //
-            //     {
-            //         maxDate: '0',
-            //         beforeShow : function()
-            //         {
-            //             jQuery( this ).datepicker('option','maxDate', jQuery('#end_date').val() );
-            //         },
-            //         altFormat: "dd/mm/yy",
-            //         dateFormat: 'dd/mm/yy'
-            //
-            //     }
-            //
-            // );
+
+            var intVal = function (i) {
+                return typeof i === 'string' ? i.replace(/[\đ\.,]/g, '') * 1 : typeof i === 'number' ? i : 0;
+            };
+
             $( "#start_date" ).datepicker();
             $( "#end_date" ).datepicker();
 
@@ -180,21 +176,6 @@
                 $datepicker2.datepicker('setDate', new Date());
             }
 
-
-            // $( "#end_date" ).datepicker(
-            //
-            //     {
-            //         maxDate: '0',
-            //         beforeShow : function()
-            //         {
-            //             jQuery( this ).datepicker('option','minDate', jQuery('#start_date').val() );
-            //         } ,
-            //         altFormat: "dd/mm/yy",
-            //         dateFormat: 'dd/mm/yy'
-            //
-            //     }
-            //
-            // );
 
             /*------------------------------------------
             --------------------------------------------
@@ -232,7 +213,15 @@
                     {data: 'sum', name: 'sum'},
                     {data: 'bill', name: 'bill'},
                 ],
-                // order: [[0, 'desc']]
+                "footerCallback": function (tfoot, data, start, end, display) {
+                    var api = this.api();
+                    var p = api.column(2).data().reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0)
+
+                    var dong = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' });
+                    $(api.column(2).footer()).html("Tổng doanh thu: "+dong.format(p));
+                },
             });
         });
 

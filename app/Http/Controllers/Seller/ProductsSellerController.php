@@ -31,7 +31,8 @@ class ProductsSellerController extends Controller
         //
         if ($request->ajax()) {
 
-            $data = Product::where('seller_id', Auth::user()->profileSeller->id)->latest()->get(); // k cần truy vấn lồng, lấy sản phẩm thuộc seller này
+            $data = Product::where('seller_id', Auth::user()->profileSeller->id)
+                ->where('del_flag', '0')->latest()->get(); // k cần truy vấn lồng, lấy sản phẩm thuộc seller này
 
             return Datatables::of($data)
                 ->addIndexColumn() // đánh số tự động từ 1
@@ -338,16 +339,18 @@ class ProductsSellerController extends Controller
     public function destroy(int $product_id) //Product $product
     {
         //
-        $product = Product::findOrFail($product_id);
-        if($product->productImages()){
-            foreach ($product->productImages() as $image){
-                if(File::exists($image->image)){
-                    File::delete($image->image); // xóa file trên hệ thống
-
-                }
-            }
-        }
-        $product->delete();
+//        $product = Product::findOrFail($product_id);
+        $product = Product::where('id', $product_id);
+        $product->update(['del_flag' => '1']);
+//        if($product->productImages()){
+//            foreach ($product->productImages() as $image){
+//                if(File::exists($image->image)){
+//                    File::delete($image->image); // xóa file trên hệ thống
+//
+//                }
+//            }
+//        }
+//        $product->delete();
         return response()->json(['success'=>'Đã xóa sản phẩm này thành công.']);
     }
 }

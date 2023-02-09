@@ -112,112 +112,123 @@
                     <div>
                         <h3 class="product-price">{{number_format($product->selling_price, 0, '', '.')}}đ <del class="product-old-price">{{number_format($product->original_price, 0, '', '.')}}đ</del></h3>
                     </div>
-                    <div>
-                        <p>
-                            (Còn <strong>{{$product->qty}}</strong> sản phẩm)
-                        </p>
-                    </div>
-                    <div class="product-options">
-                        @if(in_array('color',$attributes_name))
-                            <label >Màu sắc &nbsp;&nbsp;&nbsp;
-                                @forelse($colors as $colorItem)
-                                    @if($attributes and in_array($colorItem->id,$attributes))
-                                        &nbsp;&nbsp;&nbsp;<input class="color-radio" type="radio" name="id_attribute[]" value="{{$colorItem->id}}">
-                                        <label for="{{$colorItem->id}}" style="background-color:{{$colorItem->value}}; color: {{$colorItem->value}}; padding: 8px 0px 0px 0px; font-size: 9px;">{{$colorItem->value}}</label>
-                                        {{-- <input type="radio" name="id_attribute[]" value="{{$colorItem->id}}">
-                                        <label for="{{$colorItem->id}}" style="background-color:{{$colorItem->value}}; color: {{$colorItem->value}}; padding: 8px 0px 0px 0px; font-size: 9px;">{{$colorItem->value}}</label> --}}
-                                    @endif
-                                @empty
-                                @endforelse
-                            </label>
-                            <br>
-                        @endif
-
-                        @if(in_array('size',$attributes_name))
-                            <label>Kích cỡ
-                                <select name="id_attribute[]" class="input-select">
-                                    @forelse($sizes as $sizeItem)
-                                        @if($attributes and in_array($sizeItem->id,$attributes))
-                                            <option value="{{$sizeItem->id}}">
-                                                    {{$sizeItem->value}}
-                                            </option>
-                                        @endif
-                                    @empty
-                                    @endforelse
-                                </select>
-                            </label>
-                        @endif
-
-                        @if(in_array('dimension',$attributes_name))
-                            <label>Kích thước
-                                <select name="id_attribute[]" class="input-select">
-                                    @forelse($dimensions as $dimensionItem)
-                                        @if($attributes and in_array($dimensionItem->id,$attributes))
-                                            <option value="{{$dimensionItem->id}}">
-                                                {{$dimensionItem->value}}
-                                            </option>
-                                        @endif
-                                    @empty
-                                    @endforelse
-                                </select>
-                            </label>
-                        @endif
-
-                        @if(in_array('memory',$attributes_name))
-                            <label>Bộ nhớ
-                                <select name="id_attribute[]" class="input-select">
-                                    @forelse($memories as $memoryItem)
-                                        @if($attributes and in_array($memoryItem->id,$attributes))
-                                            <option value="{{$memoryItem->id}}">
-                                                {{$memoryItem->value}}
-                                            </option>
-                                        @endif
-                                    @empty
-                                    @endforelse
-                                </select>
-                            </label>
-                        @endif
-
-                        @if(in_array('volume',$attributes_name))
-                            <label>Thể tích/trọng lượng/diện tích
-                                <select name="id_attribute[]" class="input-select">
-                                    @forelse($volumes as $volumeItem)
-                                        @if($attributes and in_array($volumeItem->id,$attributes))
-                                            <option value="{{$volumeItem->id}}">
-                                                {!! $volumeItem->value!!}
-                                            </option>
-                                        @endif
-                                    @empty
-                                    @endforelse
-                                </select>
-                            </label>
-                        @endif
-                    </div>
-
-                    <div class="add-to-cart product_data">
-                        <input type="hidden" value="{{$product->id}}" class="prod_id">
-                        <div class="qty-label">
-                            Số lượng
-                            <div class="input-number">
-                                <input class="qty-input" name="qty" type="number" value="1"/>
-                                <span class="qty-up">+</span>
-                                <span class="qty-down">-</span>
-                            </div>
-                        </div>
-                    </div>
-                    @if(Auth::user())
-                        @if(Auth::user()->role == 'user')
-                            {{--Ngan admin vs seller mua hang--}}
-                            <div class="add-to-cart">
-                                <button name="addCart" class="add-to-cart-btn" {{$product->qty > 0 ? '' : 'disabled'}}><i class="fa fa-shopping-cart"></i> Thêm vào giỏ</button>
-                            </div>
-                        @endif
-                    @else
+                    @if($product->del_flag == '1')
                         <div class="add-to-cart">
-                            <button name="addCart" class="add-to-cart-btn" {{$product->qty > 0 ? '' : 'disabled'}}><i class="fa fa-shopping-cart" ></i> Thêm vào giỏ</button>
+                            <h5 style="color: #ab0000; margin-top: 20px;"> Sản phẩm đã ngừng kinh doanh</h5>
                         </div>
-                    @endif
+                    @else
+                        <div>
+                            <p>
+                                (Còn <strong>{{$product->qty}}</strong> sản phẩm)
+                            </p>
+                        </div>
+                        <div class="product-options">
+                            @if(in_array('color',$attributes_name))
+                                <label >Màu sắc &nbsp;&nbsp;&nbsp;
+                                    @php
+                                        $i = 0
+                                    @endphp
+                                    @forelse($colors as $colorItem)
+                                        @if($attributes and in_array($colorItem->id,$attributes))
+                                            @if(++$i == 1)
+                                                &nbsp;&nbsp;&nbsp;<input class="color-radio" type="radio" name="id_attribute[]" value="{{$colorItem->id}}" checked>
+                                            @else
+                                                &nbsp;&nbsp;&nbsp;<input class="color-radio" type="radio" name="id_attribute[]" value="{{$colorItem->id}}" >
+                                            @endif
+                                            <label for="{{$colorItem->id}}" style="background-color:{{$colorItem->value}}; color: {{$colorItem->value}}; padding: 8px 0px 0px 0px; font-size: 9px;">{{$colorItem->value}}</label>
+                                        @endif
+                                    @empty
+                                    @endforelse
+                                </label>
+                                <br>
+                            @endif
 
+                            @if(in_array('size',$attributes_name))
+                                <label>Kích cỡ
+                                    <select name="id_attribute[]" class="input-select">
+                                        @forelse($sizes as $sizeItem)
+                                            @if($attributes and in_array($sizeItem->id,$attributes))
+                                                <option value="{{$sizeItem->id}}">
+                                                    {{$sizeItem->value}}
+                                                </option>
+                                            @endif
+                                        @empty
+                                        @endforelse
+                                    </select>
+                                </label>
+                            @endif
+
+                            @if(in_array('dimension',$attributes_name))
+                                <label>Kích thước
+                                    <select name="id_attribute[]" class="input-select">
+                                        @forelse($dimensions as $dimensionItem)
+                                            @if($attributes and in_array($dimensionItem->id,$attributes))
+                                                <option value="{{$dimensionItem->id}}">
+                                                    {{$dimensionItem->value}}
+                                                </option>
+                                            @endif
+                                        @empty
+                                        @endforelse
+                                    </select>
+                                </label>
+                            @endif
+
+                            @if(in_array('memory',$attributes_name))
+                                <label>Bộ nhớ
+                                    <select name="id_attribute[]" class="input-select">
+                                        @forelse($memories as $memoryItem)
+                                            @if($attributes and in_array($memoryItem->id,$attributes))
+                                                <option value="{{$memoryItem->id}}">
+                                                    {{$memoryItem->value}}
+                                                </option>
+                                            @endif
+                                        @empty
+                                        @endforelse
+                                    </select>
+                                </label>
+                            @endif
+
+                            @if(in_array('volume',$attributes_name))
+                                <label>Thể tích/trọng lượng/diện tích
+                                    <select name="id_attribute[]" class="input-select">
+
+                                        @forelse($volumes as $volumeItem)
+                                            @if($attributes and in_array($volumeItem->id,$attributes))
+                                                <option value="{{$volumeItem->id}}">
+                                                    {!! $volumeItem->value!!}
+                                                </option>
+                                            @endif
+                                        @empty
+                                        @endforelse
+                                    </select>
+                                </label>
+                            @endif
+                        </div>
+
+                        <div class="add-to-cart product_data">
+                            <input type="hidden" value="{{$product->id}}" class="prod_id">
+                            <div class="qty-label">
+                                Số lượng
+                                <div class="input-number">
+                                    <input class="qty-input" name="qty" type="number" value="1" id="qty"/>
+                                    <span class="qty-up">+</span>
+                                    <span class="qty-down">-</span>
+                                </div>
+                            </div>
+                        </div>
+                        @if(Auth::user())
+                            @if(Auth::user()->role == 'user')
+                                {{--Ngan admin vs seller mua hang--}}
+                                <div class="add-to-cart">
+                                    <button name="addCart" class="add-to-cart-btn" {{$product->qty > 0 ? '' : 'disabled'}}><i class="fa fa-shopping-cart"></i> Thêm vào giỏ</button>
+                                </div>
+                            @endif
+                        @else
+                            <div class="add-to-cart">
+                                <button name="addCart" class="add-to-cart-btn" {{$product->qty > 0 ? '' : 'disabled'}}><i class="fa fa-shopping-cart" ></i> Thêm vào giỏ</button>
+                            </div>
+                        @endif
+                    @endif
                     <ul class="product-links add-to-cart">
                         <li>Danh mục:</li>
                         <li><a href="{{route('getByCategory',$product->category->id)}}" class="text-info">{{$product->category->name}}</a></li>
@@ -231,11 +242,7 @@
                         </div>
                         <div class="d-flex col-md-10 col-xs-11">
                             <a href="{{route('showStall',$product->seller->id)}}"><p style="margin-bottom: 5px; margin-left: 5px;">{{$product->seller->store_name}}</p></a>
-                            {{-- <a type="button" href="{{url('/chatify/'.$product->seller->id)}}" style="height:30px; width:100px;
-                            background-color: aquamarine; position: relative;
-                            border-radius:20px; transition: 0.2s all; border: 2px solid transparent">
-                                <i class="fa fa-shopping-cart" style="margin-right:5px;"></i>Nhắn tin
-                            </a> --}}
+
                             <a type="button" href="{{url('/chatify/'.$product->seller->user_id)}}" class="mess-shop-cart"><i class="icon fa fa-commenting" style="margin-right: 3px; margin-left: 0px"></i>Nhắn tin</a>
                         </div>
 
