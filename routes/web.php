@@ -62,6 +62,7 @@ Route::post('/search', [FrontendController::class,'searchPost'])->name('searchPo
 Route::get('/clear', [FrontendController::class,'clearSearch'])->name('clear');
 Route::post('/sort', [FrontendController::class,'sort'])->name('sort');
 Route::get('/getByCategory/{id}', [FrontendController::class,'getByCategory'])->name('getByCategory');
+Route::get('/filter-data', [FrontendController::class, 'filterData']);
 
 // https://localhost/ecommerce/public/cart
 //Route::resource('cart',CartController::class);

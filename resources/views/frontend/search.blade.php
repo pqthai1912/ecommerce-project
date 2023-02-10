@@ -41,8 +41,7 @@
                         <!-- aside Widget -->
                         <div class="aside">
                             <h3 class="aside-title">Danh mục</h3>
-                            <div class="checkbox-filter">
-                                <div class="checkbox-filter">
+                            <div class="checkbox-filter" style="height:300px; overflow:auto;">
                                     @foreach($categories as $category)
                                         <div>
                                             <input type="checkbox" name="category_checked[]"
@@ -51,7 +50,7 @@
                                                 @if(Session::has('category_filter'))
                                                     {{in_array($category->id, Session::get('category_filter')) ? 'checked' : '' }}
                                                 @endif
-                                            >
+                                               class="filter-checkbox" >
                                             <label for="category-{{$loop->index + 1}}" style="font-weight: normal;">
                                                 <span>{{$category->name}}</span>
 
@@ -59,8 +58,30 @@
                                             </label>
                                         </div>
                                     @endforeach
-                                </div>
 
+                            </div>
+                        </div>
+                        <!-- /aside Widget -->
+
+                        <!-- aside Widget -->
+                        <div class="aside">
+                            <h3 class="aside-title">Thương hiệu</h3>
+                            <div class="checkbox-filter" id="brand-by-category" >
+                                @if($brand_prods)
+                                    @foreach($brand_prods as $brand)
+                                        <div>
+                                            <input type="checkbox" name="brand_checked[]" id="brand-{{$loop->index + 1}}"
+                                                   value="{{$brand->brand}}"
+                                            @if(Session::has('brand_filter'))
+                                                {{in_array($brand->brand,Session::get('brand_filter')) ? 'checked' : '' }}
+                                            @endif
+                                                >
+                                            <label for="brand-{{$loop->index + 1}}" style="font-weight: normal;">
+                                                <span>{{$brand->brand}}</span>
+                                            </label>
+                                        </div>
+                                    @endforeach
+                                @endif
                             </div>
                         </div>
                         <!-- /aside Widget -->
@@ -77,27 +98,6 @@
                                 <div class="input-number price-max">
                                     <input name="price_max" id="price-max" type="number" value="{{Session::get('price_max') ?? ''}}">
                                 </div>
-                            </div>
-                        </div>
-                        <!-- /aside Widget -->
-
-                        <!-- aside Widget -->
-                        <div class="aside">
-                            <h3 class="aside-title">Thương hiệu</h3>
-                            <div class="checkbox-filter" style="height:300px; overflow:auto;">
-                                @foreach($brands as $brand)
-                                    <div>
-                                        <input type="checkbox" name="brand_checked[]" id="brand-{{$loop->index + 1}}"
-                                               value="{{$brand->name}}"
-                                        @if(Session::has('brand_filter'))
-                                            {{in_array($brand->name,Session::get('brand_filter')) ? 'checked' : '' }}
-                                        @endif
-                                            >
-                                        <label for="brand-{{$loop->index + 1}}" style="font-weight: normal;">
-                                            <span>{{$brand->name}}</span>
-                                        </label>
-                                    </div>
-                                @endforeach
                             </div>
                         </div>
                         <!-- /aside Widget -->
@@ -228,9 +228,35 @@
     <!-- /SECTION -->
     <script>
         $(function () {
+
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+
             $('#sort').on('change', function() {
                 // alert( this.value );
                 $('#sort-form').submit();
+            });
+
+            $('.filter-checkbox').on('change', function() {
+                let checkedBoxes = [];
+                $('.filter-checkbox:checked').each(function() {
+                    checkedBoxes.push($(this).val());
+                });
+                // console.log(checkedBoxes);
+                $.ajax({
+                    url: './filter-data',
+                    type: 'GET',
+                    data: {
+                        checkedBoxes: checkedBoxes
+                    },
+                    success: function(response) {
+                        // Update the view with the filtered data
+                        $('#brand-by-category').html(response.data);
+                    }
+                });
             });
         })
     </script>

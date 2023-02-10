@@ -158,6 +158,7 @@ class FrontendController extends Controller
     public function search()
     {
         $products_search = Product::where('status','1');
+        $brand_prods = '';
         if(Session::has('search_key')){
             $search_key = Session::get('search_key');
 
@@ -169,6 +170,8 @@ class FrontendController extends Controller
             $category_filter = Session::get('category_filter');
 //            dd($category_filter);
             $products_search = $products_search->whereIn("category_id", $category_filter);
+
+            $brand_prods = Product::whereIn("category_id", $category_filter)->groupBy('brand')->get('brand');
 
         }
         if(Session::has('brand_filter')){
@@ -206,7 +209,7 @@ class FrontendController extends Controller
 
         $products_search = $products_search->paginate(12); // cứ 12 sản phẩm là 1 trang
 
-        return view('frontend.search', compact('products_search'));
+        return view('frontend.search', compact('products_search', 'brand_prods'));
     }
 
     public function searchPost(Request $request)
@@ -272,6 +275,31 @@ class FrontendController extends Controller
         Session::forget('category_filter'); // neu an qua the loai khac, no se replace lai biến này
         Session::forget('brand_filter');
         Session::forget('sort_filter');
+    }
+
+    public function filterData(Request $request) {
+        $checkedBoxes = $request->input('checkedBoxes');
+        if(!$checkedBoxes){
+            return response()->json(["data" => '']);
+        }
+        // Perform the filtering logic here, based on the checkbox value
+        $brands = Product::whereIn('category_id', $checkedBoxes)->groupBy('brand')->get('brand');
+//        dd($brand);
+        $html = "";
+        if($brands->count() > 0){
+            foreach ($brands as $key => $brand) {
+                $html .='<div><input type="checkbox" name="brand_checked[]" id="brand-'.$key + 1 .'"';
+                $html .= 'value="'.$brand->brand.'"';
+                if(Session::has('brand_filter'))
+                    $html .= (in_array($brand->brand,Session::get('brand_filter')) ? 'checked' : '');
+
+                $html .= '>'.' <label for="brand-'.$key + 1 .'" style="font-weight: normal;">';
+                $html .= '<span>'.$brand->brand.'</span></label></div>';
+            }
+
+        }
+        return response()->json(["data" => $html]);
+
     }
 
 }
