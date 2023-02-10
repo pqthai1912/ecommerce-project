@@ -11,6 +11,7 @@
     <div id="breadcrumb" class="section">
         <!-- container -->
         <div class="container">
+            @include('flash-message')
             <ul class="nav nav-tabs">
                 <li class="active"><a class="cart-menu" data-toggle="tab" href="#cart">Giỏ hàng <span>
                             ({{App\Models\Cart::where(['user_id'=>Auth::user()->id])->count()}})
@@ -53,11 +54,14 @@
                                                             <tbody>
                                                             <tr data-id="{{$cart->id}}">
                                                                 <td>
-                                                                    <input class="is_checked" name="is_checked"
-                                                                           type="checkbox" value=""
-                                                                           data-price="{{$cart->products->selling_price}}">
-                                                                    <input type="hidden" name="id_cart"
-                                                                           value="{{$cart->id}}">
+                                                                {{--Nếu sản phẩm còn kinh doanh--}}
+                                                                    @if($cart->products->del_flag == '0' and $cart->qty <= $cart->products->qty)
+                                                                        <input class="is_checked" name="is_checked"
+                                                                               type="checkbox" value=""
+                                                                               data-price="{{$cart->products->selling_price}}">
+                                                                        <input type="hidden" name="id_cart"
+                                                                               value="{{$cart->id}}">
+                                                                    @endif
                                                                 </td>
                                                                 <td>
                                                                     <figure class="itemside align-items-center">
@@ -106,25 +110,27 @@
                                                                             <a href="{{route('showStall',$cart->products->seller->id)}}" class="text-success"><i
                                                                                     class="icon text-success fa fa-shopping-basket"></i> {{$cart->products->seller->store_name}}
                                                                             </a> <br> <br>
-{{--                                                                            <span class="mess-shop-cart"><i--}}
-{{--                                                                                    class="icon fa fa-commenting"--}}
-{{--                                                                                    style="margin-right: 3px"></i></span>--}}
+
                                                                         </figcaption>
                                                                     </figure>
                                                                 </td>
                                                                 <td data-qty="{{$cart->products->qty}}">
-                                                                    @if($cart->qty <= $cart->products->qty)
-                                                                        <input name="qty" type="number"
-                                                                               class="form-control text-center product_qty"
-                                                                               value="{{$cart->qty}}">
+                                                                    @if($cart->products->del_flag == '0')
+                                                                        @if($cart->qty <= $cart->products->qty)
+                                                                            <input name="qty" type="number" id="qty"
+                                                                                   class="form-control text-center product_qty"
+                                                                                   value="{{$cart->qty}}">
+                                                                        @else
+                                                                            <p style="color: #ab0000;">Sản phẩm trong kho không đủ</p>
+                                                                        @endif
                                                                     @else
-                                                                        <p style="color: red;">Đã hết hàng</p>
+                                                                        <span style="color: #ab0000; text-align: center;">Sản phẩm đã ngừng kinh doanh</span>
                                                                     @endif
                                                                 </td>
                                                                 <td>
                                                                     <div class="price-wrap">
                                                                         <var
-                                                                            class="price cart-price">{{number_format($cart->products->selling_price, 0, '', '.')}}
+                                                                            class="price cart-price">{{number_format(abs($cart->products->selling_price), 0, '', '.')}}
                                                                             đ</var> <br>
                                                                         <del
                                                                             class="text-muted">{{number_format($cart->products->original_price, 0, '', '.')}}
@@ -590,7 +596,7 @@
                     // cần tìm số lượng
                     var qty = $(this).closest('tr').find("input[name='qty']").val();
                     // console.log(qty);
-                    amountToAdd += parseInt($(this).attr('data-price')) * parseInt(qty); // cộng dồn value
+                    amountToAdd += Math.abs(parseInt($(this).attr('data-price')))  * parseInt(qty); // cộng dồn value
                     $('#payment').removeClass('disabled');
                     checked = true;
                 }

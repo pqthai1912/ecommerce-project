@@ -15,6 +15,7 @@ class OrderItem extends Model
         'qty',
         'chosen_attribute',
         'process_status',
+        'del_flag',
     ];
 
 

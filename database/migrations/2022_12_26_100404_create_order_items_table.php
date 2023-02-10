@@ -21,6 +21,7 @@ return new class extends Migration
             $table->json('chosen_attribute')->nullable();
             $table->tinyInteger('process_status')->default('0');
             $table->timestamps();
+            $table->tinyInteger('del_flag')->default('0');
 
             $table->foreign('order_id')->references('id')->on('orders')->onDelete('cascade');
             $table->foreign('product_id')->references('id')->on('products')->onDelete('cascade');

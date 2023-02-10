@@ -32,6 +32,7 @@ return new class extends Migration
             $table->string('other_attribute')->nullable();
             $table->integer('average_star')->default('0')->nullable();
             $table->bigInteger('sold')->default('0')->nullable();
+            $table->tinyInteger('del_flag')->default('0');
 
             // rate, đã bán dc bn
 

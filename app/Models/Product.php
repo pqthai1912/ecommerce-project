@@ -26,7 +26,8 @@ class Product extends Model
 //        'meta_keywords',
         'other_attribute',
         'average_star',
-        'sold'
+        'sold',
+        'del_flag',
     ];
 
 

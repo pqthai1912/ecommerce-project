@@ -59,6 +59,10 @@ class CheckoutController extends Controller
             ); // withInput() để lấy lại các trường đã nhập trc đó kết hợp vs old('name') bên kia
         }
 
+        if($request->price < 0) {
+            return redirect()->back()->withInput()->with('error', 'Tổng tiền đơn hàng hợp lệ.');
+        }
+
         // thuc hien luu thong tin len don dat hang
         $product_checked = json_decode(urldecode($prod_checked));
         $unique_id = date('Ymd') . mt_rand() . Auth::user()->id;
