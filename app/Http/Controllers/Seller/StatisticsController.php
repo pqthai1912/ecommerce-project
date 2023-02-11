@@ -29,7 +29,7 @@ class StatisticsController extends Controller
         if ($validator->fails()){
             return redirect()->back()->with('error', $validator->errors()->first());
         }
-        if($request->start_date > $request->end_date){
+        if(date('Y-m-d', strtotime($request->start_date)) > date('Y-m-d', strtotime($request->end_date))){
             return redirect()->back()->with('error', '"Từ ngày" phải nhỏ hơn hoặc bằng "Đến ngày"');
         }
         Session::put('start_date',$request->start_date);
