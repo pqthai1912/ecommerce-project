@@ -77,16 +77,21 @@ class CartController extends Controller
             $prod_check = Product::where('id', $product_id)->first();
 
             if($prod_check){
-                // check giỏ hàng có sản phẩm đó hay chưa, nếu có mà khác thuộc tính thì k cộng dồn ??
+                // check giỏ hàng có sản phẩm đó hay chưa, nếu có mà khác thuộc tính thì k cộng dồn ?
                 $carts =  Cart::where(['product_id'=> $product_id, 'user_id' =>Auth::user()->id]);
+                $carts_sum =Cart::where(['product_id'=> $product_id, 'user_id' =>Auth::user()->id])->sum('qty'); // đối phó khi cùng khác thuộc tính nhưng cùng số lượng -.-
                 if($carts->get()){
                     foreach ($carts->get() as $cart){
                         // so sanh 2 array co su khac biet hay khong, dung ham array_diff
                         // tat ca thuoc tinh trong gio hang, phai co o trong san pham, neu sp bo thuoc tinh do thi gio hang van tinh san pham do ton tai thi la khac roi
                         $different_attr = array_diff(json_decode($cart->chosen_attribute), $chosen_attribute);
-                        if(count($different_attr) === 0 and $prod_check->qty > 0 and $product_qty > 0){
+                        if(count($different_attr) === 0 and
+                            $prod_check->qty > 0 and
+                            $product_qty > 0 and
+                            $product_qty <= $prod_check->qty){
+
                             // Không có sự khác biệt với giỏ hàng và sản phẩm phải còn hàng
-                            // check sự lại số lượng
+                            // check lại số lượng
                             $sum_qty = $cart->qty + $product_qty;
                             if($sum_qty > $cart->products->qty){
                                 return response()->json(['code' => 2,'status'=> $prod_check->name. " trong kho không đủ."]);
@@ -105,6 +110,9 @@ class CartController extends Controller
                 if($prod_check->qty > 0){
                     // có sản phẩm và số lượng chọn phải lớn hơn 0
                     if($product_qty > 0 and $product_qty <= $prod_check->qty) {
+                        if  ($carts_sum + $product_qty > $prod_check->qty ) {
+                            return response()->json(['code' => 2,'status'=> $prod_check->name. " trong kho không đủ."]);
+                        }
                         Cart::create([
                             'user_id' => auth()->user()->id,
                             'product_id' => $product_id,
