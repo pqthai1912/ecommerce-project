@@ -215,5 +215,5 @@ return [
 
     'url_image' => env('URL_IMAGE','https://localhost/ecommerce/public'),
     'key_tiny' => "https://cdn.tiny.cloud/1/4r7wne3vt2vooka291s9beziyj4dij9bxso4ftvmg81k1t6t/tinymce/6/tinymce.min.js",
-    'new_arrival' => '-3 week',
+    'new_arrival' => '-5 week',
 ];
