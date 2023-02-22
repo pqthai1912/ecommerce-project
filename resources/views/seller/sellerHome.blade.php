@@ -113,7 +113,7 @@
                                         </tr>
                                     </tfoot>
                                 </table>
-                                <div id="sum-price" class="text-right"></div>
+                                <div id="sum-price" class="text-right text-danger font-weight-bold h4"></div>
                             </div>
 
                         </div>
