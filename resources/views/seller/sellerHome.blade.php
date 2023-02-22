@@ -113,6 +113,7 @@
                                         </tr>
                                     </tfoot>
                                 </table>
+                                <div id="sum-price" class="text-right"></div>
                             </div>
 
                         </div>
@@ -204,7 +205,7 @@
                         '<option value="-1">Tất cả</option>'+
                         '</select> mục'
                 },
-                processing: true,
+                // processing: true,
                 serverSide: true,
                 ajax: "{{ route('sellerHome') }}",
                 columns: [
@@ -215,14 +216,23 @@
                 ],
                 "footerCallback": function (tfoot, data, start, end, display) {
                     var api = this.api();
-                    var p = api.column(2).data().reduce(function (a, b) {
-                        return intVal(a) + intVal(b);
-                    }, 0)
+                    // Total over all pages
+
+                    // Total over this page
+                    var pageTotal = api
+                        .column(2, { page: 'current' })
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
 
                     var dong = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' });
-                    $(api.column(2).footer()).html("Tổng doanh thu: "+dong.format(p));
+                    $(api.column(3).footer()).html("Doanh thu: "+dong.format(pageTotal) + "/Trang");
+
+
                 },
             });
+
         });
 
     </script>
@@ -231,6 +241,17 @@
             $(".tab").removeClass("active");
             // $(".tab").addClass("active"); // instead of this do the below
             $("#tab-1").addClass("active");
+            $.ajax({
+                url: "{{ route('sellerHome') }}",
+                dataType: 'json',
+                success: function(data){
+                    // console.log(data.sumPrice);
+                    var sumPrice = data.sumPrice;
+                    // làm gì đó với sumPrice ở đây
+                    var dong2 = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' });
+                    $('#sum-price').html("Tổng doanh thu: "+dong2.format(sumPrice));
+                }
+            });
         });
     </script>
 @endsection

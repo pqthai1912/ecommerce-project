@@ -131,6 +131,9 @@ class HomeController extends Controller
             $data = $data->selectRaw('DATE(order_items.created_at) as date, sum(order_items.qty*products.selling_price) as sum, count(*) as bill')
                 ->groupBy('date')
                 ->get('date', 'sum', 'bill'); // show date(y/m/d), sum_price, bill_count
+//            dd($data->sum('sum'));
+//            Session::flash('sum_price', $data->sum('sum'));
+            $sumPrice = $data->sum('sum');
             return Datatables::of($data)
                 ->addIndexColumn() // đánh số tự động từ 1
                 ->addColumn('date', function($row){
@@ -143,6 +146,7 @@ class HomeController extends Controller
                     return $row->bill;
                 })
                 ->rawColumns(['date','sum','bill'])
+                ->with(['sumPrice'=>$sumPrice])
                 ->make();
         }
 
