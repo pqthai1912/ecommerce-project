@@ -42,6 +42,16 @@ class LoginController extends Controller
         $this->middleware('guest')->except('logout');
     }
 
+    public function showLoginForm()
+    {
+        if(!session()->has('url.intended'))
+        {
+            session(['url.intended' => url()->previous()]);
+        }
+
+        return view("auth.login");
+    }
+
     // ham dang nhap: override từ login của AuthenticatesUsers
     public function login(Request $request)
     {
@@ -75,7 +85,7 @@ class LoginController extends Controller
             }elseif (auth()->user()->role == 'seller'){
                 return redirect()->route('sellerHome');
             }else{
-                return redirect()->route('home');
+                return redirect(session()->get('url.intended'));
             }
         }else{
             // bổ sung thêm 1 số check lỗi???
